@@ -1,0 +1,191 @@
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { products } from './content/products.mjs'
+
+const root = dirname(fileURLToPath(import.meta.url))
+const output = join(root, 'docs')
+const config = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'))
+const base = new URL(config.base)
+const name = 'Browser Tools Studio'
+const paths = []
+if (base.protocol !== 'https:' || !base.pathname.endsWith('/') ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.support)) throw new Error('Invalid public site configuration')
+
+function h(input) {
+  return String(input).replace(/[&<>"']/g, value => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[value])
+}
+function href(relative = '') {
+  const target = new URL(relative, base)
+  return target.pathname + target.search + target.hash
+}
+function url(relative = '') { return new URL(relative, base).href }
+function asset(product, file) { return href('assets/' + product.id + '/' + file) }
+function contact(product) {
+  const subject = product ? product.name + ' support' : 'Browser Tools Studio support'
+  return 'mailto:' + config.support + '?subject=' + encodeURIComponent(subject)
+}
+function put(relative, contents) {
+  const path = join(output, relative)
+  mkdirSync(dirname(path), { recursive: true })
+  writeFileSync(path, contents)
+}
+function copy(source, relative) {
+  const target = join(output, relative)
+  mkdirSync(dirname(target), { recursive: true })
+  copyFileSync(source, target)
+}
+function button(text, link, primary = false) {
+  return `<a class="button${primary ? ' primary' : ''}" href="${h(link)}">${h(text)}</a>`
+}
+function icon(product) {
+  return `<img src="${asset(product,'icon.png')}" width="48" height="48" alt="">`
+}
+function sequence(items) {
+  return `<ol class="steps">${items.map(([title, copy]) =>
+    `<li><h3>${h(title)}</h3><p>${h(copy)}</p></li>`).join('')}</ol>`
+}
+function questions(items) {
+  return `<div class="questions">${items.map(([title,copy]) =>
+    `<details><summary>${h(title)}</summary><p>${h(copy)}</p></details>`).join('')}</div>`
+}
+function section(title, ...paragraphs) {
+  return `<section><h2>${h(title)}</h2>${paragraphs.map(value => `<p>${h(value)}</p>`).join('')}</section>`
+}
+function storeActions(product) {
+  const listing = config.listings?.[product.id] ?? {}
+  const options = [['Chrome Web Store',listing.chrome],['Edge Add-ons',listing.edge]].filter(([,link]) => link)
+  if (!options.length) return '<p class="status">Desktop Chrome and Edge. Store links will appear here once the listings are public.</p>'
+  return `<div class="actions" aria-label="Browser stores">${options.map(([text,link]) => button(text, link, true)).join('')}</div>`
+}
+function navigation() {
+  return `<a class="jump" href="#main">Skip to content</a><header><div class="wrap mast">
+<a class="wordmark" href="${href()}"><span class="marks">${products.map(icon).join('')}</span>${name}</a>
+<nav aria-label="Primary"><a href="${href('#products')}">Extensions</a><a href="${href('#guides')}">Guides</a><a href="${href('support/')}">Support</a></nav>
+</div></header>`
+}
+function footer() {
+  return `<footer class="foot"><div class="wrap footer-grid">
+<div><h3>${name}</h3><p>Independent browser extensions for spreadsheets, workflow documentation, and form testing.</p></div>
+<div><h3>Extension privacy</h3>${products.map(product => `<a href="${href(product.id+'/privacy/')}">${product.name}</a>`).join('')}</div>
+<div><h3>Help</h3><a href="${href('support/')}">Support and troubleshooting</a>
+<a href="${href('privacy/')}">Website privacy</a><a class="contact-link" href="${h(contact())}">${h(config.support)}</a></div>
+</div></footer>`
+}
+function document(relative, { title, description, body, product, robot = 'index, follow', json }) {
+  const canonical = url(relative)
+  const image = product ? url('assets/'+product.id+'/'+product.shot) : url('assets/tablattice/02-workbench.png')
+  const index = !robot.startsWith('noindex')
+  if (index) paths.push(canonical)
+  const filename = relative.endsWith('.html') ? relative : relative + 'index.html'
+  const metadata = json ? `<script type="application/ld+json">${JSON.stringify(json).replace(/</g,'\\u003c')}</script>` : ''
+  put(filename, `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${h(title)}</title><meta name="description" content="${h(description)}"><meta name="robots" content="${robot}">
+${index ? `<link rel="canonical" href="${h(canonical)}">` : ''}
+<meta property="og:type" content="website"><meta property="og:title" content="${h(title)}">
+<meta property="og:description" content="${h(description)}"><meta property="og:url" content="${h(canonical)}">
+<meta property="og:image" content="${h(image)}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${asset(product??products[0],'icon.png')}"><link rel="stylesheet" href="${href('assets/site.css')}">
+${metadata}</head><body>${navigation()}<main id="main">${body}</main>${footer()}</body></html>\n`)
+}
+
+copy(join(root,'assets/site.css'), 'assets/site.css')
+put('.nojekyll', '')
+for (const product of products) {
+  const repo = join(root,'..',product.source+'-extension')
+  copy(join(repo,'public/icon/128.png'),'assets/'+product.id+'/icon.png')
+  copy(join(repo,'store/media',product.shot),'assets/'+product.id+'/'+product.shot)
+  const demo = readFileSync(join(repo,'tests/fixtures/demo.html'),'utf8')
+  put(product.id+'/demo/index.html', demo.replace(/<head>/i,
+    '<head><meta name="robots" content="noindex, follow">').replace(/<html lang="en"><meta/i,
+    '<html lang="en"><meta name="robots" content="noindex, follow"><meta'))
+}
+
+const cards = products.map(product => `<article class="card ${product.theme}">
+<img class="card-hero" loading="lazy" src="${asset(product,product.shot)}" width="1280" height="800" alt="${h(product.alt)}">
+<div class="card-detail">${icon(product)}<h3>${product.name}</h3>
+<p>${h(product.purpose)}</p><a href="${href(product.id+'/') }">Explore ${product.name}</a></div></article>`).join('')
+const guideCards = products.map(product => `<article class="card"><div class="card-detail">
+<h3><a href="${href(product.id+'/guide/')}">${h(product.guideTitle)}</a></h3><p>${h(product.guideSummary)}</p></div></article>`).join('')
+document('', {
+  title: 'Browser Tools Studio | Local Extensions for Chrome and Edge',
+  description: 'Browser utilities for web table to CSV export, step-by-step SOP recording and QA form autofill. Find product guides, demos, privacy policies and support.',
+  json: { '@context':'https://schema.org','@type':'WebSite',name,url:url() },
+  body: `<section class="wrap home-hero"><div class="intro">
+    <h1>Local tools for everyday browser work.</h1>
+    <p>Export a table, document a repeatable task, or fill a QA form. Three focused extensions for desktop Chrome and Edge.</p>
+    <div class="actions">${button('Find an extension',href()+'#products',true)}${button('Get support',href('support/'))}</div></div>
+    <div class="studio-panel" aria-label="Choose a task">${products.map(product =>
+      `<a href="${href(product.id+'/')}"><div>${icon(product)}<span>${product.name}</span></div><small>${h(product.title)}</small></a>`).join('')}</div>
+  </section><section class="wrap home-section" id="products"><h2>Find the tool for your task</h2><div class="cards">${cards}</div></section>
+  <section class="wrap home-section" id="guides"><h2>Get started with a sample workflow</h2><div class="cards">${guideCards}</div>
+  <p class="home-notes">The demo pages contain fictional examples. They let you test an extension without opening a customer record or a live order.</p></section>`,
+})
+
+for (const product of products) {
+  const dir = product.id + '/'
+  const screenshot = `<figure class="picture"><img src="${asset(product,product.shot)}" width="1280" height="800" alt="${h(product.alt)}"><figcaption>${product.name} on a sample workflow.</figcaption></figure>`
+  const productLink = `<a class="back" href="${href(dir)}">${product.name}</a>`
+  document(dir, { title:product.meta,description:product.description,product,
+    json:{'@context':'https://schema.org','@type':'SoftwareApplication',name:product.name,url:url(dir),
+      operatingSystem:'Chrome and Microsoft Edge on desktop',applicationCategory:'BrowserApplication',
+      description:product.description,softwareVersion:'1.0.1',image:url('assets/'+product.id+'/'+product.shot),
+      offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
+    body:`<section class="product-hero ${product.theme}"><div class="wrap product-layout"><div class="product-copy">
+      <div class="product-kicker">${icon(product)}${product.name}</div><h1>${h(product.title)}</h1><p>${h(product.description)}</p>
+      <div class="actions">${button('Read the setup guide',href(dir+'guide/'),true)}${button('Open sample page',href(dir+'demo/'))}</div>
+      ${storeActions(product)}</div>${screenshot}</div></section>
+      <section class="wrap feature-section ${product.theme}"><h2>What you can do</h2><div class="cards blocks">${product.features.map(([title,copy]) =>
+        `<article class="card"><h3>${h(title)}</h3><p>${h(copy)}</p></article>`).join('')}</div></section>
+      <section class="narrow feature-section ${product.theme}"><h2>Common questions</h2>${questions(product.questions)}
+      <div class="actions home-notes">${button('Read the privacy policy',href(dir+'privacy/'))}${button('Get '+product.name+' support',href('support/')+'#'+product.id)}</div></section>`,
+  })
+  document(dir+'guide/', { title:product.guideTitle+' | '+product.name,description:product.guideSummary,product,
+    body:`<div class="narrow doc-intro ${product.theme}">${productLink}<h1>${h(product.guideTitle)}</h1><p>${h(product.guideSummary)}</p>
+      ${button('Open sample page',href(dir+'demo/'),true)}</div><article class="narrow article ${product.theme}">
+      <section><h2>Follow the workflow</h2>${sequence(product.steps)}</section>
+      <section class="callout"><h3>${h(product.related[0])}</h3><p>${h(product.related[1])}</p></section>
+      <section><h2>Troubleshooting</h2>${questions(product.questions)}</section></article>`,
+  })
+  document(dir+'privacy/', { title:product.name+' Privacy Policy',description:'What '+product.name+' reads, how browser-local data is stored, and how to delete it or contact the developer.',product,
+    body:`<div class="narrow doc-intro">${productLink}<h1>${product.name} privacy policy</h1><p>Effective November 30, 2026 · First public extension release</p></div>
+      <article class="narrow article">
+      ${section('What this extension does',product.purpose)}
+      ${section('Processing and storage on your device',product.local)}
+      ${section('Browser permissions',product.access)}
+      ${section('What leaves the browser','In this release, the extension sends no user content or usage analytics to the developer. It has no cloud account, third-party tracking or advertising. The first release has no active checkout or license server.','Opening a support or privacy link in your browser is a separate visit to this website. If you contact support, the email service receives your address, message, and any attachments you decide to send.')}
+      ${section('Retention, access and deletion',product.control,'Support messages are used to diagnose the issue or respond to your request. They may be kept while needed for support or to meet applicable obligations. You can request access, correction or deletion of information you shared with support.')}
+      ${section('Limited Use','The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. Extension data is not sold or used for advertising or credit decisions.')}
+      <section><h2>Contact</h2><p>Privacy and support requests go to <a class="contact-link" href="${h(contact(product))}">${h(config.support)}</a>. Include ${product.name} in your subject.</p><p>See the <a href="${href('privacy/')}">website privacy policy</a> for information about visits to this site.</p></section>
+      </article>`,
+  })
+}
+
+document('support/', { title:'Browser Tools Studio Support | Chrome and Edge Extensions',
+  description:'Troubleshoot Tablattice, GuideRivet and FieldStencil. Get setup instructions, demo pages, local data help, and the shared support contact.',
+  body:`<div class="narrow doc-intro"><h1>Get support</h1><p>Find help for a browser extension or contact the independent developer.</p>
+    ${button('Email support',contact(),true)} <a class="contact-link" href="${h(contact())}">${h(config.support)}</a></div>
+    <article class="narrow article"><section class="callout"><h2>Before contacting support</h2>
+    <p>Include the product name, browser and extension versions, what you expected, and exact steps that reproduce the issue. Try the corresponding sample page so you can describe what happens with public data. Remove passwords, license keys, customer records and private screenshots from your message.</p></section>
+    ${products.map(product => `<section class="${product.theme}" id="${product.id}"><h2>${product.name}</h2>
+      ${questions(product.questions)}<div class="actions home-notes">${button('Setup guide',href(product.id+'/guide/'))}
+      ${button('Sample page',href(product.id+'/demo/'))}${button('Email about '+product.name,contact(product))}</div></section>`).join('')}
+    <section><h2>Installation and updates</h2><p>Use the official listing for your browser after the store makes it public. Pin the extension, open a regular webpage, and click its toolbar icon. Browser settings pages, stores and centrally managed browser policies can limit extension access.</p></section>
+    </article>`,
+})
+
+document('privacy/', { title:'Website Privacy | Browser Tools Studio',
+  description:'How Browser Tools Studio handles website visits and shared support email. Includes links to the privacy policy for each extension.',
+  body:`<div class="narrow doc-intro"><h1>Website privacy</h1><p>Effective November 30, 2026.</p></div><article class="narrow article">
+  ${section('Hosting and website visits','This static documentation site is hosted by GitHub Pages. GitHub can process technical request information, such as an IP address, to deliver and protect its service. This site has no account sign-in, advertising pixels, analytics scripts or support form.')}
+  <section><h2>Support by email</h2><p>If you email us, we receive the information you choose to send. We use it for support or to handle your request. Do not include passwords, payment details, private screenshots or license keys. Contact <a class="contact-link" href="${h(contact())}">${h(config.support)}</a> to ask about access, corrections or deletion.</p></section>
+  <section><h2>Individual extension privacy policies</h2><ul>${products.map(product => `<li><a href="${href(product.id+'/privacy/')}">${product.name} privacy policy</a></li>`).join('')}</ul>
+  <p>GitHub separately describes how it processes information in its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p></section></article>`,
+})
+document('404.html', { title:'Page not found | Browser Tools Studio',description:'Find available extension documentation and support.',robot:'noindex, follow',
+  body:`<div class="narrow not-found stack"><h1>Page not found</h1><p>Find the product guides or contact support from the homepage.</p><div>${button('Go to the homepage',href(),true)}</div></div>`,
+})
+put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+  paths.map(entry => '  <url><loc>'+h(entry)+'</loc></url>\n').join('')+'</urlset>\n')
+console.log(`Built ${paths.length} indexable pages, 3 demo pages, and a 404 page for ${base.href}`)

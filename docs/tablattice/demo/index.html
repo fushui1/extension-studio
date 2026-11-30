@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex, follow"><meta charset="UTF-8"><title>Tablattice demo catalog</title>
+<style>body{font:15px system-ui;color:#172338;background:#f3f8fc;padding:36px 52px;margin:0}main{background:white;padding:28px;border:1px solid #cfd9e3;border-radius:16px}h1{margin:0}p{color:#62748a}table{border-collapse:collapse;width:100%;margin-top:24px}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #e2edf4}th{color:#435a6e;background:#f0f5f8}tr:nth-child(even){background:#fbfcff}button{font:inherit;margin-top:16px;padding:8px;border:1px solid #ccc;border-radius:6px;background:white}</style></head>
+<body><main><h1>Northline Product Catalog</h1><p>Product availability and pricing for the retail team.</p>
+<table aria-label="Product pricing"><thead><tr><th>Name</th><th>SKU</th><th>Category</th><th>Price</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+<button id="next">Next page</button></main>
+<script>
+const $ = id => document.getElementById(id);
+const names = ['Pro Wireless Mouse','Mechanical Keyboard','USB-C Hub 7-in-1','Ergonomic Desk Chair','4K Monitor','Workspace Lamp','Standing Desk','Webcam 4K','Noise-Canceling Headphones'];
+let page = 0;
+function update(){
+  $('rows').replaceChildren();
+  const count = page ? 16 : 170;
+  for(let i=0;i<count;i++){
+    const row = $('rows').insertRow(), sku=100*i+page;
+    [names[i%names.length], 'NL-'+(sku+1000), ['Accessories','Electronics','Furniture'][i%3], '$'+(35+(i*19)%189)+'.00', ['In stock','In stock','Low stock','Out of stock'][i%4]].forEach(v=>row.insertCell().textContent=v);
+  }
+  $('next').disabled = page >= 2;
+}
+$('next').onclick = () => { page++; update(); };update();
+</script></body></html>
