@@ -130,7 +130,7 @@ for (const product of products) {
   document(dir, { title:product.meta,description:product.description,product,
     json:{'@context':'https://schema.org','@type':'SoftwareApplication',name:product.name,url:url(dir),
       operatingSystem:'Chrome and Microsoft Edge on desktop',applicationCategory:'BrowserApplication',
-      description:product.description,softwareVersion:'1.0.1',image:url('assets/'+product.id+'/'+product.shot),
+      description:product.description,softwareVersion:product.version,image:url('assets/'+product.id+'/'+product.shot),
       offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
     body:`<section class="product-hero ${product.theme}"><div class="wrap product-layout"><div class="product-copy">
       <div class="product-kicker">${icon(product)}${product.name}</div><h1>${h(product.title)}</h1><p>${h(product.description)}</p>

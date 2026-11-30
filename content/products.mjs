@@ -1,6 +1,6 @@
 export const products = [
   {
-    id: 'tablattice', name: 'Tablattice', source: 'gridsnap', theme: 'mint',
+    id: 'tablattice', version: '1.0.2', name: 'Tablattice', source: 'gridsnap', theme: 'mint',
     title: 'Export web tables to CSV',
     meta: 'Tablattice | Export Web Tables to CSV for Excel',
     description: 'Capture a table or repeating list from the current webpage, clean the rows in a workbench, and download CSV for Excel. Tablattice processes the selection locally.',
@@ -26,12 +26,12 @@ export const products = [
       ['How do I remove captured data?','Open Tablattice settings, select Privacy, and choose Clear local data. Downloads and anything already copied outside the extension are managed separately by your browser or operating system.'],
     ],
     access: 'Tablattice uses activeTab and scripting to inspect the page after you open the extension. The storage permission keeps settings and local state in your browser. The release does not require standing access to websites.',
-    local: 'Selected tables, repeated lists, and a working dataset can be read and stored on your device. A copied result is placed on your clipboard. A downloaded CSV is saved wherever your browser saves downloads.',
+    local: 'Selected tables, repeated lists, and a working dataset can be read and stored on your device using AES-GCM and a browser-local key. A copied result is placed on your clipboard. A downloaded CSV is saved wherever your browser saves downloads.',
     control: 'Use Settings → Privacy → Clear local data to remove local captures. Uninstalling removes extension storage. Remove exported files or copied data separately.',
     related: ['Working with UTF-8 CSV','Use a UTF-8 BOM when the spreadsheet program needs it. For long numeric IDs and codes with leading zeros, import the field as Text. If the preview shows only one column, change the delimiter in the spreadsheet import dialog.'],
   },
   {
-    id: 'guiderivet', name: 'GuideRivet', source: 'sopflow', theme: 'iris',
+    id: 'guiderivet', version: '1.0.2', name: 'GuideRivet', source: 'sopflow', theme: 'iris',
     title: 'Record step-by-step SOP guides',
     meta: 'GuideRivet | Local SOP Recorder and Step-by-Step Guides',
     description: 'Record browser steps with screenshots, edit and redact the guide locally, and export PDF, HTML, or Markdown for training and handoffs.',
@@ -57,12 +57,12 @@ export const products = [
       ['Which format should I choose?','Use PDF for sharing, HTML for an independent browser document, and Markdown ZIP when you want the source text and image files.'],
     ],
     access: 'GuideRivet uses activeTab and scripting for a recording that you start. The storage permission keeps preferences and recording state locally. To continue across pages of a selected site, the extension asks for optional access to that site.',
-    local: 'Guide titles, notes, screenshots, annotations and the draft library are stored in your browser. The extension does not upload these materials. Image edits affect the file generated for export. The editable draft can still contain the original screenshot.',
+    local: 'Guide titles, notes, screenshots, annotations and the draft library are stored in your browser using AES-GCM and a browser-local key. The extension does not upload these materials. Image edits affect the file generated for export. The editable draft can still contain the original screenshot.',
     control: 'Delete an individual draft or choose the clear-local-data action in settings. Removing the browser extension clears its local extension storage. Remove previously exported guides separately.',
     related: ['Write steps that someone can follow','Include the required user role, identify the exact screen, and describe the result a teammate should see after each meaningful action. Put exceptions and approval rules in notes where they matter.'],
   },
   {
-    id: 'fieldstencil', name: 'FieldStencil', source: 'formsnap', theme: 'amber',
+    id: 'fieldstencil', version: '1.0.2', name: 'FieldStencil', source: 'formsnap', theme: 'amber',
     title: 'Fill QA forms with test data',
     meta: 'FieldStencil | Form Autofill for QA and Test Profiles',
     description: 'Fill web forms with local sample data and reusable field rules for QA. Supports common inputs, open Shadow DOM and same-origin frames.',
