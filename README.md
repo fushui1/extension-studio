@@ -5,7 +5,7 @@ Product directory, practical guides, pricing, support, policies and review acces
 ## Add an extension
 
 1. Create a product module and its guides under `content/products/`. Register it in `content/products.mjs`, use a stable URL slug and assign a category from `content/catalog.mjs`.
-2. Add the screenshots, icon and sample page in `assets/` using the filenames in the product module. Product pages, guides and privacy pages keep their own URLs. The extension directory, guide library, sitemap and metadata update from the same catalog.
+2. Set `source` to match the sibling extension repository, such as `gridsnap` for `../gridsnap-extension`. The build reads the icon from `public/icon/128.png`, the configured screenshot from `store/media/` and a fictional sample from `tests/fixtures/demo.html` in that repository. The extension directory, guide library, sitemap and metadata update from the same catalog.
 3. For products with paid plans, add plan and review copy in `content/billing.mjs`. Put a compiled Free review ZIP in `assets/` using the `reviewArchive` filename. Publish optional store links in `site.config.json` after verifying the actual public listings.
 4. Run `node build.mjs`, preview the project subpath with `node preview.mjs`, and commit the source and generated `docs/`. Verify the deployed product page, policies and any downloads using the HTTPS checks in `AGENTS.md`.
 

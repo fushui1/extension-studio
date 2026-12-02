@@ -98,6 +98,7 @@ ${metadata}</head><body>${navigation()}<main id="main">${body}</main>${footer()}
 }
 
 copy(join(root,'assets/site.css'), 'assets/site.css')
+copy(join(root,'assets/demo.css'), 'assets/demo.css')
 copy(join(root,'assets/tablattice-review.mjs'), 'assets/tablattice/review.js')
 put('.nojekyll', '')
 for (const product of products) {
@@ -105,9 +106,9 @@ for (const product of products) {
   copy(join(repo,'public/icon/128.png'),'assets/'+product.id+'/icon.png')
   copy(join(repo,'store/media',product.shot),'assets/'+product.id+'/'+product.shot)
   const demo = readFileSync(join(repo,'tests/fixtures/demo.html'),'utf8')
-  put(product.id+'/demo/index.html', demo.replace(/<head>/i,
-    '<head><meta name="robots" content="noindex, follow">').replace(/<html lang="en"><meta/i,
-    '<html lang="en"><meta name="robots" content="noindex, follow"><meta'))
+  put(product.id+'/demo/index.html', demo.replace(/<meta\s+charset=[^>]+>/i, charset =>
+    `${charset}<meta name="robots" content="noindex, follow"><meta name="viewport" content="width=device-width, initial-scale=1">` +
+    `<link rel="stylesheet" href="${href('assets/demo.css')}">`))
   if (billing[product.id]) {
     const archive = reviewArchive(product)
     copy(join(root,'assets',archive), 'assets/'+product.id+'/'+archive)

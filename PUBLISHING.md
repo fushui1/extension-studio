@@ -15,3 +15,9 @@ Date 2026-11-30. GitHub Pages source is `main /docs` with HTTPS enforced.
 The owner approved the GitHub-managed default hostname with the www exception. Canonical, social metadata, structured data and sitemap use only `https://fushui1.github.io/extension-studio/` and its paths. Reviewer demo pages carry noindex.
 
 Verified the Search Console URL-prefix property by serving the Google verification file under `docs/`. Keep that file present on future deployments. The sitemap served at `/extension-studio/sitemap.xml` returns 200 and lists 12 verified canonical URLs. The three demo pages return 200 and carry noindex.
+
+## December 2, 2026 catalog and plan launch
+
+The public catalog and sitemap now define 27 indexable URLs, including six practical guides and product-specific terms and refund policies. The three demo and three review routes carry noindex. The sitemap, canonical URLs and Open Graph URLs matched all 27 indexable pages. Each downloadable Free review package was checked against its built ZIP and read successfully.
+
+On the public site, the HTTP apex host issued one 301 to the same HTTPS path for the project root, GuideRivet terms, FieldStencil review and an unknown route. The latter two preserved `?note=a%2Bb%20c` in Location. Their HTTPS targets returned 200 for known paths and 404 for the unknown route. The same four checks on the HTTP `www` alias returned 404, and all four HTTPS alias requests failed TLS hostname validation. The approved GitHub-managed hostname exception still applies.

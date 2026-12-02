@@ -1,0 +1,7 @@
+@media (max-width: 700px) {
+  body:has(main > table) { padding: 16px }
+  main:has(> table) { padding: 16px }
+  main .cards { grid-template-columns: 1fr }
+  main section:has(label) { grid-template-columns: 1fr }
+  main table { display: block; max-width: 100%; overflow-x: auto }
+}
