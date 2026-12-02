@@ -2,7 +2,8 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { products } from './content/products.mjs'
-import { tablatticeReview, reviewDownload } from './content/tablattice-review.mjs'
+import { categories, validateCatalog } from './content/catalog.mjs'
+import { billing, billingPages, billingPrivacy, renderPricing, reviewArchive } from './content/billing.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const output = join(root, 'docs')
@@ -10,6 +11,7 @@ const config = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'))
 const base = new URL(config.base)
 const name = 'Browser Tools Studio'
 const paths = []
+validateCatalog(products)
 if (base.protocol !== 'https:' || !base.pathname.endsWith('/') ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.support)) throw new Error('Invalid public site configuration')
 
@@ -61,8 +63,9 @@ function storeActions(product) {
 }
 function navigation() {
   return `<a class="jump" href="#main">Skip to content</a><header><div class="wrap mast">
-<a class="wordmark" href="${href()}"><span class="marks">${products.map(icon).join('')}</span>${name}</a>
-<nav aria-label="Primary"><a href="${href('#products')}">Extensions</a><a href="${href('#guides')}">Guides</a><a href="${href('support/')}">Support</a></nav>
+<a class="wordmark" href="${href()}"><span class="marks">${products.slice(0,3).map(icon).join('')}</span>${name}</a>
+<nav aria-label="Primary"><a href="${href('extensions/')}">Extensions</a><a href="${href('guides/')}">Guides</a>
+<a href="${href('pricing/')}">Pricing</a><a href="${href('support/')}">Support</a></nav>
 </div></header>`
 }
 function footer() {
@@ -71,9 +74,7 @@ function footer() {
 <div><h3>Extension privacy</h3>${products.map(product => `<a href="${href(product.id+'/privacy/')}">${product.name}</a>`).join('')}</div>
 <div><h3>Help</h3><a href="${href('support/')}">Support and troubleshooting</a>
 <a href="${href('privacy/')}">Website privacy</a>
-<a href="${href('tablattice/#pricing')}">Tablattice pricing</a>
-<a href="${href('tablattice/terms/')}">Tablattice terms</a>
-<a href="${href('tablattice/refunds/')}">Tablattice refunds and cancellations</a>
+<a href="${href('pricing/')}">Plans, terms and refunds</a>
 <a class="contact-link" href="${h(contact())}">${h(config.support)}</a></div>
 </div></footer>`
 }
@@ -98,7 +99,6 @@ ${metadata}</head><body>${navigation()}<main id="main">${body}</main>${footer()}
 
 copy(join(root,'assets/site.css'), 'assets/site.css')
 copy(join(root,'assets/tablattice-review.mjs'), 'assets/tablattice/review.js')
-copy(join(root,'assets',reviewDownload), 'assets/tablattice/'+reviewDownload)
 put('.nojekyll', '')
 for (const product of products) {
   const repo = join(root,'..',product.source+'-extension')
@@ -108,13 +108,24 @@ for (const product of products) {
   put(product.id+'/demo/index.html', demo.replace(/<head>/i,
     '<head><meta name="robots" content="noindex, follow">').replace(/<html lang="en"><meta/i,
     '<html lang="en"><meta name="robots" content="noindex, follow"><meta'))
+  if (billing[product.id]) {
+    const archive = reviewArchive(product)
+    copy(join(root,'assets',archive), 'assets/'+product.id+'/'+archive)
+  }
 }
 
-const cards = products.map(product => `<article class="card ${product.theme}">
+const productCard = product => `<article class="card ${product.theme}">
 <img class="card-hero" loading="lazy" src="${asset(product,product.shot)}" width="1280" height="800" alt="${h(product.alt)}">
 <div class="card-detail">${icon(product)}<h3>${product.name}</h3>
-<p>${h(product.purpose)}</p><a href="${href(product.id+'/') }">Explore ${product.name}</a></div></article>`).join('')
-const guideCards = products.map(product => `<article class="card"><div class="card-detail">
+<p>${h(product.purpose)}</p><a href="${href(product.id+'/') }">Explore ${product.name}</a></div></article>`
+const sourceList = (items, link, label) => ({ '@context':'https://schema.org','@type':'ItemList',
+  itemListElement:items.map((item,index)=>({'@type':'ListItem',position:index+1,url:url(link(item)),name:label(item)})) })
+const guidePath = (product, guide) => product.id + '/guides/' + guide.slug + '/'
+const guideCard = (product, guide) => `<article class="card"><div class="card-detail">
+<h3><a href="${href(guidePath(product,guide))}">${h(guide.title)}</a></h3>
+<p>${h(guide.summary)}</p></div></article>`
+const cards = products.slice(0,6).map(productCard).join('')
+const guideCards = products.slice(0,6).map(product => `<article class="card"><div class="card-detail">
 <h3><a href="${href(product.id+'/guide/')}">${h(product.guideTitle)}</a></h3><p>${h(product.guideSummary)}</p></div></article>`).join('')
 document('', {
   title: 'Browser Tools Studio | Local Extensions for Chrome and Edge',
@@ -122,18 +133,51 @@ document('', {
   json: { '@context':'https://schema.org','@type':'WebSite',name,url:url() },
   body: `<section class="wrap home-hero"><div class="intro">
     <h1>Local tools for everyday browser work.</h1>
-    <p>Export a table, document a repeatable task, or fill a QA form. Three focused extensions for desktop Chrome and Edge.</p>
-    <div class="actions">${button('Find an extension',href()+'#products',true)}${button('Get support',href('support/'))}</div></div>
-    <div class="studio-panel" aria-label="Choose a task">${products.map(product =>
+    <p>Export a table, document a repeatable task, or fill a QA form. Find practical extensions for desktop Chrome and Edge.</p>
+    <div class="actions">${button('Browse extensions',href('extensions/'),true)}${button('See pricing',href('pricing/'))}</div></div>
+    <div class="studio-panel" aria-label="Choose a task">${products.slice(0,4).map(product =>
       `<a href="${href(product.id+'/')}"><div>${icon(product)}<span>${product.name}</span></div><small>${h(product.title)}</small></a>`).join('')}</div>
   </section><section class="wrap home-section" id="products"><h2>Find the tool for your task</h2><div class="cards">${cards}</div></section>
   <section class="wrap home-section" id="guides"><h2>Get started with a sample workflow</h2><div class="cards">${guideCards}</div>
-  <p class="home-notes">The demo pages contain fictional examples. They let you test an extension without opening a customer record or a live order.</p></section>`,
+  <p class="home-notes">The demo pages contain fictional examples. They let you test an extension without opening a customer record or a live order.</p>
+  <div class="actions home-notes">${button('Browse the guide library',href('guides/'))}</div></section>`,
+})
+
+document('extensions/', {
+  title: 'Extension Directory | Browser Tools Studio',
+  description: 'Browse desktop Chrome and Edge extensions for spreadsheet export, workflow documentation and web form QA. Compare free capabilities, browse guides and try sample workflows.',
+  json: sourceList(products,p=>p.id+'/',p=>p.name),
+  body: `<div class="wrap doc-intro"><h1>Browser extensions by task</h1><p>Choose an extension for the work you want to do. Each has a setup guide, a free workflow you can try, and its own privacy policy.</p></div>
+  ${Object.entries(categories).map(([id,category]) => {
+    const items=products.filter(product=>product.category===id)
+    return items.length ? `<section class="wrap feature-section" id="${id}"><h2>${h(category.name)}</h2>
+    <p class="section-lead">${h(category.description)}</p><div class="cards blocks directory-grid">${items.map(productCard).join('')}</div></section>` : ''
+  }).join('')}`,
+})
+
+const library = products.flatMap(product=>product.guides.map(guide=>({product,guide})))
+document('guides/', {
+  title: 'Browser Extension Guides | Browser Tools Studio',
+  description: 'Practical guides for exporting web tables to spreadsheets, documenting browser workflows, redacting screenshots and testing forms with synthetic values.',
+  json: sourceList(library,item=>guidePath(item.product,item.guide),item=>item.guide.title),
+  body: `<div class="wrap doc-intro"><h1>Guide library</h1><p>Work through an example using fictional data, then apply the same steps to a page you are authorized to use.</p></div>
+  ${products.map(product=>`<section id="${product.id}" class="wrap feature-section ${product.theme}"><h2>${product.name}</h2>
+  <p class="section-lead">${h(product.description)}</p>
+  <div class="cards blocks"><article class="card"><div class="card-detail"><h3><a href="${href(product.id+'/guide/')}">Quick start</a></h3><p>${h(product.guideSummary)}</p></div></article>
+  ${product.guides.map(guide=>guideCard(product,guide)).join('')}</div></section>`).join('')}`,
+})
+
+document('pricing/', {
+  title: 'Extension Pricing and Policies | Browser Tools Studio',
+  description: 'See Free features and planned Pro pricing for Tablattice, GuideRivet and FieldStencil. Find each extension’s terms, refunds, privacy policy and no-account trial.',
+  body: `<div class="wrap doc-intro"><h1>Extension pricing and policies</h1>
+  <p>Plans are specific to each extension. Free features are available without an account. Paid plans will open after payment review.</p></div>
+  ${products.filter(product=>billing[product.id]).map(product=>renderPricing(product,{href,button,id:product.id})).join('')}`,
 })
 
 for (const product of products) {
   const dir = product.id + '/'
-  const hasReview = product.id === 'tablattice'
+  const hasReview = Object.hasOwn(billing,product.id)
   const screenshot = `<figure class="picture"><img src="${asset(product,product.shot)}" width="1280" height="800" alt="${h(product.alt)}"><figcaption>${product.name} on a sample workflow.</figcaption></figure>`
   const productLink = `<a class="back" href="${href(dir)}">${product.name}</a>`
   document(dir, { title:product.meta,description:product.description,product,
@@ -148,7 +192,11 @@ for (const product of products) {
       ${storeActions(product)}</div>${screenshot}</div></section>
       <section class="wrap feature-section ${product.theme}"><h2>What you can do</h2><div class="cards blocks">${product.features.map(([title,copy]) =>
         `<article class="card"><h3>${h(title)}</h3><p>${h(copy)}</p></article>`).join('')}</div></section>
-      ${hasReview ? tablatticeReview.pricing({ href, button }) : ''}
+      <section class="wrap feature-section ${product.theme}"><h2>Where ${product.name} fits</h2>
+      <div class="cards blocks">${product.useCases.map(([heading,copy])=>`<article class="card"><h3>${h(heading)}</h3><p>${h(copy)}</p></article>`).join('')}</div></section>
+      ${hasReview ? renderPricing(product,{ href, button }) : ''}
+      <section class="wrap feature-section ${product.theme}"><h2>Practical ${product.name} guides</h2>
+      <div class="cards blocks article-grid">${product.guides.map(guide=>guideCard(product,guide)).join('')}</div></section>
       <section class="narrow feature-section ${product.theme}"><h2>Common questions</h2>${questions(product.questions)}
       <div class="actions home-notes">${button('Read the privacy policy',href(dir+'privacy/'))}${button('Get '+product.name+' support',href('support/')+'#'+product.id)}</div></section>`,
   })
@@ -166,15 +214,34 @@ for (const product of products) {
       ${section('Processing and storage on your device',product.local)}
       ${section('Browser permissions',product.access)}
       ${section('What leaves the browser','In this release, the extension sends no user content or usage analytics to the developer. It has no cloud account, third-party tracking or advertising. The first release has no active checkout or license server.','Opening a support or privacy link in your browser is a separate visit to this website. If you contact support, the email service receives your address, message, and any attachments you decide to send.')}
-      ${hasReview ? tablatticeReview.privacy() : ''}
+      ${hasReview ? billingPrivacy(product) : ''}
       ${section('Retention, access and deletion',product.control,'Support messages are used to diagnose the issue or respond to your request. They may be kept while needed for support or to meet applicable obligations. You can request access, correction or deletion of information you shared with support.')}
       ${section('Limited Use','The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. Extension data is not sold or used for advertising or credit decisions.')}
       <section><h2>Contact</h2><p>Privacy and support requests go to <a class="contact-link" href="${h(contact(product))}">${h(config.support)}</a>. Include ${product.name} in your subject.</p><p>See the <a href="${href('privacy/')}">website privacy policy</a> for information about visits to this site.</p></section>
       </article>`,
   })
   if (hasReview) {
-    const links = { href, button, section, contact: contact(product), support: config.support }
-    for (const [slug, page] of Object.entries(tablatticeReview.pages(links))) document(dir+slug+'/', { ...page, product })
+    const links = { href, button, section, contact: contact(product), support: config.support, escape:h,
+      publishedListing:config.listings?.[product.id] }
+    for (const [slug, page] of Object.entries(billingPages(product,links))) document(dir+slug+'/', { ...page, product })
+  }
+  for (const guide of product.guides) {
+    const route = guidePath(product,guide)
+    const next = product.guides.filter(item=>(guide.next ?? []).includes(item.slug))
+    document(route,{
+      title:guide.title+' | '+product.name,
+      description:guide.summary,
+      product,
+      json:{'@context':'https://schema.org','@type':'Article',headline:guide.title,description:guide.summary,
+        mainEntityOfPage:url(route),datePublished:config.updated,
+        author:{'@type':'Organization',name,url:url()}},
+      body:`<div class="narrow doc-intro ${product.theme}"><a class="back" href="${href('guides/#'+product.id)}">Guides</a>
+      <h1>${h(guide.title)}</h1><p>${h(guide.summary)}</p></div><article class="narrow article ${product.theme}">
+      <p>${h(guide.intro)}</p>${guide.sections.map(([heading,copy])=>section(heading,copy)).join('')}
+      <section class="callout"><h2>Try this workflow</h2><div class="actions">${button('Open the sample page',href(dir+'demo/'),true)}
+      ${button('Explore '+product.name,href(dir))}${hasReview ? button('Get the free review build',href(dir+'review/')) : ''}</div></section>
+      ${next.length ? `<section><h2>Related guides</h2><div class="cards blocks">${next.map(g=>guideCard(product,g)).join('')}</div></section>` : ''}</article>`,
+    })
   }
 }
 
@@ -204,4 +271,4 @@ document('404.html', { title:'Page not found | Browser Tools Studio',description
 })
 put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   paths.map(entry => '  <url><loc>'+h(entry)+'</loc></url>\n').join('')+'</urlset>\n')
-console.log(`Built ${paths.length} indexable pages, 3 demo pages, and a 404 page for ${base.href}`)
+console.log(`Built ${paths.length} indexable pages, ${products.length} sample pages, and a 404 page for ${base.href}`)

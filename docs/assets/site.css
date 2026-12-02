@@ -16,3 +16,10 @@ header{border-bottom:1px solid var(--line);background:#fff}.mast{min-height:4.6r
 .trial-card th{background:var(--tint)}
 .trial-card tr:last-child td{border-bottom:0}
 button.button{cursor:pointer;font-family:inherit}
+.cards.directory-grid,.cards.article-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+.directory-grid>.card:only-child{display:grid;grid-template-columns:minmax(12rem,30%) 1fr;align-items:center}
+.directory-grid>.card:only-child .card-hero{border-bottom:0;border-right:1px solid var(--line)}
+.directory-grid>.card:only-child .card-detail{padding:1.4rem 1.6rem}
+.plan-section{border-bottom:1px solid var(--line)}
+.plan-section:last-of-type{border-bottom:0}
+@media(max-width:36rem){.directory-grid>.card:only-child{grid-template-columns:1fr}.directory-grid>.card:only-child .card-hero{border-right:0;border-bottom:1px solid var(--line)}}
