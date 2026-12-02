@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url'
 
 const base = '/extension-studio/'
 const root = fileURLToPath(new URL('./docs/', import.meta.url))
-const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.png':'image/png', '.xml':'application/xml' }
+const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.png':'image/png',
+  '.xml':'application/xml', '.js':'text/javascript; charset=utf-8', '.zip':'application/zip' }
 createServer(async(req,res) => {
   const path = new URL(req.url, 'http://127.0.0.1').pathname
   const candidate = resolve(join(root,path.slice(base.length),path.endsWith('/') ? 'index.html' : ''))

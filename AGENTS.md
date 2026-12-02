@@ -6,4 +6,4 @@ On November 30, 2026 the owner explicitly approved the GitHub-managed `.github.i
 
 Enforce HTTPS in GitHub Pages. Verify the first response and Location for HTTP, then verify HTTPS 200 and a genuine 404 on an unknown route. Check the project root, a product or privacy path, and encoded query parameters including `%2B` and `%20`. The HTTPS origin must match canonical, sitemap, Open Graph and JSON-LD URLs.
 
-Publish only the static product documentation, reviewer demos, support and privacy pages in `docs/`. Keep checkout, secrets and unrelated source repositories outside the public Pages repository.
+Publish static product documentation, plan information, product policies, reviewer demos and support in `docs/`. Reviewer downloads may contain the verified compiled free build. Keep checkout, customer accounts, payment data, secrets and private extension source outside the public Pages repository.

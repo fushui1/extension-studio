@@ -2,6 +2,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { products } from './content/products.mjs'
+import { tablatticeReview, reviewDownload } from './content/tablattice-review.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const output = join(root, 'docs')
@@ -69,10 +70,14 @@ function footer() {
 <div><h3>${name}</h3><p>Independent browser extensions for spreadsheets, workflow documentation, and form testing.</p></div>
 <div><h3>Extension privacy</h3>${products.map(product => `<a href="${href(product.id+'/privacy/')}">${product.name}</a>`).join('')}</div>
 <div><h3>Help</h3><a href="${href('support/')}">Support and troubleshooting</a>
-<a href="${href('privacy/')}">Website privacy</a><a class="contact-link" href="${h(contact())}">${h(config.support)}</a></div>
+<a href="${href('privacy/')}">Website privacy</a>
+<a href="${href('tablattice/#pricing')}">Tablattice pricing</a>
+<a href="${href('tablattice/terms/')}">Tablattice terms</a>
+<a href="${href('tablattice/refunds/')}">Tablattice refunds and cancellations</a>
+<a class="contact-link" href="${h(contact())}">${h(config.support)}</a></div>
 </div></footer>`
 }
-function document(relative, { title, description, body, product, robot = 'index, follow', json }) {
+function document(relative, { title, description, body, product, robot = 'index, follow', json, script }) {
   const canonical = url(relative)
   const image = product ? url('assets/'+product.id+'/'+product.shot) : url('assets/tablattice/02-workbench.png')
   const index = !robot.startsWith('noindex')
@@ -87,10 +92,13 @@ ${index ? `<link rel="canonical" href="${h(canonical)}">` : ''}
 <meta property="og:description" content="${h(description)}"><meta property="og:url" content="${h(canonical)}">
 <meta property="og:image" content="${h(image)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${asset(product??products[0],'icon.png')}"><link rel="stylesheet" href="${href('assets/site.css')}">
-${metadata}</head><body>${navigation()}<main id="main">${body}</main>${footer()}</body></html>\n`)
+${script ? `<script type="module" src="${href(script)}"></script>` : ''}
+${metadata}</head><body>${navigation()}<main id="main">${body}</main>${footer()}</body></html>\n`.replace(/[ \t]+$/gm, ''))
 }
 
 copy(join(root,'assets/site.css'), 'assets/site.css')
+copy(join(root,'assets/tablattice-review.mjs'), 'assets/tablattice/review.js')
+copy(join(root,'assets',reviewDownload), 'assets/tablattice/'+reviewDownload)
 put('.nojekyll', '')
 for (const product of products) {
   const repo = join(root,'..',product.source+'-extension')
@@ -125,6 +133,7 @@ document('', {
 
 for (const product of products) {
   const dir = product.id + '/'
+  const hasReview = product.id === 'tablattice'
   const screenshot = `<figure class="picture"><img src="${asset(product,product.shot)}" width="1280" height="800" alt="${h(product.alt)}"><figcaption>${product.name} on a sample workflow.</figcaption></figure>`
   const productLink = `<a class="back" href="${href(dir)}">${product.name}</a>`
   document(dir, { title:product.meta,description:product.description,product,
@@ -134,10 +143,12 @@ for (const product of products) {
       offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
     body:`<section class="product-hero ${product.theme}"><div class="wrap product-layout"><div class="product-copy">
       <div class="product-kicker">${icon(product)}${product.name}</div><h1>${h(product.title)}</h1><p>${h(product.description)}</p>
-      <div class="actions">${button('Read the setup guide',href(dir+'guide/'),true)}${button('Open sample page',href(dir+'demo/'))}</div>
+      <div class="actions">${button('Read the setup guide',href(dir+'guide/'),true)}${button('Open sample page',href(dir+'demo/'))}
+      ${hasReview ? button('Try Tablattice',href(dir+'review/')) + button('Pricing',href(dir+'#pricing')) : ''}</div>
       ${storeActions(product)}</div>${screenshot}</div></section>
       <section class="wrap feature-section ${product.theme}"><h2>What you can do</h2><div class="cards blocks">${product.features.map(([title,copy]) =>
         `<article class="card"><h3>${h(title)}</h3><p>${h(copy)}</p></article>`).join('')}</div></section>
+      ${hasReview ? tablatticeReview.pricing({ href, button }) : ''}
       <section class="narrow feature-section ${product.theme}"><h2>Common questions</h2>${questions(product.questions)}
       <div class="actions home-notes">${button('Read the privacy policy',href(dir+'privacy/'))}${button('Get '+product.name+' support',href('support/')+'#'+product.id)}</div></section>`,
   })
@@ -149,17 +160,22 @@ for (const product of products) {
       <section><h2>Troubleshooting</h2>${questions(product.questions)}</section></article>`,
   })
   document(dir+'privacy/', { title:product.name+' Privacy Policy',description:'What '+product.name+' reads, how browser-local data is stored, and how to delete it or contact the developer.',product,
-    body:`<div class="narrow doc-intro">${productLink}<h1>${product.name} privacy policy</h1><p>Effective November 30, 2026 · First public extension release</p></div>
+    body:`<div class="narrow doc-intro">${productLink}<h1>${product.name} privacy policy</h1><p>${hasReview ? 'Updated December 2, 2026' : 'Effective November 30, 2026 · First public extension release'}</p></div>
       <article class="narrow article">
       ${section('What this extension does',product.purpose)}
       ${section('Processing and storage on your device',product.local)}
       ${section('Browser permissions',product.access)}
       ${section('What leaves the browser','In this release, the extension sends no user content or usage analytics to the developer. It has no cloud account, third-party tracking or advertising. The first release has no active checkout or license server.','Opening a support or privacy link in your browser is a separate visit to this website. If you contact support, the email service receives your address, message, and any attachments you decide to send.')}
+      ${hasReview ? tablatticeReview.privacy() : ''}
       ${section('Retention, access and deletion',product.control,'Support messages are used to diagnose the issue or respond to your request. They may be kept while needed for support or to meet applicable obligations. You can request access, correction or deletion of information you shared with support.')}
       ${section('Limited Use','The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. Extension data is not sold or used for advertising or credit decisions.')}
       <section><h2>Contact</h2><p>Privacy and support requests go to <a class="contact-link" href="${h(contact(product))}">${h(config.support)}</a>. Include ${product.name} in your subject.</p><p>See the <a href="${href('privacy/')}">website privacy policy</a> for information about visits to this site.</p></section>
       </article>`,
   })
+  if (hasReview) {
+    const links = { href, button, section, contact: contact(product), support: config.support }
+    for (const [slug, page] of Object.entries(tablatticeReview.pages(links))) document(dir+slug+'/', { ...page, product })
+  }
 }
 
 document('support/', { title:'Browser Tools Studio Support | Chrome and Edge Extensions',

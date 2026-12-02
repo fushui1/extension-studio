@@ -6,3 +6,13 @@ header{border-bottom:1px solid var(--line);background:#fff}.mast{min-height:4.6r
 @media(max-width:54rem){.home-hero,.product-layout{grid-template-columns:1fr;gap:1.5rem}.home-hero{padding-top:3.2rem}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.picture{max-width:46rem}}
 @media(max-width:36rem){.wrap,.narrow{width:calc(100% - 2rem)}.mast{align-items:flex-start;flex-direction:column;gap:.5rem;padding:.7rem 0}.mast nav{gap:.6rem 1rem}.home-hero,.product-hero{padding-top:2.1rem}.cards,.footer-grid{grid-template-columns:1fr}.footer-grid{gap:1.2rem}.studio-panel a{padding:.72rem}.doc-intro{padding-top:2rem}.foot{margin-top:2.8rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.section-lead{margin-top:.8rem;max-width:63ch}
+.plan-price strong{font-size:2rem;letter-spacing:-.05em}
+.plan-price span{font-size:.9rem}
+.trial-card{padding:1.25rem}
+.table-scroll{overflow:auto;margin:1rem 0;border:1px solid var(--line);border-radius:.6rem}
+.trial-card table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.trial-card th,.trial-card td{text-align:left;padding:.48rem .65rem;border-bottom:1px solid var(--line);white-space:nowrap}
+.trial-card th{background:var(--tint)}
+.trial-card tr:last-child td{border-bottom:0}
+button.button{cursor:pointer;font-family:inherit}
