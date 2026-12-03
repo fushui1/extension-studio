@@ -3,8 +3,15 @@
   "support": "aiprocessingrobot@gmail.com",
   "updated": "2026-12-02",
   "listings": {
+    "tablattice": {
+      "chrome": "https://chromewebstore.google.com/detail/enmamffmcaecfbpcoihegfjhgdodmcpd"
+    },
     "guiderivet": {
+      "chrome": "https://chromewebstore.google.com/detail/ofjccipdemhjjigmnokpcnhodcbjmeec",
       "edge": "https://microsoftedge.microsoft.com/addons/detail/jbmnnplnehgfnkgflcicakgppeibjikp"
+    },
+    "fieldstencil": {
+      "chrome": "https://chromewebstore.google.com/detail/djcbbkcoepkeialfiddnebjopabjhldc"
     }
   }
 }

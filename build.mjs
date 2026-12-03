@@ -57,9 +57,9 @@ function section(title, ...paragraphs) {
 }
 function storeActions(product) {
   const listing = config.listings?.[product.id] ?? {}
-  const options = [['Chrome Web Store',listing.chrome],['Edge Add-ons',listing.edge]].filter(([,link]) => link)
+  const options = [['Add to Chrome',listing.chrome],['Get it for Edge',listing.edge]].filter(([,link]) => link)
   if (!options.length) return '<p class="status">Desktop Chrome and Edge. Store links will appear here once the listings are public.</p>'
-  return `<div class="actions" aria-label="Browser stores">${options.map(([text,link]) => button(text, link, true)).join('')}</div>`
+  return `<div class="actions" aria-label="Browser stores">${options.map(([text,link],index) => button(text, link, index === 0)).join('')}</div>`
 }
 function navigation() {
   return `<a class="jump" href="#main">Skip to content</a><header><div class="wrap mast">
@@ -188,9 +188,10 @@ for (const product of products) {
       offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
     body:`<section class="product-hero ${product.theme}"><div class="wrap product-layout"><div class="product-copy">
       <div class="product-kicker">${icon(product)}${product.name}</div><h1>${h(product.title)}</h1><p>${h(product.description)}</p>
-      <div class="actions">${button('Read the setup guide',href(dir+'guide/'),true)}${button('Open sample page',href(dir+'demo/'))}
-      ${hasReview ? button('Try Tablattice',href(dir+'review/')) + button('Pricing',href(dir+'#pricing')) : ''}</div>
-      ${storeActions(product)}</div>${screenshot}</div></section>
+      ${storeActions(product)}
+      <div class="actions">${button('Read the setup guide',href(dir+'guide/'))}${button('Open sample page',href(dir+'demo/'))}
+      ${hasReview ? button('Try '+product.name,href(dir+'review/')) + button('Pricing',href(dir+'#pricing')) : ''}</div>
+      </div>${screenshot}</div></section>
       <section class="wrap feature-section ${product.theme}"><h2>What you can do</h2><div class="cards blocks">${product.features.map(([title,copy]) =>
         `<article class="card"><h3>${h(title)}</h3><p>${h(copy)}</p></article>`).join('')}</div></section>
       <section class="wrap feature-section ${product.theme}"><h2>Where ${product.name} fits</h2>

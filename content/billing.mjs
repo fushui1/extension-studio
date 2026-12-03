@@ -83,8 +83,8 @@ export function billingPages(product, { href, button, section, contact, support,
   const email = `<a href="${escape(contact)}">${escape(support)}</a>`
   const intro = (heading, line) => `<div class="narrow doc-intro ${product.theme}"><a class="back" href="${href(dir)}">${name}</a><h1>${heading}</h1><p>${line}</p></div>`
   const wide = `<article class="narrow article ${product.theme}">`
-  const publicStore = publishedListing?.edge ? button('Install from Edge Add-ons',publishedListing.edge,true) :
-    publishedListing?.chrome ? button('Install from Chrome Web Store',publishedListing.chrome,true) : ''
+  const publicStore = [['Install from Chrome Web Store',publishedListing?.chrome],['Install from Edge Add-ons',publishedListing?.edge]]
+    .filter(([,link]) => link).map(([label,link],index) => button(label,link,index === 0)).join('')
   const recurring = plan.interval === 'year' ? 'Monthly and annual plans renew at their stated interval until cancelled once paid plans open.' :
     'The monthly plan renews until cancelled. The one-time plan is a single purchase of Pro access.'
   return {
