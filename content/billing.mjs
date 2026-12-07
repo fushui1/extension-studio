@@ -1,3 +1,4 @@
+const waffoBuyerTerms = 'https://www.waffo.ai/buyer-terms'
 const waffoPrivacy = 'https://www.waffo.ai/privacy'
 const waffoPortal = 'https://pancake.waffo.ai/consumer/portal/login'
 export const reviewVersion = '1.1.0'
@@ -97,7 +98,7 @@ export function billingPages(product, { href, button, section, contact, support,
       body: intro(name+' terms of service', 'Updated December 7, 2026') + wide + `
       ${section('Software and access',product.name+' is a desktop browser extension published by an independent developer under Browser Tools Studio. The Free version works without an account. When Pro opens, activate your purchase from License & Plans after checkout. Each key supports up to three active browser installations. You can deactivate an installation to free a slot. Use the extension for your own work or for tasks authorized by your organization.')}
       ${section('Using the extension','Use this software only on webpages and data you are authorized to access and process. Review the output before sharing it or submitting a form. Keep copies of any export you need to retain. Browser support and the structure of the page can affect results.')}
-      <section><h2>Pro plans and billing</h2><p>${recurring} Waffo Pancake will act as merchant of record and present the price, applicable taxes and buyer terms at checkout. The developer provides the product and product support.</p></section>
+      <section><h2>Pro plans and billing</h2><p>${recurring} Waffo Pancake will act as merchant of record and present the price, applicable taxes and <a href="${waffoBuyerTerms}">buyer terms</a> at checkout. The developer provides the product and product support.</p></section>
       <section><h2>Support and consumer rights</h2><p>Send product questions and license delivery issues to ${email}. See the refund and cancellation policy for billing requests. These terms preserve rights and remedies under mandatory consumer protection law.</p></section>
       ${links}</article>`,
     },
@@ -153,7 +154,7 @@ export function studioPolicyPages(products, { href, section, contact, support, e
         'The extensions are licensed for your personal work and authorized work for your organization. Pro covers one buyer and up to three active browser installations. You can remove an installation in License & Plans. Keep your key private and ask us before reselling or sublicensing access.',
         'Use Tablattice only with data you are allowed to export. Record steps with GuideRivet only where you have permission to capture and share them. Use FieldStencil on forms you may test or fill. Review data, screenshots and field values before sharing or submitting them. Respect privacy and intellectual property rights. Do not use the extensions for fraud, unauthorized access or to bypass security controls.')}
       <section><h2>Price, renewal and delivery</h2><p>Free features are available without an account. When paid access opens, Tablattice Pro costs USD 4.99 monthly or USD 29 yearly. GuideRivet Pro costs USD 7.99 monthly or USD 49 one time. FieldStencil Pro costs USD 4.99 monthly or USD 29 one time. The checkout shows the total, any applicable taxes, and the renewal terms before payment.</p>
-      <p>Waffo Pancake handles checkout as merchant of record. Monthly and yearly subscriptions renew at the stated interval until cancelled. The one-time plans cover Pro access to the purchased extension in a supported browser. After confirmation, activate Pro from License &amp; Plans in the browser where you opened checkout. Save the key privately to use it in another browser.</p></section>
+      <p>Waffo Pancake handles checkout as merchant of record under its <a href="${waffoBuyerTerms}">buyer terms</a>. Monthly and yearly subscriptions renew at the stated interval until cancelled. The one-time plans cover Pro access to the purchased extension in a supported browser. After confirmation, activate Pro from License &amp; Plans in the browser where you opened checkout. Save the key privately to use it in another browser.</p></section>
       ${cancelPolicy}${refundPolicy}
       ${section('Availability and responsibility',
         'The extensions depend on browser permissions and the structure of the webpage. Browser or website changes can affect capture, recording and autofill. Check the results on the page and keep backup copies of work that matters.',
