@@ -21,3 +21,11 @@ Verified the Search Console URL-prefix property by serving the Google verificati
 The public catalog and sitemap now define 27 indexable URLs, including six practical guides and product-specific terms and refund policies. The three demo and three review routes carry noindex. The sitemap, canonical URLs and Open Graph URLs matched all 27 indexable pages. Each downloadable Free review package was checked against its built ZIP and read successfully.
 
 On the public site, the HTTP apex host issued one 301 to the same HTTPS path for the project root, GuideRivet terms, FieldStencil review and an unknown route. The latter two preserved `?note=a%2Bb%20c` in Location. Their HTTPS targets returned 200 for known paths and 404 for the unknown route. The same four checks on the HTTP `www` alias returned 404, and all four HTTPS alias requests failed TLS hostname validation. The approved GitHub-managed hostname exception still applies.
+
+## December 7, 2026 payment migration
+
+Waffo Pancake verified the shared support inbox and ownership of `fushui1.github.io`. The GitHub user Pages repository serves the Waffo verification meta tag at the host root and links to this project. This project's footer links directly to the published terms, refund policy and privacy policy. Waffo's website self-check reported no obvious issues after the policies were published.
+
+Verified the host root, project root, terms URL and an unknown project URL over all four host/protocol combinations. The official host's HTTP first hop was 301 for each path. The encoded query `?probe=a%2Bb%20c` was preserved. The HTTPS known pages returned 200 and the unknown path returned 404. The HTTP www alias returned 404 and the HTTPS alias failed TLS hostname validation on all four paths. The approved GitHub-managed hostname exception applies.
+
+Verified all 29 sitemap entries against the live canonical and Open Graph URLs. All six demo and review routes were live with noindex.
