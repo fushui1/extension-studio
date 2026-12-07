@@ -129,3 +129,46 @@ export function billingPages(product, { href, button, section, contact, support,
     },
   }
 }
+
+export function studioPolicyPages(products, { href, section, contact, support, escape }) {
+  const email = `<a href="${escape(contact)}">${escape(support)}</a>`
+  const portal = `<a href="${waffoPortal}">Waffo customer portal</a>`
+  const intro = title => `<div class="narrow doc-intro"><h1>${title}</h1><p>Updated December 7, 2026</p></div>`
+  const links = route => products.map(product =>
+    `<li><a href="${href(product.id + '/' + route + '/')}">${escape(product.name)}</a></li>`).join('')
+  const refundPolicy = `
+    ${section('How we review refund requests',
+      'Contact us if a charge is duplicated or incorrect, your license cannot be activated, or the Pro features materially differ from the product description. We review the order and the issue with Waffo Pancake. Waffo processes approved refunds to the original payment method.',
+      'For other refund requests, the buyer terms presented at checkout and the consumer protection rules that apply to the transaction determine eligibility. This policy preserves any statutory cancellation, withdrawal or refund rights.')}
+    <section><h2>How to request a refund</h2><p>Email ${email} with the product name, Waffo order number, checkout email and a brief description of the issue. Keep card numbers, passwords and license codes private. You can find your order in the ${portal}.</p></section>`
+  const cancelPolicy = `
+    <section><h2>Cancel before renewal</h2><p>Use Manage billing in License &amp; Plans or sign in to the ${portal} with the email used at checkout. Choose your subscription and cancel before the next renewal. You can use Pro through the end of the period you paid for. If you cannot access the portal, contact ${email}.</p><p>Cancelling stops future renewals. Refund requests are handled separately. The GuideRivet and FieldStencil one-time plans have no recurring charge.</p></section>`
+  return {
+    terms: {
+      title: 'Terms of Service | Browser Tools Studio',
+      description: 'Software license, acceptable use, subscription billing, refunds and support for Browser Tools Studio extensions.',
+      body: intro('Terms of service') + `<article class="narrow article">
+      <section><h2>Who provides the software</h2><p>Browser Tools Studio is the publishing name of an independent software developer. These terms apply to Tablattice, GuideRivet and FieldStencil for desktop Chrome and Edge. Read the <a href="${href('privacy/')}">privacy policy</a> for this site and each extension.</p></section>
+      ${section('License and acceptable use',
+        'The extensions are licensed for your personal work and authorized work for your organization. Pro covers one buyer and up to three active browser installations. You can remove an installation in License & Plans. Keep your key private and ask us before reselling or sublicensing access.',
+        'Use Tablattice only with data you are allowed to export. Record steps with GuideRivet only where you have permission to capture and share them. Use FieldStencil on forms you may test or fill. Review data, screenshots and field values before sharing or submitting them. Respect privacy and intellectual property rights. Do not use the extensions for fraud, unauthorized access or to bypass security controls.')}
+      <section><h2>Price, renewal and delivery</h2><p>Free features are available without an account. When paid access opens, Tablattice Pro costs USD 4.99 monthly or USD 29 yearly. GuideRivet Pro costs USD 7.99 monthly or USD 49 one time. FieldStencil Pro costs USD 4.99 monthly or USD 29 one time. The checkout shows the total, any applicable taxes, and the renewal terms before payment.</p>
+      <p>Waffo Pancake handles checkout as merchant of record. Monthly and yearly subscriptions renew at the stated interval until cancelled. The one-time plans cover Pro access to the purchased extension in a supported browser. After confirmation, activate Pro from License &amp; Plans in the browser where you opened checkout. Save the key privately to use it in another browser.</p></section>
+      ${cancelPolicy}${refundPolicy}
+      ${section('Availability and responsibility',
+        'The extensions depend on browser permissions and the structure of the webpage. Browser or website changes can affect capture, recording and autofill. Check the results on the page and keep backup copies of work that matters.',
+        'To the extent permitted by law, the software is provided as available. Mandatory consumer protections and remedies apply regardless of these terms.')}
+      <section><h2>Suspension and termination</h2><p>We may suspend a Pro license for confirmed fraud, unauthorized key sharing, a material violation of these terms, or as required by law. Contact ${email} if you believe access was removed in error. To stop using an extension, deactivate the installation and uninstall it. Cancel any recurring subscription separately through the portal.</p></section>
+      <section><h2>Product terms and contact</h2><ul>${links('terms')}</ul><p>For questions about these terms, billing or access, contact ${email}.</p></section>
+      </article>`,
+    },
+    refunds: {
+      title: 'Refunds and Cancellations | Browser Tools Studio',
+      description: 'Cancel a subscription, locate your Waffo order, or ask Browser Tools Studio to review a refund or billing issue.',
+      body: intro('Refunds and cancellations') + `<article class="narrow article">
+      <p>Checkout is currently closed. This policy applies when paid orders open through Waffo Pancake.</p>
+      ${cancelPolicy}${refundPolicy}
+      <section><h2>Product policies</h2><ul>${links('refunds')}</ul><p>See the <a href="${href('terms/')}">terms of service</a> for license and renewal details.</p></section></article>`,
+    },
+  }
+}

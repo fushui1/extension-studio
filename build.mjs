@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { products } from './content/products.mjs'
 import { categories, validateCatalog } from './content/catalog.mjs'
-import { billing, billingPages, billingPrivacy, renderPricing, reviewArchive } from './content/billing.mjs'
+import { billing, billingPages, billingPrivacy, renderPricing, reviewArchive, studioPolicyPages } from './content/billing.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const output = join(root, 'docs')
@@ -74,7 +74,9 @@ function footer() {
 <div><h3>Extension privacy</h3>${products.map(product => `<a href="${href(product.id+'/privacy/')}">${product.name}</a>`).join('')}</div>
 <div><h3>Help</h3><a href="${href('support/')}">Support and troubleshooting</a>
 <a href="${href('privacy/')}">Website privacy</a>
-<a href="${href('pricing/')}">Plans, terms and refunds</a>
+<a href="${href('pricing/')}">Pricing</a>
+<a href="${href('terms/')}">Terms of service</a>
+<a href="${href('refunds/')}">Refunds and cancellations</a>
 <a class="contact-link" href="${h(contact())}">${h(config.support)}</a></div>
 </div></footer>`
 }
@@ -175,6 +177,10 @@ document('pricing/', {
   <p>Plans are specific to each extension. Free features are available without an account. Paid plans will open after payment review.</p></div>
   ${products.filter(product=>billing[product.id]).map(product=>renderPricing(product,{href,button,id:product.id})).join('')}`,
 })
+
+for (const [route, policy] of Object.entries(studioPolicyPages(products, {
+  href, section, contact: contact(), support: config.support, escape: h,
+}))) document(route + '/', policy)
 
 for (const product of products) {
   const dir = product.id + '/'
