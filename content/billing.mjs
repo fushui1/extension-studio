@@ -1,5 +1,5 @@
-const buyerTerms = 'https://dodopayments.com/legal/buyer-terms'
-const dodoPrivacy = 'https://dodopayments.com/legal/privacy-policy'
+const waffoPrivacy = 'https://www.waffo.ai/privacy'
+const waffoPortal = 'https://pancake.waffo.ai/consumer/portal/login'
 export const reviewVersion = '1.1.0'
 
 export const billing = {
@@ -49,7 +49,10 @@ export function renderPricing(product, { href, button, id = 'pricing' }) {
     <p class="section-lead">Free features require no account. These are the planned Pro prices. Checkout will open after the payment review.</p>
     <div class="cards blocks pricing-grid">${plans.map(([name,price,unit,copy]) => `<article class="card stack"><h3>${name}</h3>
     <p class="plan-price"><strong>$${price}</strong> <span>${unit}</span></p><p>${copy}</p></article>`).join('')}</div>
-    <p class="home-notes">Subscription plans renew until cancelled. Dodo Payments will show the final price and applicable taxes before payment.</p>
+    <p class="home-notes">Subscription plans renew until cancelled. Waffo Pancake will show the final price and applicable taxes before payment.</p>
+    <div id="${id === 'pricing' ? 'activate-pro' : product.id + '-activate'}" class="home-notes">
+    <h3>Activate a Pro purchase</h3>
+    <p>Once checkout opens, choose a plan in License &amp; Plans. After paying with Waffo Pancake, return to License &amp; Plans in the browser profile that opened checkout and select Activate purchase. Copy your license key and keep it somewhere private if you need to activate another browser.</p></div>
     <div class="actions home-notes">${button('Try '+product.name,href(product.id+'/review/'),true)}
     ${button('Terms of service',href(product.id+'/terms/'))}${button('Refunds and cancellations',href(product.id+'/refunds/'))}
     ${button('Privacy policy',href(product.id+'/privacy/'))}</div></section>`
@@ -59,8 +62,8 @@ export function billingPrivacy(product) {
   const plan = billing[product.id]
   if (!plan) return ''
   return `<section><h2>Planned Pro checkout and licensing</h2>
-    <p>When paid plans become available, a purchase click will create a hosted Dodo Payments checkout. The request will contain the extension, selected plan and browser. Dodo will collect checkout and billing details on its own payment page. See the <a href="${dodoPrivacy}">Dodo Payments privacy policy</a>.</p>
-    <p>When you enter a Pro key, the license service and Dodo will process it with a randomly generated activation name and corresponding activation instance. The extension will encrypt the license key, activation instance and signed receipt in your browser, periodically check the activation and clear the saved credentials when you remove the device. The service will use the request IP address for rate limiting. The checkout and licensing requests will not contain ${plan.protectedData}.</p></section>`
+    <p>When paid plans become available, a purchase click will open hosted Waffo Pancake checkout. The license service sends Waffo the selected product and plan and a random order reference. Waffo collects checkout and billing details on its payment page. See the <a href="${waffoPrivacy}">Waffo privacy policy</a>.</p>
+    <p>The license service receives signed payment updates from Waffo and stores the order reference, plan, payment status, any billing-period end or refund record, and a hash of the license key. It uses a randomly generated browser installation ID to track active devices and the request IP address for rate limiting. The extension encrypts the license key and activation credentials in the browser and periodically checks the license. You can deactivate the browser in License &amp; Plans. The checkout and license requests exclude ${plan.protectedData}.</p></section>`
 }
 
 const sampleTrial = `<section class="card trial-card"><h2>Try a sample export</h2><p>This web preview demonstrates table cleanup and CSV export on a fixed sample. Load the extension below to review access on a real webpage.</p>
@@ -91,20 +94,20 @@ export function billingPages(product, { href, button, section, contact, support,
     terms: {
       title: product.name + ' Terms of Service',
       description: 'Terms for using the '+product.name+' browser extension, including Free access, Pro licenses, purchase terms and support.',
-      body: intro(name+' terms of service', 'Updated December 2, 2026') + wide + `
-      ${section('Software and access',product.name+' is a desktop browser extension published by an independent developer under Browser Tools Studio. The Free version works without an account. When Pro opens, enter the license key delivered after payment to activate it. Use the extension for your own work or for tasks authorized by your organization.')}
+      body: intro(name+' terms of service', 'Updated December 7, 2026') + wide + `
+      ${section('Software and access',product.name+' is a desktop browser extension published by an independent developer under Browser Tools Studio. The Free version works without an account. When Pro opens, activate your purchase from License & Plans after checkout. Each key supports up to three active browser installations. You can deactivate an installation to free a slot. Use the extension for your own work or for tasks authorized by your organization.')}
       ${section('Using the extension','Use this software only on webpages and data you are authorized to access and process. Review the output before sharing it or submitting a form. Keep copies of any export you need to retain. Browser support and the structure of the page can affect results.')}
-      <section><h2>Pro plans and billing</h2><p>${recurring} Dodo Payments will act as merchant of record and present the price, applicable taxes and its <a href="${buyerTerms}">Buyer Terms</a> at checkout. The developer provides the product and product support.</p></section>
+      <section><h2>Pro plans and billing</h2><p>${recurring} Waffo Pancake will act as merchant of record and present the price, applicable taxes and buyer terms at checkout. The developer provides the product and product support.</p></section>
       <section><h2>Support and consumer rights</h2><p>Send product questions and license delivery issues to ${email}. See the refund and cancellation policy for billing requests. These terms preserve rights and remedies under mandatory consumer protection law.</p></section>
       ${links}</article>`,
     },
     refunds: {
       title: product.name + ' Refund and Cancellation Policy',
       description: 'How to cancel a future '+product.name+' Pro subscription, request a refund and contact support.',
-      body: intro('Refunds and cancellations', 'Updated December 2, 2026') + wide + `
-      ${section('Availability','Pro checkout is currently closed. This policy applies when paid orders open through Dodo Payments.')}
-      <section><h2>Cancel a subscription</h2><p>Use the customer portal link in your Dodo Payments receipt when available. You can also email ${email} with the order number and checkout email. For email requests, contact us at least 48 hours before renewal in line with the <a href="${buyerTerms}">Dodo Payments Buyer Terms</a>. Cancellation stops future renewals. Access generally continues through the current paid period.${plan.interval === 'once' ? ' The one-time plan has no renewal to cancel.' : ''}</p></section>
-      <section><h2>Request a refund</h2><p>Email ${email} with the product name, order number, purchase date and reason for your request. For a duplicate charge, billing error or missing license, include enough detail to locate the order. Keep card numbers, passwords and license keys out of your message.</p><p>Dodo Payments processes refunds as merchant of record. Requests are assessed under its Buyer Terms and applicable consumer law. Approved refunds are returned through Dodo Payments to the original payment method. Cancelling a renewal is a separate action from requesting a refund.</p></section>
+      body: intro('Refunds and cancellations', 'Updated December 7, 2026') + wide + `
+      ${section('Availability','Pro checkout is currently closed. This policy applies when paid orders open through Waffo Pancake.')}
+      <section><h2>Cancel a subscription</h2><p>Open the <a href="${waffoPortal}">Waffo customer portal</a> and sign in with the email used at checkout. Select the subscription you want to cancel before its next renewal. If you need help, email ${email} with the order number and checkout email. Cancellation stops future renewals. Access generally continues through the current paid period.${plan.interval === 'once' ? ' The one-time plan has no renewal to cancel.' : ''}</p></section>
+      <section><h2>Request a refund</h2><p>Email ${email} with the product name, order number, purchase date and reason for your request. For a duplicate charge, billing error or missing license, include enough detail to locate the order. Keep card numbers, passwords and license keys out of your message.</p><p>Waffo Pancake processes refunds as merchant of record. Requests are assessed under the buyer terms shown at checkout and applicable consumer law. Approved refunds are returned to the original payment method through Waffo. Cancelling a renewal is a separate action from requesting a refund.</p></section>
       ${links}</article>`,
     },
     review: {

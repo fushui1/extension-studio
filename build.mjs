@@ -94,7 +94,7 @@ ${index ? `<link rel="canonical" href="${h(canonical)}">` : ''}
 <meta property="og:image" content="${h(image)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${asset(product??products[0],'icon.png')}"><link rel="stylesheet" href="${href('assets/site.css')}">
 ${script ? `<script type="module" src="${href(script)}"></script>` : ''}
-${metadata}</head><body>${navigation()}<main id="main">${body}</main>${footer()}</body></html>\n`.replace(/[ \t]+$/gm, ''))
+${!relative && config.waffoVerification ? `<meta name="waffo-verify" content="${h(config.waffoVerification)}">\n` : ''}${metadata}</head><body>${navigation()}<main id="main">${body}</main>${footer()}</body></html>\n`.replace(/[ \t]+$/gm, ''))
 }
 
 copy(join(root,'assets/site.css'), 'assets/site.css')
@@ -210,7 +210,7 @@ for (const product of products) {
       <section><h2>Troubleshooting</h2>${questions(product.questions)}</section></article>`,
   })
   document(dir+'privacy/', { title:product.name+' Privacy Policy',description:'What '+product.name+' reads, how browser-local data is stored, and how to delete it or contact the developer.',product,
-    body:`<div class="narrow doc-intro">${productLink}<h1>${product.name} privacy policy</h1><p>${hasReview ? 'Updated December 2, 2026' : 'Effective November 30, 2026 · First public extension release'}</p></div>
+    body:`<div class="narrow doc-intro">${productLink}<h1>${product.name} privacy policy</h1><p>${hasReview ? 'Updated December 7, 2026' : 'Effective November 30, 2026 · First public extension release'}</p></div>
       <article class="narrow article">
       ${section('What this extension does',product.purpose)}
       ${section('Processing and storage on your device',product.local)}
@@ -256,6 +256,8 @@ document('support/', { title:'Browser Tools Studio Support | Chrome and Edge Ext
     ${products.map(product => `<section class="${product.theme}" id="${product.id}"><h2>${product.name}</h2>
       ${questions(product.questions)}<div class="actions home-notes">${button('Setup guide',href(product.id+'/guide/'))}
       ${button('Sample page',href(product.id+'/demo/'))}${button('Email about '+product.name,contact(product))}</div></section>`).join('')}
+    <section><h2>Pro plans and billing</h2><p>Once checkout opens, use License &amp; Plans in the extension to choose a plan. After payment, return to the same browser profile and select Activate purchase. If you need help restoring a purchase, include the product name, checkout email and Waffo order number.</p>
+    <p>Use the <a href="https://pancake.waffo.ai/consumer/portal/login">Waffo customer portal</a> to view invoices and manage subscriptions. Sign in with the email used at checkout.</p></section>
     <section><h2>Installation and updates</h2><p>Use the official listing for your browser after the store makes it public. Pin the extension, open a regular webpage, and click its toolbar icon. Browser settings pages, stores and centrally managed browser policies can limit extension access.</p></section>
     </article>`,
 })
