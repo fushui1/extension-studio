@@ -29,3 +29,9 @@ Waffo Pancake verified the shared support inbox and ownership of `fushui1.github
 Verified the host root, project root, terms URL and an unknown project URL over all four host/protocol combinations. The official host's HTTP first hop was 301 for each path. The encoded query `?probe=a%2Bb%20c` was preserved. The HTTPS known pages returned 200 and the unknown path returned 404. The HTTP www alias returned 404 and the HTTPS alias failed TLS hostname validation on all four paths. The approved GitHub-managed hostname exception applies.
 
 Verified all 29 sitemap entries against the live canonical and Open Graph URLs. All six demo and review routes were live with noindex.
+
+## December 8, 2026 payment disclosure
+
+GitHub Pages deployed commit `73006e2`. The product and studio policies cover the optional Waffo Pro checkout, local license storage, payment records and refunds. The official HTTPS homepage and Tablattice privacy route returned 200, and an unknown route returned 404. The matching HTTP requests returned a single 301, retaining the path and encoded `%2B` and `%20` query values. The HTTP `www` alias returned 404 and the HTTPS `www` alias failed hostname validation. The GitHub-managed hostname exception remains in effect.
+
+All 29 published sitemap URLs returned 200 at their canonical HTTPS URLs and matched their Open Graph URLs. The three demo pages and three reviewer routes returned 200 with noindex. The Tablattice product page still served structured data.
