@@ -172,9 +172,9 @@ document('guides/', {
 
 document('pricing/', {
   title: 'Extension Pricing and Policies | Browser Tools Studio',
-  description: 'See Free features and planned Pro pricing for Tablattice, GuideRivet and FieldStencil. Find each extension’s terms, refunds, privacy policy and no-account trial.',
+  description: 'See Free features and Pro pricing for Tablattice, GuideRivet and FieldStencil. Find each extension’s terms, refunds, privacy policy and no-account trial.',
   body: `<div class="wrap doc-intro"><h1>Extension pricing and policies</h1>
-  <p>Plans are specific to each extension. Free features are available without an account. Paid plans will open after payment review.</p></div>
+  <p>Plans are specific to each extension. Free features are available without an account. Checkout is available in the Pro-enabled release. Check your browser store for the latest available version.</p></div>
   ${products.filter(product=>billing[product.id]).map(product=>renderPricing(product,{href,button,id:product.id})).join('')}`,
 })
 
@@ -216,12 +216,12 @@ for (const product of products) {
       <section><h2>Troubleshooting</h2>${questions(product.questions)}</section></article>`,
   })
   document(dir+'privacy/', { title:product.name+' Privacy Policy',description:'What '+product.name+' reads, how browser-local data is stored, and how to delete it or contact the developer.',product,
-    body:`<div class="narrow doc-intro">${productLink}<h1>${product.name} privacy policy</h1><p>${hasReview ? 'Updated December 7, 2026' : 'Effective November 30, 2026 · First public extension release'}</p></div>
+    body:`<div class="narrow doc-intro">${productLink}<h1>${product.name} privacy policy</h1><p>${hasReview ? 'Updated December 8, 2026' : 'Effective November 30, 2026 · First public extension release'}</p></div>
       <article class="narrow article">
       ${section('What this extension does',product.purpose)}
       ${section('Processing and storage on your device',product.local)}
       ${section('Browser permissions',product.access)}
-      ${section('What leaves the browser','In this release, the extension sends no user content or usage analytics to the developer. It has no cloud account, third-party tracking or advertising. The first release has no active checkout or license server.','Opening a support or privacy link in your browser is a separate visit to this website. If you contact support, the email service receives your address, message, and any attachments you decide to send.')}
+      ${section('What leaves the browser','The extension keeps your working data on your device and sends no usage analytics to the developer. The Free release has no active checkout or license server. The Pro-enabled release contacts the license service for purchases and activation as described below.','Opening a support or privacy link in your browser is a separate visit to this website. If you contact support, the email service receives your address, message, and any attachments you decide to send.')}
       ${hasReview ? billingPrivacy(product) : ''}
       ${section('Retention, access and deletion',product.control,'Support messages are used to diagnose the issue or respond to your request. They may be kept while needed for support or to meet applicable obligations. You can request access, correction or deletion of information you shared with support.')}
       ${section('Limited Use','The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. Extension data is not sold or used for advertising or credit decisions.')}
@@ -262,7 +262,7 @@ document('support/', { title:'Browser Tools Studio Support | Chrome and Edge Ext
     ${products.map(product => `<section class="${product.theme}" id="${product.id}"><h2>${product.name}</h2>
       ${questions(product.questions)}<div class="actions home-notes">${button('Setup guide',href(product.id+'/guide/'))}
       ${button('Sample page',href(product.id+'/demo/'))}${button('Email about '+product.name,contact(product))}</div></section>`).join('')}
-    <section><h2>Pro plans and billing</h2><p>Once checkout opens, use License &amp; Plans in the extension to choose a plan. After payment, return to the same browser profile and select Activate purchase. If you need help restoring a purchase, include the product name, checkout email and Waffo order number.</p>
+    <section><h2>Pro plans and billing</h2><p>In the Pro-enabled release, use License &amp; Plans to choose a plan. After payment, return to the same browser profile and select Activate purchase. If you need help restoring a purchase, include the product name, checkout email and Waffo order number.</p>
     <p>Use the <a href="https://pancake.waffo.ai/consumer/portal/login">Waffo customer portal</a> to view invoices and manage subscriptions. Sign in with the email used at checkout.</p></section>
     <section><h2>Installation and updates</h2><p>Use the official listing for your browser after the store makes it public. Pin the extension, open a regular webpage, and click its toolbar icon. Browser settings pages, stores and centrally managed browser policies can limit extension access.</p></section>
     </article>`,
