@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,6 +10,8 @@ const root = dirname(fileURLToPath(import.meta.url))
 const output = join(root, 'docs')
 const config = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'))
 const base = new URL(config.base)
+const stylesheet = readFileSync(join(root, 'assets/site.css'))
+const stylesheetVersion = createHash('sha256').update(stylesheet).digest('hex').slice(0, 12)
 const name = 'Browser Tools Studio'
 const paths = []
 validateCatalog(products)
@@ -55,11 +58,13 @@ function questions(items) {
 function section(title, ...paragraphs) {
   return `<section><h2>${h(title)}</h2>${paragraphs.map(value => `<p>${h(value)}</p>`).join('')}</section>`
 }
-function storeActions(product) {
+function storeActions(product, compact = false) {
   const listing = config.listings?.[product.id] ?? {}
-  const options = [['Add to Chrome',listing.chrome],['Get it for Edge',listing.edge]].filter(([,link]) => link)
+  const options = [['Chrome',listing.chrome],['Edge',listing.edge]].filter(([,link]) => link)
   if (!options.length) return '<p class="status">Desktop Chrome and Edge. Store links will appear here once the listings are public.</p>'
-  return `<div class="actions" aria-label="Browser stores">${options.map(([text,link],index) => button(text, link, index === 0)).join('')}</div>`
+  const links = options.map(([browser, link]) =>
+    `<a class="button" href="${h(link)}" aria-label="Add ${h(product.name)} to ${browser}">${compact ? browser : 'Add to '+browser}</a>`)
+  return `<div class="store-actions" role="group" aria-label="Install ${h(product.name)}">${links.join('')}</div>`
 }
 function navigation() {
   return `<a class="jump" href="#main">Skip to content</a><header><div class="wrap mast">
@@ -94,12 +99,12 @@ ${index ? `<link rel="canonical" href="${h(canonical)}">` : ''}
 <meta property="og:type" content="website"><meta property="og:title" content="${h(title)}">
 <meta property="og:description" content="${h(description)}"><meta property="og:url" content="${h(canonical)}">
 <meta property="og:image" content="${h(image)}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${asset(product??products[0],'icon.png')}"><link rel="stylesheet" href="${href('assets/site.css')}">
+<link rel="icon" href="${asset(product??products[0],'icon.png')}"><link rel="stylesheet" href="${href('assets/site.css?v='+stylesheetVersion)}">
 ${script ? `<script type="module" src="${href(script)}"></script>` : ''}
 ${!relative && config.waffoVerification ? `<meta name="waffo-verify" content="${h(config.waffoVerification)}">\n` : ''}${metadata}</head><body>${navigation()}<main id="main">${body}</main>${footer()}</body></html>\n`.replace(/[ \t]+$/gm, ''))
 }
 
-copy(join(root,'assets/site.css'), 'assets/site.css')
+put('assets/site.css', stylesheet)
 copy(join(root,'assets/demo.css'), 'assets/demo.css')
 copy(join(root,'assets/tablattice-review.mjs'), 'assets/tablattice/review.js')
 put('.nojekyll', '')
@@ -117,10 +122,11 @@ for (const product of products) {
   }
 }
 
-const productCard = product => `<article class="card ${product.theme}">
+const productCard = product => `<article class="card product-card ${product.theme}">
 <img class="card-hero" loading="lazy" src="${asset(product,product.shot)}" width="1280" height="800" alt="${h(product.alt)}">
-<div class="card-detail">${icon(product)}<h3>${product.name}</h3>
-<p>${h(product.purpose)}</p>${storeActions(product)}<a href="${href(product.id+'/')}">Explore ${product.name}</a></div></article>`
+<div class="card-detail"><div class="product-card-heading">${icon(product)}<h3>${h(product.name)}</h3></div>
+<p>${h(product.purpose)}</p>${storeActions(product, true)}
+<a class="product-details-link" href="${href(product.id+'/')}">Explore ${h(product.name)}</a></div></article>`
 const sourceList = (items, link, label) => ({ '@context':'https://schema.org','@type':'ItemList',
   itemListElement:items.map((item,index)=>({'@type':'ListItem',position:index+1,url:url(link(item)),name:label(item)})) })
 const guidePath = (product, guide) => product.id + '/guides/' + guide.slug + '/'
@@ -128,6 +134,7 @@ const guideCard = (product, guide) => `<article class="card"><div class="card-de
 <h3><a href="${href(guidePath(product,guide))}">${h(guide.title)}</a></h3>
 <p>${h(guide.summary)}</p></div></article>`
 const cards = products.slice(0,6).map(productCard).join('')
+const featured = products[0]
 const guideCards = products.slice(0,6).map(product => `<article class="card"><div class="card-detail">
 <h3><a href="${href(product.id+'/guide/')}">${h(product.guideTitle)}</a></h3><p>${h(product.guideSummary)}</p></div></article>`).join('')
 document('', {
@@ -135,11 +142,13 @@ document('', {
   description: 'Browser utilities for web table to CSV export, step-by-step SOP recording and QA form autofill. Find product guides, demos, privacy policies and support.',
   json: { '@context':'https://schema.org','@type':'WebSite',name,url:url() },
   body: `<section class="wrap home-hero"><div class="intro">
-    <h1>Local tools for everyday browser work.</h1>
+    <h1>Browser tools that work locally</h1>
     <p>Export a table, document a repeatable task, or fill a QA form. Find practical extensions for desktop Chrome and Edge.</p>
     <div class="actions">${button('Browse extensions',href('extensions/'),true)}${button('See pricing',href('pricing/'))}</div></div>
-    <div class="studio-panel" aria-label="Choose a task">${products.slice(0,4).map(product =>
-      `<a href="${href(product.id+'/')}"><div>${icon(product)}<span>${product.name}</span></div><small>${h(product.title)}</small></a>`).join('')}</div>
+    <a class="home-preview ${featured.theme}" href="${href(featured.id+'/')}">
+      <img class="home-preview-image" src="${asset(featured,featured.shot)}" width="1280" height="800" alt="${h(featured.alt)}">
+      <span class="home-preview-caption">${icon(featured)}<span>${h(featured.name)}</span></span>
+    </a>
   </section><section class="wrap home-section" id="products"><h2>Find the tool for your task</h2><div class="cards">${cards}</div></section>
   <section class="wrap home-section" id="guides"><h2>Get started with a sample workflow</h2><div class="cards">${guideCards}</div>
   <p class="home-notes">The demo pages contain fictional examples. They let you test an extension without opening a customer record or a live order.</p>
@@ -194,9 +203,15 @@ for (const product of products) {
       offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
     body:`<section class="product-hero ${product.theme}"><div class="wrap product-layout"><div class="product-copy">
       <div class="product-kicker">${icon(product)}${product.name}</div><h1>${h(product.title)}</h1><p>${h(product.description)}</p>
-      ${storeActions(product)}
-      <div class="actions">${button('Read the setup guide',href(dir+'guide/'))}${button('Open sample page',href(dir+'demo/'))}
-      ${hasReview ? button('Try '+product.name,href(dir+'review/')) + button('Pricing',href(dir+'#pricing')) : ''}</div>
+      <div class="product-actions">
+        ${storeActions(product)}
+        <ul class="product-resources" aria-label="${h(product.name)} resources">
+          <li><a href="${href(dir+'guide/')}">Setup guide</a></li>
+          <li><a href="${href(dir+'demo/')}">Sample page</a></li>
+          ${hasReview ? `<li><a href="${href(dir+'review/')}">Review build</a></li>
+          <li><a href="${href(dir+'#pricing')}">Pricing</a></li>` : ''}
+        </ul>
+      </div>
       </div>${screenshot}</div></section>
       <section class="wrap feature-section ${product.theme}"><h2>What you can do</h2><div class="cards blocks">${product.features.map(([title,copy]) =>
         `<article class="card"><h3>${h(title)}</h3><p>${h(copy)}</p></article>`).join('')}</div></section>
