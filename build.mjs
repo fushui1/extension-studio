@@ -120,7 +120,7 @@ for (const product of products) {
 const productCard = product => `<article class="card ${product.theme}">
 <img class="card-hero" loading="lazy" src="${asset(product,product.shot)}" width="1280" height="800" alt="${h(product.alt)}">
 <div class="card-detail">${icon(product)}<h3>${product.name}</h3>
-<p>${h(product.purpose)}</p><a href="${href(product.id+'/') }">Explore ${product.name}</a></div></article>`
+<p>${h(product.purpose)}</p>${storeActions(product)}<a href="${href(product.id+'/')}">Explore ${product.name}</a></div></article>`
 const sourceList = (items, link, label) => ({ '@context':'https://schema.org','@type':'ItemList',
   itemListElement:items.map((item,index)=>({'@type':'ListItem',position:index+1,url:url(link(item)),name:label(item)})) })
 const guidePath = (product, guide) => product.id + '/guides/' + guide.slug + '/'
