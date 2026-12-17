@@ -31,4 +31,54 @@ export const guides = [
     ],
     next: ['record-browser-sop-for-onboarding'],
   },
+  {
+    "slug": "pdf-html-markdown",
+    "title": "PDF, HTML or Markdown for a step-by-step guide?",
+    "summary": "Choose a GuideRivet export for a printable desk reference, an offline browser walkthrough or a procedure your team edits regularly.",
+    "intro": "Record the same two-step exercise in the sample invoice workspace. Find Union Parts Ltd, check the $320.00 amount and click Review Amount. Your reader should see Reviewed in that row. Use this short guide to compare delivery formats.",
+    "sections": [
+      [
+        "For a printed handout, try PDF",
+        "Open the exported A4 pages at print size. Make sure the amount and the button label are legible and that the instruction fits with the relevant image. The free PDF includes a watermark. Crop the screenshot if a wide invoice table makes the target hard to read."
+      ],
+      [
+        "For an offline walkthrough, try HTML",
+        "Open the self-contained HTML file in a separate browser window. Resize it to the width your reader uses and scroll through the steps. Confirm that the images travel with the file and that the step text still makes sense without access to the live workspace."
+      ],
+      [
+        "For revisions, try Markdown",
+        "Extract the ZIP into a new directory. Keep the images with the Markdown document. Open a preview, change a step heading and check the image references before moving the folder into your documentation system."
+      ],
+      [
+        "Do a handoff test",
+        "Give the final file a date or revision number. Ask a colleague to point out the correct row and describe what changes after the click. If they choose Approve Invoice, label the vendor and the expected end state more clearly."
+      ]
+    ],
+    "published": "2026-12-17"
+  },
+  {
+    "slug": "missing-step-screenshot",
+    "title": "Why is a screenshot missing from my browser recording?",
+    "summary": "Diagnose a text-only GuideRivet step and capture the before and after states of a fast browser action.",
+    "intro": "A button can change before the screenshot finishes. In the fictional invoice demo, Review Amount becomes Reviewed after a click. A useful guide shows both the decision and the outcome.",
+    "sections": [
+      [
+        "Record one action at a time",
+        "Open the demo, start recording in that tab and let the table settle. Click Review Amount once. Wait for the label to change before taking the next action. Finish the recording and inspect the step list."
+      ],
+      [
+        "Check what was actually captured",
+        "A text step can survive when the browser limits rapid captures. A screenshot may also show the next page if the click immediately navigates. Compare the recorded words with the image before deciding which one needs repair."
+      ],
+      [
+        "Recover just the missing context",
+        "Reload the sample to restore its initial state. Capture the starting view separately and add the image in the editor, or keep a clear text instruction naming Union Parts Ltd and the amount. Use the final image to show Reviewed."
+      ],
+      [
+        "Confirm the recording boundary",
+        "GuideRivet works in the recording tab. If your real process changes tabs or sites, document that transition explicitly. Pause before unrelated pages. Review the edited export and remove private information from both text and images."
+      ]
+    ],
+    "published": "2026-12-17"
+  }
 ]

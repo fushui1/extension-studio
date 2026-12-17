@@ -15,7 +15,7 @@ const stylesheetVersion = createHash('sha256').update(stylesheet).digest('hex').
 const name = 'Browser Tools Studio'
 const paths = []
 validateCatalog(products)
-if (base.protocol !== 'https:' || !base.pathname.endsWith('/') ||
+if (base.href !== 'https://fushui1.github.io/extension-studio/' || base.protocol !== 'https:' || !base.pathname.endsWith('/') ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.support)) throw new Error('Invalid public site configuration')
 
 function h(input) {
@@ -69,13 +69,13 @@ function storeActions(product, compact = false) {
 function navigation() {
   return `<a class="jump" href="#main">Skip to content</a><header><div class="wrap mast">
 <a class="wordmark" href="${href()}"><span class="marks">${products.slice(0,3).map(icon).join('')}</span>${name}</a>
-<nav aria-label="Primary"><a href="${href('extensions/')}">Extensions</a><a href="${href('guides/')}">Guides</a>
+<nav aria-label="Primary"><a href="/">All tools</a><a href="${href('extensions/')}">Extensions</a><a href="${href('guides/')}">Guides</a>
 <a href="${href('pricing/')}">Pricing</a><a href="${href('support/')}">Support</a></nav>
 </div></header>`
 }
 function footer() {
   return `<footer class="foot"><div class="wrap footer-grid">
-<div><h3>${name}</h3><p>Independent browser extensions for spreadsheets, workflow documentation, and form testing.</p></div>
+<div><h3>${name}</h3><p>Independent browser extensions for spreadsheets, workflow documentation, and form testing.</p><a href="/">All tools</a><a href="/ios/">iOS apps</a><a href="/mac/">Mac apps</a></div>
 <div><h3>Extension privacy</h3>${products.map(product => `<a href="${href(product.id+'/privacy/')}">${product.name}</a>`).join('')}</div>
 <div><h3>Help</h3><a href="${href('support/')}">Support and troubleshooting</a>
 <a href="${href('privacy/')}">Website privacy</a>
@@ -91,12 +91,18 @@ function document(relative, { title, description, body, product, robot = 'index,
   const index = !robot.startsWith('noindex')
   if (index) paths.push(canonical)
   const filename = relative.endsWith('.html') ? relative : relative + 'index.html'
+  const trail = [{name:'Fushui',item:url('/')},{name,item:url()}]
+  if (product && relative !== product.id + '/') trail.push({name:product.name,item:url(product.id+'/')})
+  if (relative) trail.push({name:title.split(' | ')[0],item:canonical})
+  const crumbs = {'@context':'https://schema.org','@type':'BreadcrumbList',
+    itemListElement:trail.map((step,i)=>({'@type':'ListItem',position:i+1,...step}))}
+  json = index ? [json ?? {'@context':'https://schema.org','@type':'WebPage',url:canonical,name:title,description},crumbs] : null
   const metadata = json ? `<script type="application/ld+json">${JSON.stringify(json).replace(/</g,'\\u003c')}</script>` : ''
   put(filename, `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${h(title)}</title><meta name="description" content="${h(description)}"><meta name="robots" content="${robot}">
 ${index ? `<link rel="canonical" href="${h(canonical)}">` : ''}
-<meta property="og:type" content="website"><meta property="og:title" content="${h(title)}">
+<meta property="og:type" content="${relative.includes('/guides/') ? 'article' : 'website'}"><meta property="og:title" content="${h(title)}">
 <meta property="og:description" content="${h(description)}"><meta property="og:url" content="${h(canonical)}">
 <meta property="og:image" content="${h(image)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${asset(product??products[0],'icon.png')}"><link rel="stylesheet" href="${href('assets/site.css?v='+stylesheetVersion)}">
@@ -113,7 +119,7 @@ for (const product of products) {
   copy(join(repo,'public/icon/128.png'),'assets/'+product.id+'/icon.png')
   copy(join(repo,'store/media',product.shot),'assets/'+product.id+'/'+product.shot)
   const demo = readFileSync(join(repo,'tests/fixtures/demo.html'),'utf8')
-  put(product.id+'/demo/index.html', demo.replace(/<meta\s+charset=[^>]+>/i, charset =>
+  put(product.id+'/demo/index.html', demo.replace("product.href = 'https://northline.example/p/' + (sku+1000)", "product.href = '#item-' + (sku+1000); row.id = 'item-' + (sku+1000)").replace(/<meta\s+charset=[^>]+>/i, charset =>
     `${charset}<meta name="robots" content="noindex, follow"><meta name="viewport" content="width=device-width, initial-scale=1">` +
     `<link rel="stylesheet" href="${href('assets/demo.css')}">`))
   if (billing[product.id]) {
@@ -152,7 +158,9 @@ document('', {
   </section><section class="wrap home-section" id="products"><h2>Find the tool for your task</h2><div class="cards">${cards}</div></section>
   <section class="wrap home-section" id="guides"><h2>Get started with a sample workflow</h2><div class="cards">${guideCards}</div>
   <p class="home-notes">The demo pages contain fictional examples. They let you test an extension without opening a customer record or a live order.</p>
-  <div class="actions home-notes">${button('Browse the guide library',href('guides/'))}</div></section>`,
+  <div class="actions home-notes">${button('Browse the guide library',href('guides/'))}</div></section>
+  <section class="wrap home-section"><h2>When a workflow goes wrong</h2>
+  <div class="cards">${products.map(p=>guideCard(p,p.guides.at(-1))).join('')}</div></section>`,
 })
 
 document('extensions/', {
@@ -199,7 +207,7 @@ for (const product of products) {
   document(dir, { title:product.meta,description:product.description,product,
     json:{'@context':'https://schema.org','@type':'SoftwareApplication',name:product.name,url:url(dir),
       operatingSystem:'Chrome and Microsoft Edge on desktop',applicationCategory:'BrowserApplication',
-      description:product.description,softwareVersion:product.version,image:url('assets/'+product.id+'/'+product.shot),
+      description:product.description,installUrl:Object.values(config.listings?.[product.id] ?? {}),image:url('assets/'+product.id+'/'+product.shot),
       offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
     body:`<section class="product-hero ${product.theme}"><div class="wrap product-layout"><div class="product-copy">
       <div class="product-kicker">${icon(product)}${product.name}</div><h1>${h(product.title)}</h1><p>${h(product.description)}</p>
@@ -228,7 +236,8 @@ for (const product of products) {
       ${button('Open sample page',href(dir+'demo/'),true)}</div><article class="narrow article ${product.theme}">
       <section><h2>Follow the workflow</h2>${sequence(product.steps)}</section>
       <section class="callout"><h3>${h(product.related[0])}</h3><p>${h(product.related[1])}</p></section>
-      <section><h2>Troubleshooting</h2>${questions(product.questions)}</section></article>`,
+      <section><h2>Troubleshooting</h2>${questions(product.questions)}</section>
+      <section><h2>More ${product.name} workflows</h2><div class="cards blocks">${product.guides.map(g=>guideCard(product,g)).join('')}</div></section></article>`,
   })
   document(dir+'privacy/', { title:product.name+' Privacy Policy',description:'What '+product.name+' reads, how browser-local data is stored, and how to delete it or contact the developer.',product,
     body:`<div class="narrow doc-intro">${productLink}<h1>${product.name} privacy policy</h1><p>${hasReview ? 'Updated December 8, 2026' : 'Effective November 30, 2026 · First public extension release'}</p></div>
@@ -250,19 +259,21 @@ for (const product of products) {
   }
   for (const guide of product.guides) {
     const route = guidePath(product,guide)
-    const next = product.guides.filter(item=>(guide.next ?? []).includes(item.slug))
+    const next = product.guides.filter(item=>item !== guide)
     document(route,{
       title:guide.title+' | '+product.name,
       description:guide.summary,
       product,
       json:{'@context':'https://schema.org','@type':'Article',headline:guide.title,description:guide.summary,
-        mainEntityOfPage:url(route),datePublished:config.updated,
+        mainEntityOfPage:url(route),datePublished:guide.published ?? config.updated, image:url('assets/'+product.id+'/'+product.shot),
         author:{'@type':'Organization',name,url:url()}},
       body:`<div class="narrow doc-intro ${product.theme}"><a class="back" href="${href('guides/#'+product.id)}">Guides</a>
       <h1>${h(guide.title)}</h1><p>${h(guide.summary)}</p></div><article class="narrow article ${product.theme}">
-      <p>${h(guide.intro)}</p>${guide.sections.map(([heading,copy])=>section(heading,copy)).join('')}
+      <p>${h(guide.intro)}</p>
+      <figure class="picture guide-shot"><img loading="lazy" src="${asset(product,product.shot)}" width="1280" height="800" alt="${h(product.alt)}"><figcaption>${h(product.alt)}</figcaption></figure>${guide.sections.map(([heading,copy])=>section(heading,copy)).join('')}
+      ${product.id==='tablattice' ? '<section><h2>Check the saved CSV on Mac</h2><p>When a separator splits one note into two fields, <a href="/mac/commaloom/">inspect the CSV record in CommaLoom</a> before importing it into a spreadsheet.</p></section>' : ''}
       <section class="callout"><h2>Try this workflow</h2><div class="actions">${button('Open the sample page',href(dir+'demo/'),true)}
-      ${button('Explore '+product.name,href(dir))}${hasReview ? button('Get the free review build',href(dir+'review/')) : ''}</div></section>
+      ${button('Explore '+product.name,href(dir))}${button('Setup guide',href(dir+'guide/'))}</div>${storeActions(product)}</section>
       ${next.length ? `<section><h2>Related guides</h2><div class="cards blocks">${next.map(g=>guideCard(product,g)).join('')}</div></section>` : ''}</article>`,
     })
   }
@@ -296,4 +307,7 @@ document('404.html', { title:'Page not found | Browser Tools Studio',description
 })
 put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   paths.map(entry => '  <url><loc>'+h(entry)+'</loc></url>\n').join('')+'</urlset>\n')
+put('catalog.json', JSON.stringify(products.map(({id,name,title,description,guides})=>({
+  id,name,title,description,guide:guides.at(-1).slug,topic:guides.at(-1).title
+})),null,2)+'\n')
 console.log(`Built ${paths.length} indexable pages, ${products.length} sample pages, and a 404 page for ${base.href}`)

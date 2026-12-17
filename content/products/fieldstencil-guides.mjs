@@ -31,4 +31,54 @@ export const guides = [
     ],
     next: ['create-reusable-qa-form-profiles'],
   },
+  {
+    "slug": "test-prefilled-fields",
+    "title": "Test autofill without overwriting prefilled fields",
+    "summary": "Use a fictional billing form to check that a saved value survives autofill, empty fields are populated and the page sees an input event.",
+    "intro": "An edit form often mixes previously saved values with blank inputs. A successful test checks both. Start on the sample billing page with the default option to skip fields that already contain a value.",
+    "sections": [
+      [
+        "Create a visible control",
+        "Enter Taylor Example in Full Name and leave Work Email empty. Record the existing DEMO-UNCHANGED value in the internal token field. Use fictional values on this page and keep live customer forms closed."
+      ],
+      [
+        "Run a first pass",
+        "Select a US sample profile and choose Smart Fill All Fields. Full Name should still read Taylor Example. Check the email field for a value and look for the Email updated message beneath the form. Verify that the internal token stayed unchanged."
+      ],
+      [
+        "Change one input",
+        "Clear only Work Email and run the same profile again. Compare the filled address and postal code with the previous pass. If a saved value changes, review Skip fields with values in Settings and look for a rule targeting more inputs than intended."
+      ],
+      [
+        "Write a reproducible report",
+        "Record the initial value, field label, profile, browser and observed result. A generated address may vary between runs. Use a fixed fictional value if a specific string causes the failure. No submission is needed for this exercise."
+      ]
+    ],
+    "published": "2026-12-17"
+  },
+  {
+    "slug": "debug-custom-form-fields",
+    "title": "Why does autofill skip a custom form field?",
+    "summary": "Compare a standard email input with a company field inside open Shadow DOM. Find mismatched labels, existing values and unsupported frames.",
+    "intro": "On the FieldStencil sample page, Work Email is a regular input. Company name sits inside an open shadow root. Those two fields give you a repeatable way to distinguish a mapping problem from a page access problem.",
+    "sections": [
+      [
+        "Check the normal input first",
+        "Start with an empty Work Email field and run the profile. Look for Email updated. If nothing changes, confirm the selected profile, the active tab and that the field was blank before you began."
+      ],
+      [
+        "Inspect the company field",
+        "Scroll to Company name. Check the visible value after filling, then try quick fill on this one input. If that works, compare the profile’s field keywords with the label. Prefer a specific rule over a broad match for name."
+      ],
+      [
+        "Check the page boundary",
+        "FieldStencil supports compatible open shadow roots and same-origin frames. A control inside a closed shadow root or a separately hosted frame may be outside its reach. Record that boundary and test those controls with their supported manual workflow."
+      ],
+      [
+        "Watch for a delayed reset",
+        "Move focus away from the field. If a value appears and then disappears, document when the page resets it. Compare with manual entry and include the exact validation message in the test report. This separates a mapping miss from a value the page rejects."
+      ]
+    ],
+    "published": "2026-12-17"
+  }
 ]

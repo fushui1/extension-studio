@@ -13,6 +13,11 @@ function update(){
   for(let i=0;i<count;i++){
     const row = $('rows').insertRow(), sku=100*i+page;
     [names[i%names.length], 'NL-'+(sku+1000), ['Accessories','Electronics','Furniture'][i%3], '$'+(35+(i*19)%189)+'.00', ['In stock','In stock','Low stock','Out of stock'][i%4]].forEach(v=>row.insertCell().textContent=v);
+    const product = document.createElement('a')
+    product.href = '#item-' + (sku+1000); row.id = 'item-' + (sku+1000)
+    product.textContent = row.cells[0].textContent
+    product.style.color = '#12634f'
+    row.cells[0].replaceChildren(product)
   }
   $('next').disabled = page >= 2;
 }

@@ -171,3 +171,11 @@ button.button{cursor:pointer;font-family:inherit}
     font-size: .875rem;
   }
 }
+
+/* Room for the cross-platform navigation and expanded editorial library. */
+.mast,.mast nav{flex-wrap:wrap}
+.mast{padding-block:.85rem}
+.guide-shot{margin-block:1.8rem}
+.article .cards.blocks,.article-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+@media(max-width:42rem){.mast nav{gap:.35rem .9rem}.mast nav a{padding-block:.32rem}}
+h1,h2,h3{letter-spacing:-.018em}

@@ -12,3 +12,11 @@ Product directory, practical guides, pricing, support, policies and review acces
 The public email supports every product. Keep private browsing, payment, customer and extension source data outside this repository. Review archives contain only the compiled Free distribution. Checkout takes place on the payment provider's hosted page when available.
 
 The product configuration can contain verified Chrome Web Store and Edge Add-ons links after each public listing is available. The support and privacy URLs are independent of store review state.
+
+## Unified catalog and guide quality
+
+The [Fushui directory](https://fushui1.github.io/) lists the extensions beside iPhone and Mac utilities. The sibling fushui1.github.io repository owns the cross-platform index, search, robots, combined sitemap and the stable public URL inventory. Keep the project root and all previous paths, including /support/#product-id, sample pages, Google verification, payment verification, review packages and legal links. No changes to store submissions are needed when adding guides.
+
+Write a task-specific search title, concise purpose, product screenshot with meaningful alt text, realistic free limits, permissions, deletion instructions, sample data, recovery advice and verified store links. Use four practical guides per product as the current standard. Give each a permanent slug, explicit publication date, concrete sample values, steps, a checkable result and a remedy for failure. The final guide is featured in the host catalog. Test examples against the actual demo in docs. Keep demos and reviews noindex. Do not replace approved terms or fabricate store availability.
+
+After node build.mjs, inspect generated screenshots and fixtures and confirm the public ZIPs are unchanged unless a new distribution was explicitly approved. Copy docs/catalog.json to ../fushui1.github.io/content/extensions.json. In that directory run python3 tools/build.py, python3 tools/check.py, node tools/layout.cjs with an external evidence directory, and python3 tools/check.py --lock. Follow the host README for the four-entry checks before and after publication, both build SHAs, sitemap validation and live file checks. Commit the public source and output in the owning repositories. Keep internal sources in their private workspaces.

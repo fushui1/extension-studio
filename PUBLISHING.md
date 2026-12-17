@@ -35,3 +35,7 @@ Verified all 29 sitemap entries against the live canonical and Open Graph URLs. 
 GitHub Pages deployed commit `73006e2`. The product and studio policies cover the optional Waffo Pro checkout, local license storage, payment records and refunds. The official HTTPS homepage and Tablattice privacy route returned 200, and an unknown route returned 404. The matching HTTP requests returned a single 301, retaining the path and encoded `%2B` and `%20` query values. The HTTP `www` alias returned 404 and the HTTPS `www` alias failed hostname validation. The GitHub-managed hostname exception remains in effect.
 
 All 29 published sitemap URLs returned 200 at their canonical HTTPS URLs and matched their Open Graph URLs. The three demo pages and three reviewer routes returned 200 with noindex. The Tablattice product page still served structured data.
+
+## December 17 catalog release checklist
+
+This change expands the library from six to twelve practical guides. The extension sitemap has 35 eligible URLs. The three demos and three review pages stay noindex. Validate docs/catalog.json against the sibling host copy. Preserve the root verification tag, project verification file, support anchors and review downloads. Use the two-repository acceptance procedure in README.md and store the actual deployment evidence outside the public site.
