@@ -132,23 +132,13 @@ function fieldMarkup(field, h) {
   return `<label>${text}${widget}</label>`
 }
 
-export function toolBody(product, content, zh, {h,href,icon,questions,storeActions}) {
-  const t = (en,cn) => zh ? cn : en
-  const example = tools[product.id](Object.fromEntries(content.fields.map(f=>[f.name,f.value])),zh)
-  return `<div class="wrap workshop ${product.theme}">
-  <div class="tool-intro">
-    <div class="tool-crumb">
-      <a href="${href(product.id+'/')}">${icon(product)}${product.name}</a>
-      <a href="${href(toolPath(product,!zh))}" hreflang="${t('zh-Hans','en')}" lang="${t('zh-Hans','en')}">${t('简体中文','English')}</a>
-    </div>
-    <h1>${h(content.title)}</h1>
-    <p>${h(content.description)}</p>
-  </div>
-  <section class="workbench" data-tool="${product.id}">
+export function webPanel(key, content, l, m, h) {
+  const example = tools[key](Object.fromEntries(content.fields.map(f=>[f.name,f.value])),m)
+  return `  <section class="workbench" data-tool="${key}" data-messages="${h(JSON.stringify(m))}">
     <div class="pane">
       <div class="tool-row"><h2>${h(content.source)}</h2>
-        <div data-interactive hidden><button type="button" data-reset="example">${t('Load example','载入示例')}</button>
-          <button type="button" data-reset="clear">${t('Clear','清空')}</button></div>
+        <div data-interactive hidden><button type="button" data-reset="example">${l.sample}</button>
+          <button type="button" data-reset="clear">${l.clear}</button></div>
       </div>
       <fieldset disabled aria-label="${h(content.source)}">${content.fields.map(f=>fieldMarkup(f,h)).join('')}</fieldset>
       <p class="hint">${h(content.hint)}</p>
@@ -158,25 +148,12 @@ export function toolBody(product, content, zh, {h,href,icon,questions,storeActio
       <textarea id="output" readonly aria-labelledby="preview" spellcheck="false" rows="9">${h(example.text.replaceAll('\r\n','\n'))}</textarea>
       <p id="summary" role="status">${h(example.summary)}</p>
       <div class="actions" data-interactive hidden>
-        <button class="button primary" id="download" type="button">${t('Download','下载') + ' ' + example.file.split('.').at(-1).toUpperCase()}</button>
-        <button class="button" id="copy" type="button">${t('Copy','复制')}</button>
+        <button class="button primary" id="download" type="button">${m.download + ' ' + example.file.split('.').at(-1).toUpperCase()}</button>
+        <button class="button" id="copy" type="button">${l.copy}</button>
         <span id="feedback" role="status"></span>
       </div>
-      <noscript>${t('Enable JavaScript to edit this example. You can still select and copy the text above.', '开启 JavaScript 即可编辑示例。也可以直接选择并复制上方文字。')}</noscript>
-      <p class="hint">${t('Free to use. Your input stays in this tab. Save your result before you leave.', '免费使用。输入仅在本页处理，离开前请保存结果。')}</p>
+      <noscript>${l.noscript}</noscript>
+      <p class="hint">${l.private}</p>
     </div>
-  </section>
-  <section class="tool-cta">
-    ${icon(product)}
-    <div><h2>${h(content.pitch)}</h2><p>${h(content.benefit)}</p>
-    <a href="${href(product.id+'/')}">${t('Explore ','了解 ')}${product.name} →</a></div>
-    ${storeActions(product,false,zh)}
-  </section>
-  <div class="narrow article">
-    <section><h2>${h(content.example)}</h2><p>${h(content.check)}</p>
-      <p><a href="${href(product.id+'/guide/')}">${t(product.guideTitle,'查看 '+product.name+' 英文实操教程')} →</a></p>
-    </section>
-    <section><h2>${t('Common questions','常见问题')}</h2>${questions(content.questions)}</section>
-  </div>
-  </div>`
+  </section>`
 }

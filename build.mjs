@@ -5,7 +5,11 @@ import { fileURLToPath } from 'node:url'
 import { products } from './content/products.mjs'
 import { categories, validateCatalog } from './content/catalog.mjs'
 import { billing, billingPages, billingPrivacy, renderPricing, reviewArchive, studioPolicyPages } from './content/billing.mjs'
-import { slugs, toolPath, toolContent, toolBody } from './content/tools.mjs'
+import { slugs, toolPath, toolContent } from './content/tools.mjs'
+import { marketPage, labContent, labPath, basePath, languageLinks } from './content/render.mjs'
+import { languages, labels, localPath } from './content/languages.mjs'
+import { editionFor } from './content/editions.mjs'
+import { marketTool } from './content/markets.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const output = join(root, 'docs')
@@ -14,13 +18,14 @@ const base = new URL(config.base)
 const stylesheet = readFileSync(join(root, 'assets/site.css'))
 const stylesheetVersion = createHash('sha256').update(stylesheet).digest('hex').slice(0, 12)
 const name = 'Browser Tools Studio'
-function toolAsset(extension, filename) {
-  const bytes = readFileSync(join(root,'assets/workbench.'+extension))
-  const path = 'assets/workbench.'+filename
+function toolAsset(extension, filename, stem='workbench') {
+  const bytes = readFileSync(join(root,'assets/'+stem+'.'+extension))
+  const path = 'assets/'+stem+'.'+filename
   put(path, bytes)
   return path+'?v='+createHash('sha256').update(bytes).digest('hex').slice(0,12)
 }
 const toolScript = toolAsset('mjs','js')
+const redactor = toolAsset('mjs','js','redact')
 const toolStyle = toolAsset('css','css')
 const toolLink = product => slugs[product.id] ? `<a href="${href(toolPath(product))}">${h(toolContent(product.id,false).title)}</a>` : ''
 const paths = []
@@ -68,13 +73,16 @@ function questions(items) {
 function section(title, ...paragraphs) {
   return `<section><h2>${h(title)}</h2>${paragraphs.map(value => `<p>${h(value)}</p>`).join('')}</section>`
 }
-function storeActions(product, compact = false, zh = false) {
+function storeActions(product, compact = false, lang = 'en') {
   const listing = config.listings?.[product.id] ?? {}
   const options = [['Chrome',listing.chrome],['Edge',listing.edge]].filter(([,link]) => link)
   if (!options.length) return '<p class="status">Desktop Chrome and Edge. Store links will appear here once the listings are public.</p>'
-  const links = options.map(([browser, link]) =>
-    `<a class="button" href="${h(link)}" aria-label="${zh ? '将 '+h(product.name)+' 添加到 '+browser : 'Add '+h(product.name)+' to '+browser}">${compact ? browser : (zh ? '添加到 ' : 'Add to ')+browser}</a>`)
-  return `<div class="store-actions" role="group" aria-label="${zh ? '安装' : 'Install '}${h(product.name)}">${links.join('')}</div>`
+  const links = options.map(([browser, link]) => {
+    const text = labels[lang].add.replace('%',browser)
+    const label = lang==='en' ? 'Add '+product.name+' to '+browser : product.name+' · '+text
+    return `<a class="button" href="${h(link)}" aria-label="${h(label)}">${compact ? browser : text}</a>`
+  })
+  return `<div class="store-actions" role="group" aria-label="${lang==='en'?'Install ':''}${h(product.name)}">${links.join('')}</div>`
 }
 function exampleDownload(product) {
   const { title, intro, lines, file, label } = product.example
@@ -84,23 +92,25 @@ function exampleDownload(product) {
     <p>${h(intro)}</p><pre>${h(text)}</pre>
     <a class="button primary" download href="${asset(product,file)}">${h(label)}</a></section>`
 }
-function navigation(zh) {
-  if (zh) return `<a class="jump" href="#main">跳到正文</a><header><div class="wrap mast">
+function navigation(lang) {
+  const l=labels[lang]
+  if (lang!=='en') return `<a class="jump" href="#main">${l.skip}</a><header><div class="wrap mast">
   <a class="wordmark" href="${href()}"><span class="marks">${products.slice(0,3).map(icon).join('')}</span>${name}</a>
-  <nav aria-label="导航"><a href="/">全部工具</a><a href="${href('extensions/')}">浏览器扩展</a>
-  <a href="${href('guides/')}">教程</a><a href="${href('support/')}">帮助</a></nav></div></header>`
+  <nav><a href="/">${l.all}</a>${products.map(p=>`<a href="${href(localPath(p.id+'/',lang))}">${p.name}</a>`).join('')}
+  <a href="${href('support/')}">${l.help} (EN)</a></nav></div></header>`
   return `<a class="jump" href="#main">Skip to content</a><header><div class="wrap mast">
 <a class="wordmark" href="${href()}"><span class="marks">${products.slice(0,3).map(icon).join('')}</span>${name}</a>
 <nav aria-label="Primary"><a href="/">All tools</a><a href="${href('extensions/')}">Extensions</a><a href="${href('guides/')}">Guides</a>
 <a href="${href('pricing/')}">Pricing</a><a href="${href('support/')}">Support</a></nav>
 </div></header>`
 }
-function footer(zh) {
-  if (zh) return `<footer class="foot"><div class="wrap footer-grid">
-  <div><h3>免费网页工具</h3>${products.filter(p=>slugs[p.id]).map(p=>`<a href="${href(toolPath(p,true))}">${h(toolContent(p.id,true).title)}</a>`).join('')}</div>
-  <div><h3>扩展隐私政策（英文）</h3>${products.map(p=>`<a href="${href(p.id+'/privacy/')}">${p.name}</a>`).join('')}</div>
-  <div><h3>帮助</h3><a href="${href('privacy/')}">网站隐私政策</a><a href="${href('pricing/')}">订阅与价格</a>
-  <a href="${href('support/')}">常见问题</a><a class="contact-link" href="${h(contact())}">${h(config.support)}</a></div>
+function footer(lang) {
+  const l=labels[lang]
+  if(lang!=='en') return `<footer class="foot"><div class="wrap footer-grid">
+  <div><h3>${l.more}</h3>${products.filter(p=>slugs[p.id]).map(p=>`<a href="${href(localPath(basePath(p),lang))}">${h(marketTool(p.id,lang).title)}</a>`).join('')}</div>
+  <div><h3>${l.related}</h3>${products.filter(p=>slugs[p.id]).map(p=>`<a href="${href(localPath(labPath(p),lang))}">${h(labContent(p.id,lang).title)}</a>`).join('')}</div>
+  <div><h3>${l.help}</h3><a href="${href('privacy/')}">${l.privacy} (EN)</a><a href="${href('pricing/')}">${l.pricing} (EN)</a>
+  <a href="${href('support/')}">${l.help} (EN)</a><a class="contact-link" href="${h(contact())}">${h(config.support)}</a></div>
   </div></footer>`
   return `<footer class="foot"><div class="wrap footer-grid">
 <div><h3>${name}</h3><p>Independent browser extensions for spreadsheets, workflow documentation, and form testing.</p><a href="/">All tools</a><a href="/ios/">iOS apps</a><a href="/mac/">Mac apps</a></div>
@@ -113,32 +123,30 @@ function footer(zh) {
 <a class="contact-link" href="${h(contact())}">${h(config.support)}</a></div>
 </div></footer>`
 }
-function document(relative, { title, description, body, product, robot = 'index, follow', json, script, tool = false, zh = false }) {
+function document(relative, { title, description, body, product, robot = 'index, follow', json, script, group, lang = 'en' }) {
   const canonical = url(relative)
-  const image = product ? url('assets/'+product.id+'/'+(tool || [product.id+'/',product.id+'/guide/'].includes(relative) ? product.preview : product.shot)) : url('assets/tablattice/02-workbench.png')
+  const image = product ? url('assets/'+product.id+'/'+(group || [product.id+'/',product.id+'/guide/'].includes(relative) ? product.preview : product.shot)) : url('assets/tablattice/02-workbench.png')
   const index = !robot.startsWith('noindex')
   if (index) paths.push(canonical)
   const filename = relative.endsWith('.html') ? relative : relative + 'index.html'
   const trail = [{name:'Fushui',item:url('/')},{name,item:url()}]
-  if (product && relative !== product.id + '/') trail.push({name:product.name,item:url(product.id+'/')})
+  if (product && relative !== localPath(product.id+'/',lang)) trail.push({name:product.name,item:url(localPath(product.id+'/',lang))})
   if (relative) trail.push({name:title.split(' | ')[0],item:canonical})
   const crumbs = {'@context':'https://schema.org','@type':'BreadcrumbList',
     itemListElement:trail.map((step,i)=>({'@type':'ListItem',position:i+1,...step}))}
   json = index ? [json ?? {'@context':'https://schema.org','@type':'WebPage',url:canonical,name:title,description},crumbs] : null
   const metadata = json ? `<script type="application/ld+json">${JSON.stringify(json).replace(/</g,'\\u003c')}</script>` : ''
   put(filename, `<!doctype html>
-<html lang="${zh ? 'zh-Hans' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${h(title)}</title><meta name="description" content="${h(description)}"><meta name="robots" content="${robot}">
 ${index ? `<link rel="canonical" href="${h(canonical)}">` : ''}
 <meta property="og:type" content="${relative.includes('/guides/') ? 'article' : 'website'}"><meta property="og:title" content="${h(title)}">
 <meta property="og:description" content="${h(description)}"><meta property="og:url" content="${h(canonical)}">
 <meta property="og:image" content="${h(image)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${asset(product??products[0],'icon.png')}"><link rel="stylesheet" href="${href('assets/site.css?v='+stylesheetVersion)}">
-${tool ? `<link rel="alternate" hreflang="en" href="${url(toolPath(product))}">
-<link rel="alternate" hreflang="zh-Hans" href="${url(toolPath(product,true))}">
-<link rel="alternate" hreflang="x-default" href="${url(toolPath(product))}">
+${group ? `${[...languages,'x-default'].map(code=>`<link rel="alternate" hreflang="${code}" href="${url(localPath(group,code==='x-default'?'en':code))}">`).join('\n')}
 <link rel="stylesheet" href="${href(toolStyle)}">` : ''}${script ? `<script type="module" src="${href(script)}"></script>` : ''}
-${!relative && config.waffoVerification ? `<meta name="waffo-verify" content="${h(config.waffoVerification)}">\n` : ''}${metadata}</head><body>${navigation(zh)}<main id="main">${body}</main>${footer(zh)}</body></html>\n`.replace(/[ \t]+$/gm, ''))
+${!relative && config.waffoVerification ? `<meta name="waffo-verify" content="${h(config.waffoVerification)}">\n` : ''}${metadata}</head><body>${navigation(lang)}<main id="main">${body}</main>${footer(lang)}</body></html>\n`.replace(/[ \t]+$/gm, ''))
 }
 
 put('assets/site.css', stylesheet)
@@ -173,8 +181,10 @@ const guideCard = (product, guide) => `<article class="card"><div class="card-de
 <p>${h(guide.summary)}</p></div></article>`
 const cards = products.slice(0,6).map(productCard).join('')
 const featured = products[0]
+const labLink = p=>`<a href="${href(labPath(p))}">${h(labContent(p.id,'en').title)}</a>`
 const webTools = products.filter(p=>slugs[p.id]).map(p=>`<article class="card ${p.theme}"><div class="card-detail">
   <h3>${toolLink(p)}</h3><p>${h(toolContent(p.id,false).description)}</p>
+  <h3>${labLink(p)}</h3><p>${h(labContent(p.id,'en').description)}</p>
   <a hreflang="zh-Hans" lang="zh-Hans" href="${href(toolPath(p,true))}">${h(toolContent(p.id,true).title)} →</a></div></article>`).join('')
 const guideCards = products.slice(0,6).map(product => `<article class="card"><div class="card-detail">
 <h3><a href="${href(product.id+'/guide/')}">${h(product.guideTitle)}</a></h3><p>${h(product.guideSummary)}</p></div></article>`).join('')
@@ -242,33 +252,43 @@ for (const product of products) {
   const hasReview = Object.hasOwn(billing,product.id)
   const screenshot = `<figure class="picture"><img src="${asset(product,product.preview)}" width="1280" height="800" alt="${h(product.previewAlt)}"><figcaption><a href="${href(dir+'guide/')}">${h(product.guideTitle)} →</a></figcaption></figure>`
   if (slugs[product.id]) {
-    for (const zh of [false,true]) {
-      const content = toolContent(product.id,zh)
-      const route = toolPath(product,zh)
-      document(route, {
-        title:content.meta+' | '+product.name, description:content.description, product, tool:true, zh, script:toolScript,
-        json:{'@context':'https://schema.org','@type':'WebApplication',name:content.title,url:url(route),
-          applicationCategory:'UtilitiesApplication',operatingSystem:'Any',browserRequirements:'JavaScript',
-          description:content.description,inLanguage:zh ? 'zh-Hans' : 'en',isAccessibleForFree:true,
-          offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
-        body:toolBody(product,content,zh,{h,href,icon,questions,storeActions})
-      })
+    const context = {h,href,asset,icon,questions,storeActions}
+    for (const lang of languages) {
+      for (const kind of ['tool','lab','product']) {
+        if (kind==='product' && lang==='en') continue
+        const isProduct=kind==='product'
+        const group=isProduct ? dir : kind==='lab' ? labPath(product) : basePath(product)
+        const content=isProduct ? editionFor(product,lang) : kind==='lab' ? labContent(product.id,lang) : marketTool(product.id,lang)
+        const route=localPath(group,lang)
+        const app=isProduct ? { '@type':'SoftwareApplication',applicationCategory:'BrowserApplication',
+          name:product.name,operatingSystem:'Chrome and Microsoft Edge on desktop',
+          installUrl:Object.values(config.listings?.[product.id]??{}),image:url('assets/'+product.id+'/'+product.preview)}
+          : {'@type':'WebApplication',name:content.title,applicationCategory:'UtilitiesApplication',operatingSystem:'Any',
+             browserRequirements:'JavaScript',isAccessibleForFree:true}
+        document(route,{
+          title:(content.meta??content.title)+' | '+product.name,description:content.description,product,group,lang,
+          script:isProduct ? undefined : content.key==='redact' ? redactor : toolScript,
+          json:{'@context':'https://schema.org',...app,url:url(route),description:content.description,inLanguage:lang,
+            offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
+          body:marketPage(product,lang,kind,context)
+        })
+      }
     }
   }
-  const freeTool = slugs[product.id] ? `<p>Free web tool · ${toolLink(product)}</p>` : ''
+  const freeTool = slugs[product.id] ? `<p>Free web tools · ${toolLink(product)} · ${labLink(product)}</p>` : ''
   const productLink = `<a class="back" href="${href(dir)}">${product.name}</a>`
-  document(dir, { title:product.meta,description:product.description,product,
+  document(dir, { group:slugs[product.id] ? dir : undefined, title:product.meta,description:product.description,product,
     json:{'@context':'https://schema.org','@type':'SoftwareApplication',name:product.name,url:url(dir),
       operatingSystem:'Chrome and Microsoft Edge on desktop',applicationCategory:'BrowserApplication',
       description:product.description,installUrl:Object.values(config.listings?.[product.id] ?? {}),image:url('assets/'+product.id+'/'+product.preview),
       offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
-    body:`<section class="product-hero ${product.theme}"><div class="wrap product-layout"><div class="product-copy">
+    body:`${freeTool ? `<div class="wrap">${languageLinks(dir,'en',href)}</div>` : ''}<section class="product-hero ${product.theme}"><div class="wrap product-layout"><div class="product-copy">
       <div class="product-kicker">${icon(product)}${product.name}</div><h1>${h(product.title)}</h1><p>${h(product.description)}</p>
       <div class="product-actions">
         ${storeActions(product)}
         <p class="free-limit">${h(product.free)}</p>
         <ul class="product-resources" aria-label="${h(product.name)} resources">
-          ${freeTool ? `<li>${toolLink(product)}</li>` : ''}
+          ${freeTool ? `<li>${toolLink(product)}</li><li>${labLink(product)}</li>` : ''}
           <li><a href="${href(dir+'guide/')}">Setup guide</a></li>
           <li><a href="${href(dir+'demo/')}">Sample page</a></li>
           ${hasReview ? `<li><a href="${href(dir+'review/')}">Review build</a></li>
@@ -367,6 +387,8 @@ put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:/
   paths.map(entry => '  <url><loc>'+h(entry)+'</loc></url>\n').join('')+'</urlset>\n')
 put('catalog.json', JSON.stringify(products.map(({id,name,title,description,guides})=>({
   id,name,title,description,guide:guides.at(-1).slug,topic:guides.at(-1).title,
-  ...(slugs[id] ? {tool:{slug:slugs[id],title:toolContent(id,false).title,zh:toolContent(id,true).title}} : {})
+  ...(slugs[id] ? {tool:{slug:slugs[id],title:toolContent(id,false).title,zh:toolContent(id,true).title,
+    practice:{slug:labPath({id}).split('/')[1],title:labContent(id,'en').title},
+    translations:languages.slice(1).map(lang=>[lang,marketTool(id,lang).title,labContent(id,lang).title,editionFor({id},lang).title])}} : {})
 })),null,2)+'\n')
 console.log(`Built ${paths.length} indexable pages, ${products.length} sample pages, and a 404 page for ${base.href}`)

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スクショの個人情報を黒塗りする | GuideRivet</title><meta name="description" content="名前、メールアドレス、注文番号を不透明な黒い四角で隠します。ブラウザ内で処理し、塗りつぶした画像を新しい PNG として保存できます。"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://fushui1.github.io/extension-studio/guiderivet/redact-screenshot/ja/">
+<meta property="og:type" content="website"><meta property="og:title" content="スクショの個人情報を黒塗りする | GuideRivet">
+<meta property="og:description" content="名前、メールアドレス、注文番号を不透明な黒い四角で隠します。ブラウザ内で処理し、塗りつぶした画像を新しい PNG として保存できます。"><meta property="og:url" content="https://fushui1.github.io/extension-studio/guiderivet/redact-screenshot/ja/">
+<meta property="og:image" content="https://fushui1.github.io/extension-studio/assets/guiderivet/01-record-browser-steps.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/extension-studio/assets/guiderivet/icon.png"><link rel="stylesheet" href="/extension-studio/assets/site.css?v=2bdd1e1fedd9">
+<link rel="alternate" hreflang="en" href="https://fushui1.github.io/extension-studio/guiderivet/redact-screenshot/">
+<link rel="alternate" hreflang="zh-Hans" href="https://fushui1.github.io/extension-studio/guiderivet/redact-screenshot/zh-hans/">
+<link rel="alternate" hreflang="ja" href="https://fushui1.github.io/extension-studio/guiderivet/redact-screenshot/ja/">
+<link rel="alternate" hreflang="de" href="https://fushui1.github.io/extension-studio/guiderivet/redact-screenshot/de/">
+<link rel="alternate" hreflang="es" href="https://fushui1.github.io/extension-studio/guiderivet/redact-screenshot/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://fushui1.github.io/extension-studio/guiderivet/redact-screenshot/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://fushui1.github.io/extension-studio/guiderivet/redact-screenshot/">
+<link rel="stylesheet" href="/extension-studio/assets/workbench.css?v=0d9088e96058"><script type="module" src="/extension-studio/assets/redact.js?v=494dcc475bdc"></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"スクショの個人情報を黒塗りする","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"JavaScript","isAccessibleForFree":true,"url":"https://fushui1.github.io/extension-studio/guiderivet/redact-screenshot/ja/","description":"名前、メールアドレス、注文番号を不透明な黒い四角で隠します。ブラウザ内で処理し、塗りつぶした画像を新しい PNG として保存できます。","inLanguage":"ja","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fushui","item":"https://fushui1.github.io/"},{"@type":"ListItem","position":2,"name":"Browser Tools Studio","item":"https://fushui1.github.io/extension-studio/"},{"@type":"ListItem","position":3,"name":"GuideRivet","item":"https://fushui1.github.io/extension-studio/guiderivet/ja/"},{"@type":"ListItem","position":4,"name":"スクショの個人情報を黒塗りする","item":"https://fushui1.github.io/extension-studio/guiderivet/redact-screenshot/ja/"}]}]</script></head><body><a class="jump" href="#main">本文へ</a><header><div class="wrap mast">
+  <a class="wordmark" href="/extension-studio/"><span class="marks"><img src="/extension-studio/assets/tablattice/icon.png" width="48" height="48" alt=""><img src="/extension-studio/assets/guiderivet/icon.png" width="48" height="48" alt=""><img src="/extension-studio/assets/fieldstencil/icon.png" width="48" height="48" alt=""></span>Browser Tools Studio</a>
+  <nav><a href="/">すべてのツール</a><a href="/extension-studio/tablattice/ja/">Tablattice</a><a href="/extension-studio/guiderivet/ja/">GuideRivet</a><a href="/extension-studio/fieldstencil/ja/">FieldStencil</a>
+  <a href="/extension-studio/support/">サポート (EN)</a></nav></div></header><main id="main"><div class="wrap workshop iris"><div class="tool-intro">
+    <div class="tool-crumb"><a href="/extension-studio/guiderivet/ja/"><img src="/extension-studio/assets/guiderivet/icon.png" width="48" height="48" alt="">GuideRivet</a>
+    <nav class="editions" aria-label="言語"><a href="/extension-studio/guiderivet/redact-screenshot/" hreflang="en" lang="en">English</a><a href="/extension-studio/guiderivet/redact-screenshot/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="page">日本語</span><a href="/extension-studio/guiderivet/redact-screenshot/de/" hreflang="de" lang="de">Deutsch</a><a href="/extension-studio/guiderivet/redact-screenshot/es/" hreflang="es" lang="es">Español</a><a href="/extension-studio/guiderivet/redact-screenshot/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></nav></div>
+    <h1>スクショの個人情報を黒塗りする</h1><p>名前、メールアドレス、注文番号を不透明な黒い四角で隠します。ブラウザ内で処理し、塗りつぶした画像を新しい PNG として保存できます。</p></div>
+    <section class="redactor" data-redactor data-count="黒塗り箇所" data-error="12 MB、1600 万画素、各辺 8192 px 以内の PNG または JPEG を選択してください。" data-outside="画像の内側を指定してください。">
+    <div class="actions" hidden data-interactive>
+      <label>画像を選択 <input type="file" accept="image/jpeg,image/png"></label>
+      <button data-example class="button">例を読み込む</button>
+      <button data-undo class="button" disabled>直前の黒塗りを取り消す</button>
+    </div>
+    <noscript>編集には JavaScript を有効にしてください。</noscript>
+    <p>ドラッグするか、ピクセル単位で座標を入力します。保存前に四隅まで隠れているか確認してください。</p>
+    <canvas width="920" height="360" aria-label="スクショの個人情報を黒塗りする" hidden></canvas>
+    <details hidden data-interactive><summary>座標を指定して塗りつぶす</summary><div class="actions">
+    <label>X<input type="number" min="0" value="300"></label><label>Y<input type="number" min="0" value="156"></label><label>幅<input type="number" min="1" value="470"></label><label>高さ<input type="number" min="1" value="57"></label>
+    <button class="button" data-add>塗りつぶす</button></div></details>
+    <div class="actions" data-interactive hidden><button class="button primary" data-save disabled>ダウンロード PNG</button>
+    <span role="status"></span></div>
+    <p class="hint">無料で使えます。入力内容はこのタブ内で処理されます。移動する前に結果を保存してください。</p>
+  </section>
+    <section class="tool-cta"><img src="/extension-studio/assets/guiderivet/icon.png" width="48" height="48" alt=""><div><h2>ブラウザ操作を記録して画像付き手順書を作成</h2>
+    <p>Chrome や Edge のクリックと画面を記録し、説明を追加して個人情報を隠します。PDF、HTML、画像付き Markdown ZIP に書き出せます。 無料版は手順書 1 件につき 10 ステップまで。PDF には透かしが入ります。</p><a href="/extension-studio/guiderivet/ja/">GuideRivet →</a></div><div class="store-actions" role="group" aria-label="GuideRivet"><a class="button" href="https://chromewebstore.google.com/detail/ofjccipdemhjjigmnokpcnhodcbjmeec" aria-label="GuideRivet · Chrome に追加">Chrome に追加</a><a class="button" href="https://microsoftedge.microsoft.com/addons/detail/jbmnnplnehgfnkgflcicakgppeibjikp" aria-label="GuideRivet · Edge に追加">Edge に追加</a></div></section>
+    <div class="narrow article"><section><h2>手順</h2><ol class="step-list"><li>架空の請求書で試します。メールアドレスの左上から末尾を少し越えるまでドラッグし、端が見えていないか確認します。</li><li>請求書番号にも黒い四角を追加します。取り消しは直前の 1 件にだけ効きます。自動検出はないので、タブ、サイドバー、通知も確認してください。</li><li>共有前に redacted.png を原寸で開きます。PNG には塗りつぶした画素が保存され、端末上の原本は変わりません。別の画像を開くと編集中の内容は消えます。</li></ol></section>
+      <section class="callout"><h2>関連ツール</h2>
+      <p><a href="/extension-studio/guiderivet/sop-template-generator/ja/">作業手順書テンプレート作成ツール →</a></p><p><a href="/extension-studio/guiderivet/guide/" hreflang="en">詳しい手順（英語） →</a></p></section>
+    </div></div></main><footer class="foot"><div class="wrap footer-grid">
+  <div><h3>無料のウェブツール</h3><a href="/extension-studio/tablattice/tsv-to-csv/ja/">TSV を CSV に変換</a><a href="/extension-studio/guiderivet/sop-template-generator/ja/">作業手順書テンプレート作成ツール</a><a href="/extension-studio/fieldstencil/test-email-generator/ja/">テスト用メールアドレス一括生成</a></div>
+  <div><h3>関連ツール</h3><a href="/extension-studio/tablattice/change-csv-delimiter/ja/">CSV 区切り文字変換ツール</a><a href="/extension-studio/guiderivet/redact-screenshot/ja/">スクショの個人情報を黒塗りする</a><a href="/extension-studio/fieldstencil/boundary-value-generator/ja/">文字数制限の境界値テストデータ生成</a></div>
+  <div><h3>サポート</h3><a href="/extension-studio/privacy/">プライバシー (EN)</a><a href="/extension-studio/pricing/">料金 (EN)</a>
+  <a href="/extension-studio/support/">サポート (EN)</a><a class="contact-link" href="mailto:aiprocessingrobot@gmail.com?subject=Browser%20Tools%20Studio%20support">aiprocessingrobot@gmail.com</a></div>
+  </div></footer></body></html>

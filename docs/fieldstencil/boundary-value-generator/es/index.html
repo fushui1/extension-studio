@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de valores límite para campos de texto | FieldStencil</title><meta name="description" content="Genera cadenas de longitud N−1, N y N+1. Compara puntos de código, unidades UTF-16 y bytes UTF-8. Copia un valor o exporta JSON o CSV."><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://fushui1.github.io/extension-studio/fieldstencil/boundary-value-generator/es/">
+<meta property="og:type" content="website"><meta property="og:title" content="Generador de valores límite para campos de texto | FieldStencil">
+<meta property="og:description" content="Genera cadenas de longitud N−1, N y N+1. Compara puntos de código, unidades UTF-16 y bytes UTF-8. Copia un valor o exporta JSON o CSV."><meta property="og:url" content="https://fushui1.github.io/extension-studio/fieldstencil/boundary-value-generator/es/">
+<meta property="og:image" content="https://fushui1.github.io/extension-studio/assets/fieldstencil/01-fill-selected-fields.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/extension-studio/assets/fieldstencil/icon.png"><link rel="stylesheet" href="/extension-studio/assets/site.css?v=2bdd1e1fedd9">
+<link rel="alternate" hreflang="en" href="https://fushui1.github.io/extension-studio/fieldstencil/boundary-value-generator/">
+<link rel="alternate" hreflang="zh-Hans" href="https://fushui1.github.io/extension-studio/fieldstencil/boundary-value-generator/zh-hans/">
+<link rel="alternate" hreflang="ja" href="https://fushui1.github.io/extension-studio/fieldstencil/boundary-value-generator/ja/">
+<link rel="alternate" hreflang="de" href="https://fushui1.github.io/extension-studio/fieldstencil/boundary-value-generator/de/">
+<link rel="alternate" hreflang="es" href="https://fushui1.github.io/extension-studio/fieldstencil/boundary-value-generator/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://fushui1.github.io/extension-studio/fieldstencil/boundary-value-generator/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://fushui1.github.io/extension-studio/fieldstencil/boundary-value-generator/">
+<link rel="stylesheet" href="/extension-studio/assets/workbench.css?v=0d9088e96058"><script type="module" src="/extension-studio/assets/workbench.js?v=4153b04fea49"></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Generador de valores límite para campos de texto","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"JavaScript","isAccessibleForFree":true,"url":"https://fushui1.github.io/extension-studio/fieldstencil/boundary-value-generator/es/","description":"Genera cadenas de longitud N−1, N y N+1. Compara puntos de código, unidades UTF-16 y bytes UTF-8. Copia un valor o exporta JSON o CSV.","inLanguage":"es","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fushui","item":"https://fushui1.github.io/"},{"@type":"ListItem","position":2,"name":"Browser Tools Studio","item":"https://fushui1.github.io/extension-studio/"},{"@type":"ListItem","position":3,"name":"FieldStencil","item":"https://fushui1.github.io/extension-studio/fieldstencil/es/"},{"@type":"ListItem","position":4,"name":"Generador de valores límite para campos de texto","item":"https://fushui1.github.io/extension-studio/fieldstencil/boundary-value-generator/es/"}]}]</script></head><body><a class="jump" href="#main">Saltar al contenido</a><header><div class="wrap mast">
+  <a class="wordmark" href="/extension-studio/"><span class="marks"><img src="/extension-studio/assets/tablattice/icon.png" width="48" height="48" alt=""><img src="/extension-studio/assets/guiderivet/icon.png" width="48" height="48" alt=""><img src="/extension-studio/assets/fieldstencil/icon.png" width="48" height="48" alt=""></span>Browser Tools Studio</a>
+  <nav><a href="/">Todas las herramientas</a><a href="/extension-studio/tablattice/es/">Tablattice</a><a href="/extension-studio/guiderivet/es/">GuideRivet</a><a href="/extension-studio/fieldstencil/es/">FieldStencil</a>
+  <a href="/extension-studio/support/">Ayuda (EN)</a></nav></div></header><main id="main"><div class="wrap workshop amber"><div class="tool-intro">
+    <div class="tool-crumb"><a href="/extension-studio/fieldstencil/es/"><img src="/extension-studio/assets/fieldstencil/icon.png" width="48" height="48" alt="">FieldStencil</a>
+    <nav class="editions" aria-label="Idioma"><a href="/extension-studio/fieldstencil/boundary-value-generator/" hreflang="en" lang="en">English</a><a href="/extension-studio/fieldstencil/boundary-value-generator/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/extension-studio/fieldstencil/boundary-value-generator/ja/" hreflang="ja" lang="ja">日本語</a><a href="/extension-studio/fieldstencil/boundary-value-generator/de/" hreflang="de" lang="de">Deutsch</a><span aria-current="page">Español</span><a href="/extension-studio/fieldstencil/boundary-value-generator/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></nav></div>
+    <h1>Generador de valores límite para campos de texto</h1><p>Genera cadenas de longitud N−1, N y N+1. Compara puntos de código, unidades UTF-16 y bytes UTF-8. Copia un valor o exporta JSON o CSV.</p></div>
+      <section class="workbench" data-tool="boundary" data-messages="{&quot;download&quot;:&quot;Descargar&quot;,&quot;copied&quot;:&quot;Copiado&quot;,&quot;manual&quot;:&quot;Resultado seleccionado. Cópialo manualmente.&quot;,&quot;empty&quot;:&quot;Pega una tabla o carga el ejemplo.&quot;,&quot;size&quot;:&quot;Máximo de 500 000 caracteres.&quot;,&quot;quote&quot;:&quot;Revisa las comillas de la fila %.&quot;,&quot;width&quot;:&quot;La fila % tiene otro número de columnas. Revisa el separador.&quot;,&quot;separator&quot;:&quot;Comprueba el separador e incluye al menos dos columnas.&quot;,&quot;shape&quot;:&quot;Filas × columnas&quot;,&quot;removed&quot;:&quot;Duplicados eliminados&quot;,&quot;guard&quot;:&quot;Valores con aspecto de fórmula protegidos con apóstrofo&quot;,&quot;required&quot;:&quot;Escribe un título y al menos un paso.&quot;,&quot;owner&quot;:&quot;Responsable&quot;,&quot;procedure&quot;:&quot;Procedimiento&quot;,&quot;expected&quot;:&quot;Resultado esperado&quot;,&quot;stop&quot;:&quot;Cuándo detenerse&quot;,&quot;steps&quot;:&quot;Pasos&quot;,&quot;prefix&quot;:&quot;Empieza por una letra. Usa hasta 24 caracteres entre A–Z, a–z, números, guion y guion bajo.&quot;,&quot;range&quot;:&quot;Usa números enteros. Cantidad de 1 a 1000 y número inicial de 1 a 999999.&quot;,&quot;cases&quot;:&quot;Casos de prueba&quot;,&quot;max&quot;:&quot;Elige un número entero entre 1 y 1000.&quot;,&quot;same&quot;:&quot;Elige dos separadores distintos.&quot;}">
+    <div class="pane">
+      <div class="tool-row"><h2>Entrada</h2>
+        <div data-interactive hidden><button type="button" data-reset="example">Cargar ejemplo</button>
+          <button type="button" data-reset="clear">Borrar</button></div>
+      </div>
+      <fieldset disabled aria-label="Entrada"><label>Límite en puntos de código (1–1000)<input type="number" name="limit" autocomplete="off" spellcheck="false" value="8" min="1" max="1000"></label><label>Carácter que se repite<select name="kind" autocomplete="off" spellcheck="false"><option value="ascii">A</option><option value="digits">7</option><option value="cjk">字</option><option value="emoji" selected>🌱</option></select></label><label>Salida<select name="format" autocomplete="off" spellcheck="false"><option value="json" selected>JSON</option><option value="csv">CSV</option><option value="0">N−1</option><option value="1">N</option><option value="2">N+1</option></select></label></fieldset>
+      <p class="hint">Elige N−1, N o N+1 para copiar solo el texto. La longitud se mide en puntos de código.</p>
+    </div>
+    <div class="pane result">
+      <h2 id="preview">Vista previa</h2>
+      <textarea id="output" readonly aria-labelledby="preview" spellcheck="false" rows="9">[
+  {
+    &quot;count&quot;: 7,
+    &quot;utf16&quot;: 14,
+    &quot;bytes&quot;: 28,
+    &quot;value&quot;: &quot;🌱🌱🌱🌱🌱🌱🌱&quot;
+  },
+  {
+    &quot;count&quot;: 8,
+    &quot;utf16&quot;: 16,
+    &quot;bytes&quot;: 32,
+    &quot;value&quot;: &quot;🌱🌱🌱🌱🌱🌱🌱🌱&quot;
+  },
+  {
+    &quot;count&quot;: 9,
+    &quot;utf16&quot;: 18,
+    &quot;bytes&quot;: 36,
+    &quot;value&quot;: &quot;🌱🌱🌱🌱🌱🌱🌱🌱🌱&quot;
+  }
+]
+</textarea>
+      <p id="summary" role="status">Casos de prueba · 7 / 8 / 9</p>
+      <div class="actions" data-interactive hidden>
+        <button class="button primary" id="download" type="button">Descargar JSON</button>
+        <button class="button" id="copy" type="button">Copiar</button>
+        <span id="feedback" role="status"></span>
+      </div>
+      <noscript>Activa JavaScript para editar el ejemplo.</noscript>
+      <p class="hint">Gratis. Los datos se procesan en esta pestaña. Guarda el resultado antes de salir.</p>
+    </div>
+  </section>
+    <section class="tool-cta"><img src="/extension-studio/assets/fieldstencil/icon.png" width="48" height="48" alt=""><div><h2>Rellenar formularios con datos de prueba</h2>
+    <p>Prueba registros y pagos con datos ficticios en Chrome o Edge. Elige campos por etiqueta o selector CSS, conserva las entradas manuales y deshaz el último relleno. Dos perfiles y un máximo de 20 reglas en total gratis. Tú decides cuándo enviar.</p><a href="/extension-studio/fieldstencil/es/">FieldStencil →</a></div><div class="store-actions" role="group" aria-label="FieldStencil"><a class="button" href="https://chromewebstore.google.com/detail/djcbbkcoepkeialfiddnebjopabjhldc" aria-label="FieldStencil · Añadir a Chrome">Añadir a Chrome</a><a class="button" href="https://microsoftedge.microsoft.com/addons/detail/bglahomdbnemcbaaekkcfmdmiffhdodj" aria-label="FieldStencil · Añadir a Edge">Añadir a Edge</a></div></section>
+    <div class="narrow article"><section><h2>Paso a paso</h2><ol class="step-list"><li>Con el límite en 8, prueba con 7, 8 y 9 letras A. Vacía el campo entre intentos. Anota si bloquea la entrada, corta el texto o muestra un error.</li><li>Repite con 🌱. Ocho brotes ocupan 16 unidades UTF-16 y 32 bytes UTF-8. Si caben cuatro brotes y ocho letras, comprueba si se cuentan unidades UTF-16.</li><li>Ocho caracteres 字 ocupan 24 bytes UTF-8. Compara la validación del navegador y del servidor en pruebas. Guarda el JSON junto con el resultado y la unidad exigida.</li></ol></section>
+      <section class="callout"><h2>Herramientas relacionadas</h2>
+      <p><a href="/extension-studio/fieldstencil/test-email-generator/es/">Generador de correos de prueba →</a></p><p><a href="/extension-studio/fieldstencil/guide/" hreflang="en">Guía completa en inglés →</a></p></section>
+    </div></div></main><footer class="foot"><div class="wrap footer-grid">
+  <div><h3>Herramientas gratis</h3><a href="/extension-studio/tablattice/tsv-to-csv/es/">Convertir TSV a CSV</a><a href="/extension-studio/guiderivet/sop-template-generator/es/">Crear una plantilla de procedimiento operativo</a><a href="/extension-studio/fieldstencil/test-email-generator/es/">Generador de correos de prueba</a></div>
+  <div><h3>Herramientas relacionadas</h3><a href="/extension-studio/tablattice/change-csv-delimiter/es/">Cambiar el delimitador de un CSV</a><a href="/extension-studio/guiderivet/redact-screenshot/es/">Ocultar datos en una captura de pantalla</a><a href="/extension-studio/fieldstencil/boundary-value-generator/es/">Generador de valores límite para campos de texto</a></div>
+  <div><h3>Ayuda</h3><a href="/extension-studio/privacy/">Privacidad (EN)</a><a href="/extension-studio/pricing/">Precios (EN)</a>
+  <a href="/extension-studio/support/">Ayuda (EN)</a><a class="contact-link" href="mailto:aiprocessingrobot@gmail.com?subject=Browser%20Tools%20Studio%20support">aiprocessingrobot@gmail.com</a></div>
+  </div></footer></body></html>

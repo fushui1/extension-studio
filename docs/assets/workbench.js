@@ -1,5 +1,5 @@
 // Public website utilities. The same functions produce the static examples and browser results.
-function csv(rows) {
+function csv(rows, delimiter = ',') {
   let guarded = 0
   const lines = rows.map(row => row.map(value => {
     // Treat formula-like cells as text, but preserve signed decimal values.
@@ -8,23 +8,21 @@ function csv(rows) {
       guarded++
     }
     return /[",;\r\n\t]|^\s|\s$/.test(value) ? '"' + value.replaceAll('"', '""') + '"' : value
-  }).join(','))
+  }).join(delimiter))
   return {text:lines.join('\r\n') + '\r\n', guarded}
 }
 
-function parseTable(input, zh) {
-  if (!input.trim()) throw Error(zh ? '请粘贴表格或载入示例。' : 'Paste a table or load the example.')
-  if (input.length > 500000) throw Error(zh ? '请拆成 50 万字符以内的小表。' : 'Split your input into parts of up to 500,000 characters.')
+function parseTable(input, m, separator) {
+  if (!input.trim()) throw Error(m.empty)
+  if (input.length > 500000) throw Error(m.size)
   const source = input.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
   const rows = []
   let row = [], cell = '', quoted = false, closed = false
-  const quoteError = () => Error(zh ? '请检查第 ' + (rows.length+1) + ' 行的双引号。' :
-    'Check the double quotes in row ' + (rows.length+1) + '.')
+  const quoteError = () => Error(m.quote.replace('%',rows.length+1))
   function finishRow() {
     row.push(cell)
     if (rows.length && row.length !== rows[0].length) {
-      throw Error(zh ? '第 ' + (rows.length+1) + ' 行有 ' + row.length + ' 列，首行有 ' + rows[0].length + ' 列。请检查制表符。' :
-        'Row ' + (rows.length+1) + ' has ' + row.length + ' columns. The first has ' + rows[0].length + '. Check the tabs.')
+      throw Error(m.width.replace('%',rows.length+1))
     }
     rows.push(row)
     row = []
@@ -37,7 +35,7 @@ function parseTable(input, zh) {
       if (c !== '"') cell += c
       else if (source[i+1] === '"') { cell += '"'; i++ }
       else { quoted = false; closed = true }
-    } else if (c === '\t') {
+    } else if (c === separator) {
       row.push(cell)
       cell = ''
       closed = false
@@ -48,13 +46,16 @@ function parseTable(input, zh) {
   }
   if (quoted) throw quoteError()
   if (!source.endsWith('\n')) finishRow()
-  if (rows[0].length < 2) throw Error(zh ? '没有找到制表符。请在电子表格里复制至少两列。' :
-    'No tab separator found. Copy at least two columns from a spreadsheet.')
+  if (rows[0].length < 2) throw Error(m.separator)
   return rows
 }
 
-function convert(values, zh) {
-  const rows = parseTable(values.table, zh)
+function convert(values, m) {
+  const separators = {tab:'\t',comma:',',semicolon:';'}
+  const input = separators[values.from ?? 'tab']
+  const output = separators[values.to ?? 'comma']
+  if (input === output) throw Error(m.same)
+  const rows = parseTable(values.table, m, input)
   const seen = new Set()
   const result = values.unique ? rows.filter(row => {
     const key = JSON.stringify(row)
@@ -62,40 +63,33 @@ function convert(values, zh) {
     seen.add(key)
     return true
   }) : rows
-  const { text, guarded } = csv(result)
+  const { text, guarded } = csv(result,output)
   const removed = rows.length - result.length
-  let summary = zh ? result.length + ' 行 × ' + rows[0].length + ' 列' :
-    result.length + (result.length === 1 ? ' row × ' : ' rows × ') + rows[0].length + ' columns'
-  if (removed) summary += zh ? ' · 已去重 ' + removed + ' 行' : ' · ' + removed + (removed === 1 ? ' duplicate removed' : ' duplicates removed')
-  if (guarded) summary += zh ? ' · 为 ' + guarded + ' 个疑似公式的值加了单引号' :
-    ' · Values prefixed with an apostrophe to prevent formulas: ' + guarded
-  return { text, summary, file:'table.csv' }
+  let summary = m.shape + ' · ' + result.length + ' × ' + rows[0].length
+  if (removed) summary += ' · ' + m.removed + ' ' + removed
+  if (guarded) summary += ' · ' + m.guard + ' ' + guarded
+  return { text, summary, file:output === '\t' ? 'table.tsv' : 'table.csv' }
 }
 
-function procedure(values, zh) {
+function procedure(values, m) {
   const escape = s => s.trim().replace(/[\\*_[\]<>#~|&\x60]/g, '\\$&')
   const title = escape(values.title)
   const steps = values.steps.split(/\r?\n/).map(line => escape(line.replace(/^\s*(?:\d+[.)、]|[-*•])\s+/, ''))).filter(Boolean)
-  if (!title || !steps.length) throw Error(zh ? '请填写标题和至少一个操作步骤。' : 'Enter a title and at least one step.')
+  if (!title || !steps.length) throw Error(m.required)
   const lines = ['# ' + title, '']
-  if (values.owner.trim()) lines.push((zh ? '**负责人** ' : '**Owner** ') + escape(values.owner), '')
-  lines.push(zh ? '## 操作步骤' : '## Procedure', '')
+  if (values.owner.trim()) lines.push('**'+m.owner+'** ' + escape(values.owner), '')
+  lines.push('## ' + m.procedure, '')
   steps.forEach((step,i) => lines.push(values.checklist ? '- [ ] ' + step : (i+1) + '. ' + step))
-  if (values.result.trim()) lines.push('', zh ? '## 验收标准' : '## Expected result', '', escape(values.result))
-  if (values.exception.trim()) lines.push('', zh ? '## 异常处理' : '## When to stop', '', escape(values.exception))
-  return {text:lines.join('\n') + '\n', summary:zh ? steps.length + ' 个步骤' :
-    steps.length + (steps.length === 1 ? ' step' : ' steps'), file:'procedure.md'}
+  if (values.result.trim()) lines.push('', '## '+m.expected, '', escape(values.result))
+  if (values.exception.trim()) lines.push('', '## '+m.stop, '', escape(values.exception))
+  return {text:lines.join('\n') + '\n', summary:m.steps+' · '+steps.length, file:'procedure.md'}
 }
 
-function emails(values, zh) {
+function emails(values, m) {
   const prefix = values.prefix.trim()
-  if (!/^[a-z][a-z0-9_-]{0,23}$/i.test(prefix)) throw Error(zh ?
-    '用英文字母开头，最多 24 个字符，只允许英文字母、数字、短横线和下划线。' :
-    'Start with a letter. Use up to 24 ASCII letters, digits, hyphens or underscores.')
+  if (!/^[a-z][a-z0-9_-]{0,23}$/i.test(prefix)) throw Error(m.prefix)
   if (!/^\d{1,4}$/.test(values.count) || +values.count < 1 || +values.count > 1000 ||
-      !/^\d{1,6}$/.test(values.start) || +values.start < 1) throw Error(zh ?
-    '数量须为 1 至 1000，起始编号须为 1 至 999999，请使用整数。' :
-    'Choose a whole number from 1 to 1,000 for quantity and 1 to 999,999 for the first ID.')
+      !/^\d{1,6}$/.test(values.start) || +values.start < 1) throw Error(m.range)
   const list = values.mode === 'list'
   const rows = []
   for (let i=0; i<+values.count; i++) {
@@ -107,14 +101,33 @@ function emails(values, zh) {
   }
   const text = list ? rows.map(row => row[0]).join('\n') + '\n' :
     csv([['email','confirm_email','case'], ...rows]).text
-  return { text, summary:zh ? rows.length + ' 条测试数据' : rows.length + (list ? (rows.length === 1 ? ' address' : ' addresses') : (rows.length === 1 ? ' test case' : ' test cases')),
-    file:list ? 'test-emails.txt' : 'email-cases.csv' }
+  return {text, summary:m.cases+' · '+rows.length, file:list ? 'test-emails.txt' : 'email-cases.csv'}
 }
 
-export const tools = {tablattice:convert, guiderivet:procedure, fieldstencil:emails}
+function boundaries(values, m) {
+  if (!/^\d{1,4}$/.test(values.limit) || +values.limit < 1 || +values.limit > 1000) throw Error(m.max)
+  const character = {ascii:'A',digits:'7',cjk:'字',emoji:'🌱'}[values.kind]
+  const cases = [-1,0,1].map(offset=>{
+    const count = +values.limit + offset
+    const value = character.repeat(count)
+    return {count,utf16:value.length,bytes:new TextEncoder().encode(value).length,value}
+  })
+  const summary = m.cases+' · '+cases.map(row=>row.count).join(' / ')
+  if (values.format === 'csv') {
+    const rows = [['code_points','utf16_units','utf8_bytes','value'], ...cases.map(x=>Object.values(x).map(String))]
+    return {text:csv(rows).text,summary,file:'boundary.csv'}
+  }
+  if (values.format !== 'json') {
+    const selected = cases[Number(values.format)]
+    return {text:selected.value,summary:selected.count+' · UTF-16 × '+selected.utf16+' · UTF-8 × '+selected.bytes+' B',file:'sample.txt'}
+  }
+  return {text:JSON.stringify(cases,null,2)+'\n',summary,file:'boundary.json'}
+}
+
+export const tools = {tablattice:convert, guiderivet:procedure, fieldstencil:emails, delimiter:convert, boundary:boundaries}
 
 function mount(panel) {
-  const zh = document.documentElement.lang === 'zh-Hans'
+  const m = JSON.parse(panel.dataset.messages)
   const find = selector => panel.querySelector(selector)
   const controls = [...panel.querySelectorAll('[name]')]
   const output = find('#output')
@@ -129,9 +142,9 @@ function mount(panel) {
   function update() {
     feedback.textContent = ''
     try {
-      current = tools[panel.dataset.tool](getValues(), zh)
+      current = tools[panel.dataset.tool](getValues(), m)
       output.value = current.text
-      download.textContent = (zh ? '下载 ' : 'Download ') + current.file.split('.').at(-1).toUpperCase()
+      download.textContent = m.download + ' ' + current.file.split('.').at(-1).toUpperCase()
       summary.textContent = current.summary
     } catch (error) {
       current = null
@@ -151,7 +164,7 @@ function mount(panel) {
       }
       update()
       controls[0].focus()
-      if (restore) controls[0].select()
+      if (restore) controls[0].select?.()
     })
   }
   copy.addEventListener('click', async () => {
@@ -159,20 +172,20 @@ function mount(panel) {
     if (!result) return
     try {
       await navigator.clipboard.writeText(result.text)
-      if (current === result) feedback.textContent = zh ? '已复制到剪贴板' : 'Copied to clipboard'
+      if (current === result) feedback.textContent = m.copied
     } catch {
       if (current !== result) return
       output.focus()
       output.select()
-      feedback.textContent = zh ? '已选中结果，请手动复制。' : 'Result selected. Use your device’s Copy command.'
+      feedback.textContent = m.manual
     }
   })
   download.addEventListener('click', () => {
     if (!current) return
     const {file, text} = current
-    const csvFile = file.endsWith('.csv')
-    const mime = csvFile ? 'text/csv' : file.endsWith('.md') ? 'text/markdown' : 'text/plain'
-    const blob = new Blob([csvFile ? '\uFEFF' : '', text], { type:mime + ';charset=utf-8' })
+    const suffix = file.split('.').at(-1)
+    const mime = {csv:'text/csv',md:'text/markdown',tsv:'text/tab-separated-values',json:'application/json',txt:'text/plain'}[suffix]
+    const blob = new Blob([['csv','tsv'].includes(suffix) ? '\uFEFF' : '', text], { type:mime + ';charset=utf-8' })
     const anchor = document.createElement('a')
     anchor.href = URL.createObjectURL(blob)
     anchor.download = file

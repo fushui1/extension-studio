@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV 区切り文字変換ツール | Tablattice</title><meta name="description" content="Excel で CSV が 1 列にまとまる場合に、セミコロン、カンマ、タブを相互変換します。引用符内のカンマは保持されます。"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://fushui1.github.io/extension-studio/tablattice/change-csv-delimiter/ja/">
+<meta property="og:type" content="website"><meta property="og:title" content="CSV 区切り文字変換ツール | Tablattice">
+<meta property="og:description" content="Excel で CSV が 1 列にまとまる場合に、セミコロン、カンマ、タブを相互変換します。引用符内のカンマは保持されます。"><meta property="og:url" content="https://fushui1.github.io/extension-studio/tablattice/change-csv-delimiter/ja/">
+<meta property="og:image" content="https://fushui1.github.io/extension-studio/assets/tablattice/01-copy-link-addresses.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/extension-studio/assets/tablattice/icon.png"><link rel="stylesheet" href="/extension-studio/assets/site.css?v=2bdd1e1fedd9">
+<link rel="alternate" hreflang="en" href="https://fushui1.github.io/extension-studio/tablattice/change-csv-delimiter/">
+<link rel="alternate" hreflang="zh-Hans" href="https://fushui1.github.io/extension-studio/tablattice/change-csv-delimiter/zh-hans/">
+<link rel="alternate" hreflang="ja" href="https://fushui1.github.io/extension-studio/tablattice/change-csv-delimiter/ja/">
+<link rel="alternate" hreflang="de" href="https://fushui1.github.io/extension-studio/tablattice/change-csv-delimiter/de/">
+<link rel="alternate" hreflang="es" href="https://fushui1.github.io/extension-studio/tablattice/change-csv-delimiter/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://fushui1.github.io/extension-studio/tablattice/change-csv-delimiter/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://fushui1.github.io/extension-studio/tablattice/change-csv-delimiter/">
+<link rel="stylesheet" href="/extension-studio/assets/workbench.css?v=0d9088e96058"><script type="module" src="/extension-studio/assets/workbench.js?v=4153b04fea49"></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"CSV 区切り文字変換ツール","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"JavaScript","isAccessibleForFree":true,"url":"https://fushui1.github.io/extension-studio/tablattice/change-csv-delimiter/ja/","description":"Excel で CSV が 1 列にまとまる場合に、セミコロン、カンマ、タブを相互変換します。引用符内のカンマは保持されます。","inLanguage":"ja","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fushui","item":"https://fushui1.github.io/"},{"@type":"ListItem","position":2,"name":"Browser Tools Studio","item":"https://fushui1.github.io/extension-studio/"},{"@type":"ListItem","position":3,"name":"Tablattice","item":"https://fushui1.github.io/extension-studio/tablattice/ja/"},{"@type":"ListItem","position":4,"name":"CSV 区切り文字変換ツール","item":"https://fushui1.github.io/extension-studio/tablattice/change-csv-delimiter/ja/"}]}]</script></head><body><a class="jump" href="#main">本文へ</a><header><div class="wrap mast">
+  <a class="wordmark" href="/extension-studio/"><span class="marks"><img src="/extension-studio/assets/tablattice/icon.png" width="48" height="48" alt=""><img src="/extension-studio/assets/guiderivet/icon.png" width="48" height="48" alt=""><img src="/extension-studio/assets/fieldstencil/icon.png" width="48" height="48" alt=""></span>Browser Tools Studio</a>
+  <nav><a href="/">すべてのツール</a><a href="/extension-studio/tablattice/ja/">Tablattice</a><a href="/extension-studio/guiderivet/ja/">GuideRivet</a><a href="/extension-studio/fieldstencil/ja/">FieldStencil</a>
+  <a href="/extension-studio/support/">サポート (EN)</a></nav></div></header><main id="main"><div class="wrap workshop mint"><div class="tool-intro">
+    <div class="tool-crumb"><a href="/extension-studio/tablattice/ja/"><img src="/extension-studio/assets/tablattice/icon.png" width="48" height="48" alt="">Tablattice</a>
+    <nav class="editions" aria-label="言語"><a href="/extension-studio/tablattice/change-csv-delimiter/" hreflang="en" lang="en">English</a><a href="/extension-studio/tablattice/change-csv-delimiter/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="page">日本語</span><a href="/extension-studio/tablattice/change-csv-delimiter/de/" hreflang="de" lang="de">Deutsch</a><a href="/extension-studio/tablattice/change-csv-delimiter/es/" hreflang="es" lang="es">Español</a><a href="/extension-studio/tablattice/change-csv-delimiter/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></nav></div>
+    <h1>CSV 区切り文字変換ツール</h1><p>Excel で CSV が 1 列にまとまる場合に、セミコロン、カンマ、タブを相互変換します。引用符内のカンマは保持されます。</p></div>
+      <section class="workbench" data-tool="delimiter" data-messages="{&quot;download&quot;:&quot;ダウンロード&quot;,&quot;copied&quot;:&quot;コピーしました&quot;,&quot;manual&quot;:&quot;選択した結果を手動でコピーしてください。&quot;,&quot;empty&quot;:&quot;表を貼り付けるか、例を読み込んでください。&quot;,&quot;size&quot;:&quot;上限は 50 万文字です。&quot;,&quot;quote&quot;:&quot;% 行目の引用符を確認してください。&quot;,&quot;width&quot;:&quot;% 行目の列数が異なります。区切り文字を確認してください。&quot;,&quot;separator&quot;:&quot;区切り文字を確認し、2 列以上貼り付けてください。&quot;,&quot;shape&quot;:&quot;行数 × 列数&quot;,&quot;removed&quot;:&quot;削除した重複行&quot;,&quot;guard&quot;:&quot;先頭にアポストロフィを加えた数式候補&quot;,&quot;required&quot;:&quot;タイトルと手順を 1 つ以上入力してください。&quot;,&quot;owner&quot;:&quot;担当者&quot;,&quot;procedure&quot;:&quot;作業手順&quot;,&quot;expected&quot;:&quot;完了条件&quot;,&quot;stop&quot;:&quot;中止条件&quot;,&quot;steps&quot;:&quot;手順数&quot;,&quot;prefix&quot;:&quot;半角英字で始め、英数字、ハイフン、下線を 24 文字以内で入力してください。&quot;,&quot;range&quot;:&quot;件数は 1～1000、開始番号は 1～999999 の整数です。&quot;,&quot;cases&quot;:&quot;テスト件数&quot;,&quot;max&quot;:&quot;1〜1000 の整数を指定してください。&quot;,&quot;same&quot;:&quot;異なる区切り文字を指定してください。&quot;}">
+    <div class="pane">
+      <div class="tool-row"><h2>入力</h2>
+        <div data-interactive hidden><button type="button" data-reset="example">例を読み込む</button>
+          <button type="button" data-reset="clear">クリア</button></div>
+      </div>
+      <fieldset disabled aria-label="入力"><label>変換前<select name="from" autocomplete="off" spellcheck="false"><option value="semicolon" selected>セミコロン (;)</option><option value="comma">カンマ (,)</option><option value="tab">タブ</option></select></label><label>変換後<select name="to" autocomplete="off" spellcheck="false"><option value="semicolon">セミコロン (;)</option><option value="comma" selected>カンマ (,)</option><option value="tab">タブ</option></select></label><label>CSV または TSV を貼り付け<textarea name="table" autocomplete="off" spellcheck="false" rows="6">ID;Item;Price
+000941;&quot;Cable, USB&quot;;12,50
+000942;Hub;19,95</textarea></label></fieldset>
+      <p class="hint">50 万文字まで。数式に見える値には先頭にアポストロフィが付きます。変換結果を確認してください。</p>
+    </div>
+    <div class="pane result">
+      <h2 id="preview">プレビュー</h2>
+      <textarea id="output" readonly aria-labelledby="preview" spellcheck="false" rows="9">ID,Item,Price
+000941,&quot;Cable, USB&quot;,&quot;12,50&quot;
+000942,Hub,&quot;19,95&quot;
+</textarea>
+      <p id="summary" role="status">行数 × 列数 · 3 × 3</p>
+      <div class="actions" data-interactive hidden>
+        <button class="button primary" id="download" type="button">ダウンロード CSV</button>
+        <button class="button" id="copy" type="button">コピー</button>
+        <span id="feedback" role="status"></span>
+      </div>
+      <noscript>編集には JavaScript を有効にしてください。</noscript>
+      <p class="hint">無料で使えます。入力内容はこのタブ内で処理されます。移動する前に結果を保存してください。</p>
+    </div>
+  </section>
+    <section class="tool-cta"><img src="/extension-studio/assets/tablattice/icon.png" width="48" height="48" alt=""><div><h2>Web 表を Excel にコピーしてリンクを抽出</h2>
+    <p>Chrome や Edge で表を選択し、商品名のリンク先を列として取り出します。Excel や Google スプレッドシートへのコピー、絞り込み、重複削除、CSV 保存に対応します。 無料版は 1 回 150 行までです。.xlsx 形式の保存には Pro が必要です。</p><a href="/extension-studio/tablattice/ja/">Tablattice →</a></div><div class="store-actions" role="group" aria-label="Tablattice"><a class="button" href="https://chromewebstore.google.com/detail/enmamffmcaecfbpcoihegfjhgdodmcpd" aria-label="Tablattice · Chrome に追加">Chrome に追加</a><a class="button" href="https://microsoftedge.microsoft.com/addons/detail/lcgjinamggjhgemibhehokbfhiijemop" aria-label="Tablattice · Edge に追加">Edge に追加</a></div></section>
+    <div class="narrow article"><section><h2>手順</h2><ol class="step-list"><li>テキストエディターで先頭行を確認します。ID;Item;Price なら変換前はセミコロンです。引用符内のカンマは名前の一部です。</li><li>変換後をカンマにすると、12,50 に引用符が付き、列数は 3 のままです。一括置換では価格が分割されます。</li><li>Excel のテキストまたは CSV 取り込みで新しい区切り文字を選び、ID を文字列にして 000941 を確認します。直接貼り付ける場合はタブを選びます。</li></ol></section>
+      <section class="callout"><h2>関連ツール</h2>
+      <p><a href="/extension-studio/tablattice/tsv-to-csv/ja/">TSV を CSV に変換 →</a></p><p><a href="/extension-studio/tablattice/guide/" hreflang="en">詳しい手順（英語） →</a></p></section>
+    </div></div></main><footer class="foot"><div class="wrap footer-grid">
+  <div><h3>無料のウェブツール</h3><a href="/extension-studio/tablattice/tsv-to-csv/ja/">TSV を CSV に変換</a><a href="/extension-studio/guiderivet/sop-template-generator/ja/">作業手順書テンプレート作成ツール</a><a href="/extension-studio/fieldstencil/test-email-generator/ja/">テスト用メールアドレス一括生成</a></div>
+  <div><h3>関連ツール</h3><a href="/extension-studio/tablattice/change-csv-delimiter/ja/">CSV 区切り文字変換ツール</a><a href="/extension-studio/guiderivet/redact-screenshot/ja/">スクショの個人情報を黒塗りする</a><a href="/extension-studio/fieldstencil/boundary-value-generator/ja/">文字数制限の境界値テストデータ生成</a></div>
+  <div><h3>サポート</h3><a href="/extension-studio/privacy/">プライバシー (EN)</a><a href="/extension-studio/pricing/">料金 (EN)</a>
+  <a href="/extension-studio/support/">サポート (EN)</a><a class="contact-link" href="mailto:aiprocessingrobot@gmail.com?subject=Browser%20Tools%20Studio%20support">aiprocessingrobot@gmail.com</a></div>
+  </div></footer></body></html>

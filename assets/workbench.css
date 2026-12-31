@@ -61,3 +61,36 @@
   .workbench[data-tool=guiderivet] #output { min-height: 20rem }
   .workbench[data-tool=fieldstencil] #output { font-size: 1rem }
 }
+.editions { display: flex; align-items:center; flex-wrap:wrap; gap:.4rem .95rem; font-size:.91rem; padding:.5rem 0 }
+.editions a { font-weight:570; color:var(--theme,var(--green)); padding-block:.25rem }
+.editions [aria-current] { background:var(--tint,#e3f3ed); color:var(--ink); padding:.22rem .58rem; border-radius:.4rem; font-weight:680 }
+:is(.workshop,.edition) :is(h1,h2,h3,button,a,p,label,li) { overflow-wrap:anywhere; hyphens:manual }
+.workshop .tool-intro h1, .edition .product-copy h1 { text-wrap:pretty }
+.edition .product-layout { grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr) }
+.edition .product-hero { padding-top:1.8rem }
+.edition .product-copy h1 { font-size:clamp(2.15rem,4vw,3.55rem) }
+.edition .step-list, .workshop .step-list { padding-inline-start:1.45rem; margin-block:1.3rem }
+.step-list li { margin-bottom:.85rem; padding-left:.35rem; font-size:1.06rem }
+.step-list li::marker { color:var(--theme); font-weight:720 }
+.store-actions .button { overflow-wrap:anywhere; min-width:0 }
+.tool-cta { grid-template-columns:auto minmax(0,1fr) minmax(17rem,32%) }
+.pane .actions { align-items:stretch }
+.pane .button { flex:1 1 auto; padding:.65rem; line-height:1.3 }
+.pane [data-interactive] { flex-wrap:wrap }
+.redactor { display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); background:white; border:1px solid var(--line); border-radius:var(--radius); padding:clamp(1rem,3vw,1.7rem) }
+.redactor canvas { width:auto; height:auto; margin-inline:auto; max-height:65vh; max-width:100%; min-width:0; touch-action:none; cursor:crosshair; outline:1px solid var(--line) }
+.redactor label { display:grid; gap:.3rem; font-weight:620; font-size:.9rem; max-width:100% }
+.redactor input { max-width:100%; min-width:0; color:var(--ink); font:inherit }
+.redactor input[type=number] { width:6rem; font-size:1rem; padding:.35rem; border:1px solid #79928e; border-radius:.4rem }
+.redactor summary { cursor:pointer; font-weight:620; color:var(--theme) }
+.redactor details .actions { padding-block:.7rem; align-items:end }
+.redactor button:disabled { opacity:.55; cursor:default }
+.redactor [role=status] { font-size:.93rem; font-weight:640; color:var(--theme); overflow-wrap:anywhere }
+.edition .store-actions, .workshop .store-actions { display:flex; flex-wrap:wrap }
+.edition .store-actions .button, .workshop .store-actions .button { flex:1 1 7rem }
+@media(max-width:54rem) {
+  .edition .product-layout,.tool-cta { grid-template-columns:minmax(0,1fr) }
+  .edition .picture { max-width:100% }
+  .editions { gap:.3rem .8rem }
+  .tool-crumb { gap:.25rem }
+}

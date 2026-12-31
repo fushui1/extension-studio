@@ -25,6 +25,10 @@ For each product keep the original `shot` URL and set `preview` to an approved i
 
 ## Free web tools
 
-Each tool has an English route below its extension and a matching Simplified Chinese route ending in `zh-hans/`. Keep the slug in `content/tools.mjs` stable. The same public utility in `assets/workbench.mjs` computes the initial sample during the build and updates the preview locally in the browser. Do not send input to a server or add it to a URL. The pages include localized examples, links to the browser stores and reciprocal language links. The host uses the tool entries from the public catalog.
+Products and their two web tools share six language routes. English keeps its original address. Other editions append `zh-hans/`, `ja/`, `de/`, `es/` or `pt-br/`. Keep reciprocal alternate links, an English x-default and one canonical per page. The language switch uses ordinary links. It does not copy user data between pages.
 
-After building, run `node --test tests/workbench.test.mjs`. In both languages, check the example, invalid input, download contents, reset, alternate language and both store links. Verify that the initial preview is readable without JavaScript.
+Edit shared labels in `content/languages.mjs`, product walkthroughs in `content/editions.mjs` and tool examples in `content/tools.mjs`, `content/markets.mjs`, `content/practice.mjs` or `content/redact.mjs`. The host consumes the public catalog. Keep the product and task slugs stable.
+
+The same functions in `assets/workbench.mjs` compute an initial text example during the build and update it in the browser. The image editor in `assets/redact.mjs` uses a local canvas and exports the painted pixels as PNG. Keep user input out of network requests, analytics, storage and URLs.
+
+After building, run `node --test tests/workbench.test.mjs`. Check a language change, an invalid input, download contents, reset, product and both store links. For images, verify an exported PNG at full size, including opaque coverage, the area outside the selection and undo. Keep instructions visible with scripting disabled.

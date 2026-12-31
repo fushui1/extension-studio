@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作業手順書テンプレート作成ツール | GuideRivet</title><meta name="description" content="作業メモを手順書やチェックリストに変換します。担当者、完了条件、中止条件を記入し、Markdown で保存できます。"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/ja/">
+<meta property="og:type" content="website"><meta property="og:title" content="作業手順書テンプレート作成ツール | GuideRivet">
+<meta property="og:description" content="作業メモを手順書やチェックリストに変換します。担当者、完了条件、中止条件を記入し、Markdown で保存できます。"><meta property="og:url" content="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/ja/">
+<meta property="og:image" content="https://fushui1.github.io/extension-studio/assets/guiderivet/01-record-browser-steps.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/extension-studio/assets/guiderivet/icon.png"><link rel="stylesheet" href="/extension-studio/assets/site.css?v=2bdd1e1fedd9">
+<link rel="alternate" hreflang="en" href="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/">
+<link rel="alternate" hreflang="zh-Hans" href="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/zh-hans/">
+<link rel="alternate" hreflang="ja" href="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/ja/">
+<link rel="alternate" hreflang="de" href="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/de/">
+<link rel="alternate" hreflang="es" href="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/">
+<link rel="stylesheet" href="/extension-studio/assets/workbench.css?v=0d9088e96058"><script type="module" src="/extension-studio/assets/workbench.js?v=4153b04fea49"></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"作業手順書テンプレート作成ツール","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"JavaScript","isAccessibleForFree":true,"url":"https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/ja/","description":"作業メモを手順書やチェックリストに変換します。担当者、完了条件、中止条件を記入し、Markdown で保存できます。","inLanguage":"ja","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fushui","item":"https://fushui1.github.io/"},{"@type":"ListItem","position":2,"name":"Browser Tools Studio","item":"https://fushui1.github.io/extension-studio/"},{"@type":"ListItem","position":3,"name":"GuideRivet","item":"https://fushui1.github.io/extension-studio/guiderivet/ja/"},{"@type":"ListItem","position":4,"name":"作業手順書テンプレート作成ツール","item":"https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/ja/"}]}]</script></head><body><a class="jump" href="#main">本文へ</a><header><div class="wrap mast">
+  <a class="wordmark" href="/extension-studio/"><span class="marks"><img src="/extension-studio/assets/tablattice/icon.png" width="48" height="48" alt=""><img src="/extension-studio/assets/guiderivet/icon.png" width="48" height="48" alt=""><img src="/extension-studio/assets/fieldstencil/icon.png" width="48" height="48" alt=""></span>Browser Tools Studio</a>
+  <nav><a href="/">すべてのツール</a><a href="/extension-studio/tablattice/ja/">Tablattice</a><a href="/extension-studio/guiderivet/ja/">GuideRivet</a><a href="/extension-studio/fieldstencil/ja/">FieldStencil</a>
+  <a href="/extension-studio/support/">サポート (EN)</a></nav></div></header><main id="main"><div class="wrap workshop iris"><div class="tool-intro">
+    <div class="tool-crumb"><a href="/extension-studio/guiderivet/ja/"><img src="/extension-studio/assets/guiderivet/icon.png" width="48" height="48" alt="">GuideRivet</a>
+    <nav class="editions" aria-label="言語"><a href="/extension-studio/guiderivet/sop-template-generator/" hreflang="en" lang="en">English</a><a href="/extension-studio/guiderivet/sop-template-generator/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><span aria-current="page">日本語</span><a href="/extension-studio/guiderivet/sop-template-generator/de/" hreflang="de" lang="de">Deutsch</a><a href="/extension-studio/guiderivet/sop-template-generator/es/" hreflang="es" lang="es">Español</a><a href="/extension-studio/guiderivet/sop-template-generator/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></nav></div>
+    <h1>作業手順書テンプレート作成ツール</h1><p>作業メモを手順書やチェックリストに変換します。担当者、完了条件、中止条件を記入し、Markdown で保存できます。</p></div>
+      <section class="workbench" data-tool="guiderivet" data-messages="{&quot;download&quot;:&quot;ダウンロード&quot;,&quot;copied&quot;:&quot;コピーしました&quot;,&quot;manual&quot;:&quot;選択した結果を手動でコピーしてください。&quot;,&quot;empty&quot;:&quot;表を貼り付けるか、例を読み込んでください。&quot;,&quot;size&quot;:&quot;上限は 50 万文字です。&quot;,&quot;quote&quot;:&quot;% 行目の引用符を確認してください。&quot;,&quot;width&quot;:&quot;% 行目の列数が異なります。区切り文字を確認してください。&quot;,&quot;separator&quot;:&quot;区切り文字を確認し、2 列以上貼り付けてください。&quot;,&quot;shape&quot;:&quot;行数 × 列数&quot;,&quot;removed&quot;:&quot;削除した重複行&quot;,&quot;guard&quot;:&quot;先頭にアポストロフィを加えた数式候補&quot;,&quot;required&quot;:&quot;タイトルと手順を 1 つ以上入力してください。&quot;,&quot;owner&quot;:&quot;担当者&quot;,&quot;procedure&quot;:&quot;作業手順&quot;,&quot;expected&quot;:&quot;完了条件&quot;,&quot;stop&quot;:&quot;中止条件&quot;,&quot;steps&quot;:&quot;手順数&quot;,&quot;prefix&quot;:&quot;半角英字で始め、英数字、ハイフン、下線を 24 文字以内で入力してください。&quot;,&quot;range&quot;:&quot;件数は 1～1000、開始番号は 1～999999 の整数です。&quot;,&quot;cases&quot;:&quot;テスト件数&quot;,&quot;max&quot;:&quot;1〜1000 の整数を指定してください。&quot;,&quot;same&quot;:&quot;異なる区切り文字を指定してください。&quot;}">
+    <div class="pane">
+      <div class="tool-row"><h2>入力</h2>
+        <div data-interactive hidden><button type="button" data-reset="example">例を読み込む</button>
+          <button type="button" data-reset="clear">クリア</button></div>
+      </div>
+      <fieldset disabled aria-label="入力"><label>作業名<input type="text" name="title" autocomplete="off" spellcheck="false" value="請求金額の確認"></label><label>担当者<input type="text" name="owner" autocomplete="off" spellcheck="false" value="経理担当"></label><label>1 行につき 1 操作<textarea name="steps" autocomplete="off" spellcheck="false" rows="4">Union Parts Ltd の行を探す。
+金額が 320.00 米ドルか確認する。
+一致したら Review Amount を押す。</textarea></label><label>完了条件<input type="text" name="result" autocomplete="off" spellcheck="false" value="ボタンが Reviewed に変わる。"></label><label>中止条件<input type="text" name="exception" autocomplete="off" spellcheck="false" value="金額が異なる場合は経理責任者に連絡する。"></label><label class="toggle"><input name="checklist" autocomplete="off" spellcheck="false" type="checkbox" checked>チェックボックスを使う</label></fieldset>
+      <p class="hint">空行と未記入の任意項目は省略されます。</p>
+    </div>
+    <div class="pane result">
+      <h2 id="preview">プレビュー</h2>
+      <textarea id="output" readonly aria-labelledby="preview" spellcheck="false" rows="9"># 請求金額の確認
+
+**担当者** 経理担当
+
+## 作業手順
+
+- [ ] Union Parts Ltd の行を探す。
+- [ ] 金額が 320.00 米ドルか確認する。
+- [ ] 一致したら Review Amount を押す。
+
+## 完了条件
+
+ボタンが Reviewed に変わる。
+
+## 中止条件
+
+金額が異なる場合は経理責任者に連絡する。
+</textarea>
+      <p id="summary" role="status">手順数 · 3</p>
+      <div class="actions" data-interactive hidden>
+        <button class="button primary" id="download" type="button">ダウンロード MD</button>
+        <button class="button" id="copy" type="button">コピー</button>
+        <span id="feedback" role="status"></span>
+      </div>
+      <noscript>編集には JavaScript を有効にしてください。</noscript>
+      <p class="hint">無料で使えます。入力内容はこのタブ内で処理されます。移動する前に結果を保存してください。</p>
+    </div>
+  </section>
+    <section class="tool-cta"><img src="/extension-studio/assets/guiderivet/icon.png" width="48" height="48" alt=""><div><h2>ブラウザ操作を記録して画像付き手順書を作成</h2>
+    <p>Chrome や Edge のクリックと画面を記録し、説明を追加して個人情報を隠します。PDF、HTML、画像付き Markdown ZIP に書き出せます。 無料版は手順書 1 件につき 10 ステップまで。PDF には透かしが入ります。</p><a href="/extension-studio/guiderivet/ja/">GuideRivet →</a></div><div class="store-actions" role="group" aria-label="GuideRivet"><a class="button" href="https://chromewebstore.google.com/detail/ofjccipdemhjjigmnokpcnhodcbjmeec" aria-label="GuideRivet · Chrome に追加">Chrome に追加</a><a class="button" href="https://microsoftedge.microsoft.com/addons/detail/jbmnnplnehgfnkgflcicakgppeibjikp" aria-label="GuideRivet · Edge に追加">Edge に追加</a></div></section>
+    <div class="narrow article"><section><h2>別の人に手順を試してもらう</h2><p>302 ドルの場合はボタンを押す前に止まれるか確認します。320 ドルなら完了後に Reviewed を指し示せることを確かめます。</p></section><section><h2>よくある質問</h2><div class="questions"><details><summary>番号とチェックボックスの使い分けは？</summary><p>順番が重要な作業には番号を、繰り返し実行して進捗を追う作業にはチェックボックスを選びます。</p></details><details><summary>後から編集できますか？</summary><p>procedure.md をテキストエディターで開きます。画像は別途追加し、共有前に機密情報を確認してください。</p></details></div></section>
+      <section class="callout"><h2>関連ツール</h2>
+      <p><a href="/extension-studio/guiderivet/redact-screenshot/ja/">スクショの個人情報を黒塗りする →</a></p><p><a href="/extension-studio/guiderivet/guide/" hreflang="en">詳しい手順（英語） →</a></p></section>
+    </div></div></main><footer class="foot"><div class="wrap footer-grid">
+  <div><h3>無料のウェブツール</h3><a href="/extension-studio/tablattice/tsv-to-csv/ja/">TSV を CSV に変換</a><a href="/extension-studio/guiderivet/sop-template-generator/ja/">作業手順書テンプレート作成ツール</a><a href="/extension-studio/fieldstencil/test-email-generator/ja/">テスト用メールアドレス一括生成</a></div>
+  <div><h3>関連ツール</h3><a href="/extension-studio/tablattice/change-csv-delimiter/ja/">CSV 区切り文字変換ツール</a><a href="/extension-studio/guiderivet/redact-screenshot/ja/">スクショの個人情報を黒塗りする</a><a href="/extension-studio/fieldstencil/boundary-value-generator/ja/">文字数制限の境界値テストデータ生成</a></div>
+  <div><h3>サポート</h3><a href="/extension-studio/privacy/">プライバシー (EN)</a><a href="/extension-studio/pricing/">料金 (EN)</a>
+  <a href="/extension-studio/support/">サポート (EN)</a><a class="contact-link" href="mailto:aiprocessingrobot@gmail.com?subject=Browser%20Tools%20Studio%20support">aiprocessingrobot@gmail.com</a></div>
+  </div></footer></body></html>

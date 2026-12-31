@@ -1,0 +1,47 @@
+import {dictionary,labels} from './languages.mjs'
+export const practice = {
+  tablattice:['delimiter','change-csv-delimiter'],
+  guiderivet:['redact','redact-screenshot'],
+  fieldstencil:['boundary','boundary-value-generator']
+}
+const copy = dictionary(`
+delimiter|CSV delimiter converter|CSV 分隔符转换器|CSV 区切り文字変換ツール|CSV-Trennzeichen ändern|Cambiar el delimitador de un CSV|Alterar o separador de um CSV
+delimiterIntro|Does Excel put every value in one column? Change semicolons to commas or tabs without splitting quoted names or decimal commas.|Excel 打开 CSV 后所有数据都挤在一列？转换分号、逗号和制表符，同时保留带逗号的名称和小数。|Excel で CSV が 1 列にまとまる場合に、セミコロン、カンマ、タブを相互変換します。引用符内のカンマは保持されます。|Alle CSV-Werte stehen in Excel in einer Spalte? Wechseln Sie zwischen Semikolon, Komma und Tabulator. Dezimalkommas bleiben erhalten.|¿Excel abre todo el CSV en una columna? Convierte punto y coma, comas y tabulaciones sin dividir nombres entre comillas ni decimales con coma.|O Excel abriu o CSV em uma coluna só? Troque ponto e vírgula, vírgula e tabulação sem separar nomes entre aspas nem valores com vírgula decimal.
+from|Current separator|原分隔符|変換前|Bisheriges Trennzeichen|Separador actual|Separador atual
+to|New separator|目标分隔符|変換後|Neues Trennzeichen|Nuevo separador|Novo separador
+tab|Tab|制表符|タブ|Tabulator|Tabulación|Tabulação
+semicolon|Semicolon|分号|セミコロン|Semikolon|Punto y coma|Ponto e vírgula
+comma|Comma|逗号|カンマ|Komma|Coma|Vírgula
+table|Paste CSV or TSV|粘贴 CSV 或 TSV|CSV または TSV を貼り付け|CSV oder TSV einfügen|Pega un CSV o TSV|Cole um CSV ou TSV
+delimiterHint|Up to 500,000 characters. Formula-like values get a leading apostrophe. Check changes before import.|最多 50 万字符。疑似公式的值会加前导单引号，导入前请检查。|50 万文字まで。数式に見える値には先頭にアポストロフィが付きます。変換結果を確認してください。|Bis zu 500.000 Zeichen. Formelähnliche Werte erhalten ein Apostroph am Anfang. Vor dem Import prüfen.|Hasta 500 000 caracteres. Los valores que parecen fórmulas llevan un apóstrofo al inicio. Revisa el resultado.|Até 500 mil caracteres. Valores semelhantes a fórmulas recebem um apóstrofo no início. Confira antes de importar.
+delimiter1|Read the first line in a text editor. If the headings read ID;Item;Price, select semicolon as the input separator. A comma inside a quoted name belongs to the name.|用文本编辑器看首行。若表头为 ID;Item;Price，原分隔符应选分号。引号内的逗号属于名称。|テキストエディターで先頭行を確認します。ID;Item;Price なら変換前はセミコロンです。引用符内のカンマは名前の一部です。|Öffnen Sie die Datei als Text. Bei ID;Item;Price ist das Semikolon das bisherige Trennzeichen. Das Komma im Namen gehört zum Feld.|Abre el archivo como texto. Si ves ID;Item;Price, selecciona punto y coma como separador actual. La coma del nombre forma parte del campo.|Abra o arquivo como texto. Se vir ID;Item;Price, escolha ponto e vírgula como separador atual. A vírgula do nome faz parte do campo.
+delimiter2|Choose comma as the output. The example has three columns. The converter quotes 12,50 to keep it in one cell. Replacing every semicolon by hand would split that price.|目标选逗号。示例仍为三列，12,50 会自动加上引号。简单地把分号全部替换为逗号，会把价格拆开。|変換後をカンマにすると、12,50 に引用符が付き、列数は 3 のままです。一括置換では価格が分割されます。|Wählen Sie Komma als Ziel. 12,50 steht nun in Anführungszeichen und die Tabelle hat weiterhin drei Spalten. Einfaches Ersetzen würde den Preis aufteilen.|Elige la coma como salida. El precio 12,50 queda entre comillas y se conservan las tres columnas. Un reemplazo directo dividiría el precio.|Escolha a vírgula na saída. O preço 12,50 fica entre aspas e a tabela continua com três colunas. Uma substituição simples dividiria o preço.
+delimiter3|Import the file through Excel’s text/CSV import. Match the new separator, set ID to Text and verify 000941. To paste into a sheet directly, try tab output instead.|在 Excel 的文本或 CSV 导入界面选新分隔符，把 ID 设为文本，核对 000941 是否完整。若要直接粘贴到表格里，可以把目标改为制表符。|Excel のテキストまたは CSV 取り込みで新しい区切り文字を選び、ID を文字列にして 000941 を確認します。直接貼り付ける場合はタブを選びます。|Wählen Sie beim Text-/CSV-Import in Excel dasselbe Trennzeichen. Importieren Sie ID als Text und prüfen Sie 000941. Zum direkten Einfügen eignet sich der Tabulator.|En la importación de texto o CSV de Excel, selecciona el nuevo separador y asigna el tipo Texto a ID. Comprueba 000941. Para pegar directamente usa tabulaciones.|Na importação de texto ou CSV do Excel, selecione o novo separador e defina ID como texto. Confira 000941. Para colar direto na planilha, use tabulação.
+boundary|Boundary value generator for text fields|表单长度边界值生成器|文字数制限の境界値テストデータ生成|Testdaten für die maximale Feldlänge|Generador de valores límite para campos de texto|Gerador de valores limite para campos de texto
+boundaryIntro|Generate strings of length N−1, N and N+1. Compare character counts with UTF-16 units and UTF-8 bytes. Copy a single value or export JSON or CSV.|生成长度为 N−1、N 和 N+1 的测试字符串，比较 Unicode 码点、UTF-16 单元和 UTF-8 字节数。可单独复制或导出 JSON 和 CSV。|上限の前後 1 文字を含むテスト文字列を生成します。コードポイント、UTF-16 の単位数、UTF-8 のバイト数を比較し、JSON や CSV に保存できます。|Erzeugen Sie Zeichenketten knapp unter, genau an und über der Obergrenze. Vergleichen Sie Unicode-Codepunkte, UTF-16-Einheiten und UTF-8-Bytes.|Genera cadenas de longitud N−1, N y N+1. Compara puntos de código, unidades UTF-16 y bytes UTF-8. Copia un valor o exporta JSON o CSV.|Gere textos com N−1, N e N+1 caracteres. Compare pontos de código, unidades UTF-16 e bytes UTF-8. Copie um valor ou exporte em JSON ou CSV.
+limit|Limit in code points (1–1000)|码点上限（1–1000）|上限（コードポイント数、1〜1000）|Grenze in Codepunkten (1–1000)|Límite en puntos de código (1–1000)|Limite de pontos de código (1–1000)
+kind|Repeat this character|重复字符|繰り返す文字|Zeichen|Carácter que se repite|Caractere a repetir
+format|Output|输出|出力|Ausgabe|Salida|Saída
+boundaryHint|Choose N−1, N or N+1 to copy just the string. The three lengths count Unicode code points.|选 N−1、N 或 N+1 可单独复制字符串。三种长度按 Unicode 码点计算。|N−1、N、N+1 のいずれかを選ぶと文字列だけをコピーできます。長さはコードポイント数です。|N−1, N oder N+1 liefert nur die Zeichenkette. Die Länge zählt Unicode-Codepunkte.|Elige N−1, N o N+1 para copiar solo el texto. La longitud se mide en puntos de código.|Escolha N−1, N ou N+1 para copiar só o texto. O tamanho é medido em pontos de código.
+boundary1|Set the limit to 8 and select A. Paste 7, 8 and 9 letters separately into a test field. Clear it between attempts. Record whether the field blocks typing, truncates the paste or reports an error.|上限填 8，选 A。在测试字段中分别粘贴 7、8、9 个字母，每次先清空。记录输入是被阻止、截断，还是出现错误提示。|上限を 8 にして A を選びます。毎回欄を空にして 7、8、9 文字を順に貼り付け、入力拒否、切り捨て、エラー表示のどれが起きるか記録します。|Setzen Sie die Grenze auf 8. Fügen Sie 7, 8 und 9 Mal A nacheinander in ein jeweils leeres Testfeld ein. Prüfen Sie, ob die Eingabe blockiert, gekürzt oder beanstandet wird.|Con el límite en 8, prueba con 7, 8 y 9 letras A. Vacía el campo entre intentos. Anota si bloquea la entrada, corta el texto o muestra un error.|Com o limite em 8, teste 7, 8 e 9 letras A. Limpe o campo a cada tentativa. Anote se ele bloqueia, corta o texto ou exibe um erro.
+boundary2|Repeat with 🌱. Eight seedlings occupy 16 UTF-16 units and 32 UTF-8 bytes. If the field accepts four seedlings but eight letters, check whether the form counts UTF-16 units.|改用 🌱。8 个幼苗占 16 个 UTF-16 单元和 32 个 UTF-8 字节。若只能输入 4 个幼苗，却能输入 8 个字母，就检查表单是否按 UTF-16 单元计数。|次は 🌱 を使います。8 個で UTF-16 は 16 単位、UTF-8 は 32 バイトです。英字 8 文字に対して絵文字が 4 個なら UTF-16 単位の制限を確認します。|Wiederholen Sie den Test mit 🌱. Acht Keimlinge belegen 16 UTF-16-Einheiten und 32 UTF-8-Bytes. Passen nur vier statt acht hinein, prüfen Sie die Zählweise des Formulars.|Repite con 🌱. Ocho brotes ocupan 16 unidades UTF-16 y 32 bytes UTF-8. Si caben cuatro brotes y ocho letras, comprueba si se cuentan unidades UTF-16.|Repita com 🌱. Oito brotos ocupam 16 unidades UTF-16 e 32 bytes UTF-8. Se couberem quatro brotos e oito letras, confira se o campo conta unidades UTF-16.
+boundary3|Try 字 next. Eight copies take 24 UTF-8 bytes. Compare browser and server validation in a test environment. Save the JSON together with the actual behavior and the unit specified by the requirement.|再试「字」。8 个字占 24 个 UTF-8 字节。在测试环境对比前端和服务端校验，保存 JSON、实际表现及需求指定的计量单位。|「字」を 8 回繰り返すと UTF-8 で 24 バイトです。テスト環境で画面とサーバーの検証を比べ、JSON と実測結果、仕様上の単位を残します。|Achtmal 字 ergibt 24 UTF-8-Bytes. Vergleichen Sie in der Testumgebung Browser und Server. Speichern Sie JSON, Beobachtung und die in der Anforderung genannte Einheit.|Ocho caracteres 字 ocupan 24 bytes UTF-8. Compara la validación del navegador y del servidor en pruebas. Guarda el JSON junto con el resultado y la unidad exigida.|Oito caracteres 字 ocupam 24 bytes UTF-8. Compare a validação no navegador e no servidor de testes. Guarde o JSON, o resultado observado e a unidade exigida.
+`)
+export function practiceCopy(id,lang) {
+  const [key] = practice[id]
+  const t = copy[lang]
+  const fields = []
+  const select = (name,label,options,value) => fields.push({name,type:'select',label,options,value})
+  if (key==='delimiter') {
+    const items = [['semicolon',t.semicolon+' (;)'],['comma',t.comma+' (,)'],['tab',t.tab]]
+    select('from',t.from,items,'semicolon')
+    select('to',t.to,items,'comma')
+    fields.push({name:'table',type:'textarea',label:t.table,rows:6,value:'ID;Item;Price\n000941;"Cable, USB";12,50\n000942;Hub;19,95'})
+  } else if (key==='boundary') {
+    fields.push({name:'limit',type:'number',label:t.limit,min:1,max:1000,value:'8'})
+    select('kind',t.kind,[['ascii','A'],['digits','7'],['cjk','字'],['emoji','🌱']],'emoji')
+    select('format',t.format,[['json','JSON'],['csv','CSV'],['0','N−1'],['1','N'],['2','N+1']],'json')
+  }
+  return {key, title:t[key],meta:t[key], description:t[key+'Intro'],hint:t[key+'Hint'],fields,source:labels[lang].input,result:labels[lang].result,
+    instructions:[1,2,3].map(i=>t[key+i])}
+}
