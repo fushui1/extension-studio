@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSV 转 CSV 在线工具，表格去重并保留前导零 | Tablattice</title><meta name="description" content="从 Excel 或 Google 表格复制多列数据，检查列数、去掉重复行，生成带 UTF-8 BOM 的 CSV。可处理单元格内的逗号、双引号和换行。"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://fushui1.github.io/extension-studio/tablattice/tsv-to-csv/zh-hans/">
+<meta property="og:type" content="website"><meta property="og:title" content="TSV 转 CSV 在线工具，表格去重并保留前导零 | Tablattice">
+<meta property="og:description" content="从 Excel 或 Google 表格复制多列数据，检查列数、去掉重复行，生成带 UTF-8 BOM 的 CSV。可处理单元格内的逗号、双引号和换行。"><meta property="og:url" content="https://fushui1.github.io/extension-studio/tablattice/tsv-to-csv/zh-hans/">
+<meta property="og:image" content="https://fushui1.github.io/extension-studio/assets/tablattice/01-copy-link-addresses.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/extension-studio/assets/tablattice/icon.png"><link rel="stylesheet" href="/extension-studio/assets/site.css?v=2bdd1e1fedd9">
+<link rel="alternate" hreflang="en" href="https://fushui1.github.io/extension-studio/tablattice/tsv-to-csv/">
+<link rel="alternate" hreflang="zh-Hans" href="https://fushui1.github.io/extension-studio/tablattice/tsv-to-csv/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://fushui1.github.io/extension-studio/tablattice/tsv-to-csv/">
+<link rel="stylesheet" href="/extension-studio/assets/workbench.css?v=fe4f5308e28e"><script type="module" src="/extension-studio/assets/workbench.js?v=08cb3fa86bb3"></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"TSV 转 CSV 在线工具","url":"https://fushui1.github.io/extension-studio/tablattice/tsv-to-csv/zh-hans/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"JavaScript","description":"从 Excel 或 Google 表格复制多列数据，检查列数、去掉重复行，生成带 UTF-8 BOM 的 CSV。可处理单元格内的逗号、双引号和换行。","inLanguage":"zh-Hans","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fushui","item":"https://fushui1.github.io/"},{"@type":"ListItem","position":2,"name":"Browser Tools Studio","item":"https://fushui1.github.io/extension-studio/"},{"@type":"ListItem","position":3,"name":"Tablattice","item":"https://fushui1.github.io/extension-studio/tablattice/"},{"@type":"ListItem","position":4,"name":"TSV 转 CSV 在线工具，表格去重并保留前导零","item":"https://fushui1.github.io/extension-studio/tablattice/tsv-to-csv/zh-hans/"}]}]</script></head><body><a class="jump" href="#main">跳到正文</a><header><div class="wrap mast">
+  <a class="wordmark" href="/extension-studio/"><span class="marks"><img src="/extension-studio/assets/tablattice/icon.png" width="48" height="48" alt=""><img src="/extension-studio/assets/guiderivet/icon.png" width="48" height="48" alt=""><img src="/extension-studio/assets/fieldstencil/icon.png" width="48" height="48" alt=""></span>Browser Tools Studio</a>
+  <nav aria-label="导航"><a href="/">全部工具</a><a href="/extension-studio/extensions/">浏览器扩展</a>
+  <a href="/extension-studio/guides/">教程</a><a href="/extension-studio/support/">帮助</a></nav></div></header><main id="main"><div class="wrap workshop mint">
+  <div class="tool-intro">
+    <div class="tool-crumb">
+      <a href="/extension-studio/tablattice/"><img src="/extension-studio/assets/tablattice/icon.png" width="48" height="48" alt="">Tablattice</a>
+      <a href="/extension-studio/tablattice/tsv-to-csv/" hreflang="en" lang="en">English</a>
+    </div>
+    <h1>TSV 转 CSV 在线工具</h1>
+    <p>从 Excel 或 Google 表格复制多列数据，检查列数、去掉重复行，生成带 UTF-8 BOM 的 CSV。可处理单元格内的逗号、双引号和换行。</p>
+  </div>
+  <section class="workbench" data-tool="tablattice">
+    <div class="pane">
+      <div class="tool-row"><h2>粘贴表格数据</h2>
+        <div data-interactive hidden><button type="button" data-reset="example">载入示例</button>
+          <button type="button" data-reset="clear">清空</button></div>
+      </div>
+      <fieldset disabled aria-label="粘贴表格数据"><label>请粘贴两列或更多列<textarea name="table" autocomplete="off" spellcheck="false" rows="8">货号	品名	价格
+000941	鼠标, 黑色	35.00
+000942	显示器 27&quot;	89.00
+000942	显示器 27&quot;	89.00</textarea></label><label class="toggle"><input name="unique" autocomplete="off" spellcheck="false" type="checkbox">删除完全相同的行</label></fieldset>
+      <p class="hint">行数包含首行。列之间用制表符分隔，每行列数应一致。</p>
+    </div>
+    <div class="pane result">
+      <h2 id="preview">CSV 预览</h2>
+      <textarea id="output" readonly aria-labelledby="preview" spellcheck="false" rows="9">货号,品名,价格
+000941,&quot;鼠标, 黑色&quot;,35.00
+000942,&quot;显示器 27&quot;&quot;&quot;,89.00
+000942,&quot;显示器 27&quot;&quot;&quot;,89.00
+</textarea>
+      <p id="summary" role="status">4 行 × 3 列</p>
+      <div class="actions" data-interactive hidden>
+        <button class="button primary" id="download" type="button">下载 CSV</button>
+        <button class="button" id="copy" type="button">复制</button>
+        <span id="feedback" role="status"></span>
+      </div>
+      <noscript>开启 JavaScript 即可编辑示例。也可以直接选择并复制上方文字。</noscript>
+      <p class="hint">免费使用。输入仅在本页处理，离开前请保存结果。</p>
+    </div>
+  </section>
+  <section class="tool-cta">
+    <img src="/extension-studio/assets/tablattice/icon.png" width="48" height="48" alt="">
+    <div><h2>想提取网页表格里隐藏的链接？</h2><p>用 Tablattice 在 Chrome 或 Edge 中直接选择网页表格，给产品名加上对应的网址列。免费版每次可导出最多 150 行。</p>
+    <a href="/extension-studio/tablattice/">了解 Tablattice →</a></div>
+    <div class="store-actions" role="group" aria-label="安装Tablattice"><a class="button" href="https://chromewebstore.google.com/detail/enmamffmcaecfbpcoihegfjhgdodmcpd" aria-label="将 Tablattice 添加到 Chrome">添加到 Chrome</a><a class="button" href="https://microsoftedge.microsoft.com/addons/detail/lcgjinamggjhgemibhehokbfhiijemop" aria-label="将 Tablattice 添加到 Edge">添加到 Edge</a></div>
+  </section>
+  <div class="narrow article">
+    <section><h2>用重复的显示器记录检查结果</h2><p>勾选「删除完全相同的行」，示例从四行变为三行，包含表头。把最后一行的价格改成 90.00，两条显示器记录都会保留。鼠标名称里的英文逗号仍在同一个单元格内。</p>
+      <p><a href="/extension-studio/tablattice/guide/">查看 Tablattice 英文实操教程 →</a></p>
+    </section>
+    <section><h2>常见问题</h2><div class="questions"><details><summary>为什么打开后 000941 变成了 941？</summary><p>先在预览中查找 000941。六位数字都在时，请用 Excel 的文本或 CSV 导入功能，将货号列设为「文本」后再加载。如果粘贴时只剩 941，请重新从原始数据复制。</p></details><details><summary>双引号、换行和公式如何处理？</summary><p>含换行的单元格请用双引号包裹，内部的双引号写两次。对于 =1+2 等疑似公式的值，工具会在前面加单引号并提示数量。带正负号的普通十进制数保持原样。导入外部数据前请检查预览。</p></details><details><summary>可以一次转换多大的表格？</summary><p>单次可粘贴 50 万字符。较大的表格请分段复制，只在第一段保留表头。工具会指出列数不一致的行，修正后即可继续。</p></details></div></section>
+  </div>
+  </div></main><footer class="foot"><div class="wrap footer-grid">
+  <div><h3>免费网页工具</h3><a href="/extension-studio/tablattice/tsv-to-csv/zh-hans/">TSV 转 CSV 在线工具</a><a href="/extension-studio/guiderivet/sop-template-generator/zh-hans/">SOP 模板生成器</a><a href="/extension-studio/fieldstencil/test-email-generator/zh-hans/">测试邮箱地址生成器</a></div>
+  <div><h3>扩展隐私政策（英文）</h3><a href="/extension-studio/tablattice/privacy/">Tablattice</a><a href="/extension-studio/guiderivet/privacy/">GuideRivet</a><a href="/extension-studio/fieldstencil/privacy/">FieldStencil</a></div>
+  <div><h3>帮助</h3><a href="/extension-studio/privacy/">网站隐私政策</a><a href="/extension-studio/pricing/">订阅与价格</a>
+  <a href="/extension-studio/support/">常见问题</a><a class="contact-link" href="mailto:aiprocessingrobot@gmail.com?subject=Browser%20Tools%20Studio%20support">aiprocessingrobot@gmail.com</a></div>
+  </div></footer></body></html>

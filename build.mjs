@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { products } from './content/products.mjs'
 import { categories, validateCatalog } from './content/catalog.mjs'
 import { billing, billingPages, billingPrivacy, renderPricing, reviewArchive, studioPolicyPages } from './content/billing.mjs'
+import { slugs, toolPath, toolContent, toolBody } from './content/tools.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const output = join(root, 'docs')
@@ -13,6 +14,15 @@ const base = new URL(config.base)
 const stylesheet = readFileSync(join(root, 'assets/site.css'))
 const stylesheetVersion = createHash('sha256').update(stylesheet).digest('hex').slice(0, 12)
 const name = 'Browser Tools Studio'
+function toolAsset(extension, filename) {
+  const bytes = readFileSync(join(root,'assets/workbench.'+extension))
+  const path = 'assets/workbench.'+filename
+  put(path, bytes)
+  return path+'?v='+createHash('sha256').update(bytes).digest('hex').slice(0,12)
+}
+const toolScript = toolAsset('mjs','js')
+const toolStyle = toolAsset('css','css')
+const toolLink = product => slugs[product.id] ? `<a href="${href(toolPath(product))}">${h(toolContent(product.id,false).title)}</a>` : ''
 const paths = []
 validateCatalog(products)
 if (base.href !== 'https://fushui1.github.io/extension-studio/' || base.protocol !== 'https:' || !base.pathname.endsWith('/') ||
@@ -58,13 +68,13 @@ function questions(items) {
 function section(title, ...paragraphs) {
   return `<section><h2>${h(title)}</h2>${paragraphs.map(value => `<p>${h(value)}</p>`).join('')}</section>`
 }
-function storeActions(product, compact = false) {
+function storeActions(product, compact = false, zh = false) {
   const listing = config.listings?.[product.id] ?? {}
   const options = [['Chrome',listing.chrome],['Edge',listing.edge]].filter(([,link]) => link)
   if (!options.length) return '<p class="status">Desktop Chrome and Edge. Store links will appear here once the listings are public.</p>'
   const links = options.map(([browser, link]) =>
-    `<a class="button" href="${h(link)}" aria-label="Add ${h(product.name)} to ${browser}">${compact ? browser : 'Add to '+browser}</a>`)
-  return `<div class="store-actions" role="group" aria-label="Install ${h(product.name)}">${links.join('')}</div>`
+    `<a class="button" href="${h(link)}" aria-label="${zh ? '将 '+h(product.name)+' 添加到 '+browser : 'Add '+h(product.name)+' to '+browser}">${compact ? browser : (zh ? '添加到 ' : 'Add to ')+browser}</a>`)
+  return `<div class="store-actions" role="group" aria-label="${zh ? '安装' : 'Install '}${h(product.name)}">${links.join('')}</div>`
 }
 function exampleDownload(product) {
   const { title, intro, lines, file, label } = product.example
@@ -74,14 +84,24 @@ function exampleDownload(product) {
     <p>${h(intro)}</p><pre>${h(text)}</pre>
     <a class="button primary" download href="${asset(product,file)}">${h(label)}</a></section>`
 }
-function navigation() {
+function navigation(zh) {
+  if (zh) return `<a class="jump" href="#main">跳到正文</a><header><div class="wrap mast">
+  <a class="wordmark" href="${href()}"><span class="marks">${products.slice(0,3).map(icon).join('')}</span>${name}</a>
+  <nav aria-label="导航"><a href="/">全部工具</a><a href="${href('extensions/')}">浏览器扩展</a>
+  <a href="${href('guides/')}">教程</a><a href="${href('support/')}">帮助</a></nav></div></header>`
   return `<a class="jump" href="#main">Skip to content</a><header><div class="wrap mast">
 <a class="wordmark" href="${href()}"><span class="marks">${products.slice(0,3).map(icon).join('')}</span>${name}</a>
 <nav aria-label="Primary"><a href="/">All tools</a><a href="${href('extensions/')}">Extensions</a><a href="${href('guides/')}">Guides</a>
 <a href="${href('pricing/')}">Pricing</a><a href="${href('support/')}">Support</a></nav>
 </div></header>`
 }
-function footer() {
+function footer(zh) {
+  if (zh) return `<footer class="foot"><div class="wrap footer-grid">
+  <div><h3>免费网页工具</h3>${products.filter(p=>slugs[p.id]).map(p=>`<a href="${href(toolPath(p,true))}">${h(toolContent(p.id,true).title)}</a>`).join('')}</div>
+  <div><h3>扩展隐私政策（英文）</h3>${products.map(p=>`<a href="${href(p.id+'/privacy/')}">${p.name}</a>`).join('')}</div>
+  <div><h3>帮助</h3><a href="${href('privacy/')}">网站隐私政策</a><a href="${href('pricing/')}">订阅与价格</a>
+  <a href="${href('support/')}">常见问题</a><a class="contact-link" href="${h(contact())}">${h(config.support)}</a></div>
+  </div></footer>`
   return `<footer class="foot"><div class="wrap footer-grid">
 <div><h3>${name}</h3><p>Independent browser extensions for spreadsheets, workflow documentation, and form testing.</p><a href="/">All tools</a><a href="/ios/">iOS apps</a><a href="/mac/">Mac apps</a></div>
 <div><h3>Extension privacy</h3>${products.map(product => `<a href="${href(product.id+'/privacy/')}">${product.name}</a>`).join('')}</div>
@@ -93,9 +113,9 @@ function footer() {
 <a class="contact-link" href="${h(contact())}">${h(config.support)}</a></div>
 </div></footer>`
 }
-function document(relative, { title, description, body, product, robot = 'index, follow', json, script }) {
+function document(relative, { title, description, body, product, robot = 'index, follow', json, script, tool = false, zh = false }) {
   const canonical = url(relative)
-  const image = product ? url('assets/'+product.id+'/'+([product.id+'/',product.id+'/guide/'].includes(relative) ? product.preview : product.shot)) : url('assets/tablattice/02-workbench.png')
+  const image = product ? url('assets/'+product.id+'/'+(tool || [product.id+'/',product.id+'/guide/'].includes(relative) ? product.preview : product.shot)) : url('assets/tablattice/02-workbench.png')
   const index = !robot.startsWith('noindex')
   if (index) paths.push(canonical)
   const filename = relative.endsWith('.html') ? relative : relative + 'index.html'
@@ -107,15 +127,18 @@ function document(relative, { title, description, body, product, robot = 'index,
   json = index ? [json ?? {'@context':'https://schema.org','@type':'WebPage',url:canonical,name:title,description},crumbs] : null
   const metadata = json ? `<script type="application/ld+json">${JSON.stringify(json).replace(/</g,'\\u003c')}</script>` : ''
   put(filename, `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="${zh ? 'zh-Hans' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${h(title)}</title><meta name="description" content="${h(description)}"><meta name="robots" content="${robot}">
 ${index ? `<link rel="canonical" href="${h(canonical)}">` : ''}
 <meta property="og:type" content="${relative.includes('/guides/') ? 'article' : 'website'}"><meta property="og:title" content="${h(title)}">
 <meta property="og:description" content="${h(description)}"><meta property="og:url" content="${h(canonical)}">
 <meta property="og:image" content="${h(image)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${asset(product??products[0],'icon.png')}"><link rel="stylesheet" href="${href('assets/site.css?v='+stylesheetVersion)}">
-${script ? `<script type="module" src="${href(script)}"></script>` : ''}
-${!relative && config.waffoVerification ? `<meta name="waffo-verify" content="${h(config.waffoVerification)}">\n` : ''}${metadata}</head><body>${navigation()}<main id="main">${body}</main>${footer()}</body></html>\n`.replace(/[ \t]+$/gm, ''))
+${tool ? `<link rel="alternate" hreflang="en" href="${url(toolPath(product))}">
+<link rel="alternate" hreflang="zh-Hans" href="${url(toolPath(product,true))}">
+<link rel="alternate" hreflang="x-default" href="${url(toolPath(product))}">
+<link rel="stylesheet" href="${href(toolStyle)}">` : ''}${script ? `<script type="module" src="${href(script)}"></script>` : ''}
+${!relative && config.waffoVerification ? `<meta name="waffo-verify" content="${h(config.waffoVerification)}">\n` : ''}${metadata}</head><body>${navigation(zh)}<main id="main">${body}</main>${footer(zh)}</body></html>\n`.replace(/[ \t]+$/gm, ''))
 }
 
 put('assets/site.css', stylesheet)
@@ -150,6 +173,9 @@ const guideCard = (product, guide) => `<article class="card"><div class="card-de
 <p>${h(guide.summary)}</p></div></article>`
 const cards = products.slice(0,6).map(productCard).join('')
 const featured = products[0]
+const webTools = products.filter(p=>slugs[p.id]).map(p=>`<article class="card ${p.theme}"><div class="card-detail">
+  <h3>${toolLink(p)}</h3><p>${h(toolContent(p.id,false).description)}</p>
+  <a hreflang="zh-Hans" lang="zh-Hans" href="${href(toolPath(p,true))}">${h(toolContent(p.id,true).title)} →</a></div></article>`).join('')
 const guideCards = products.slice(0,6).map(product => `<article class="card"><div class="card-detail">
 <h3><a href="${href(product.id+'/guide/')}">${h(product.guideTitle)}</a></h3><p>${h(product.guideSummary)}</p></div></article>`).join('')
 document('', {
@@ -159,12 +185,15 @@ document('', {
   body: `<section class="wrap home-hero"><div class="intro">
     <h1>Local tools for Chrome and Edge</h1>
     <p>Copy web tables to Excel, turn clicks into illustrated guides or fill test forms. Your tables, screenshots and form data stay in your browser while you work.</p>
-    <div class="actions">${button('Find an extension','#products',true)}${button('Try a sample task','#guides')}</div></div>
+    <div class="actions">${button('Find an extension','#products',true)}${button('Use a free web tool','#free-tools')}</div></div>
     <a class="home-preview ${featured.theme}" href="${href(featured.id+'/')}">
       <img class="home-preview-image" src="${asset(featured,featured.preview)}" width="1280" height="800" alt="${h(featured.previewAlt)}">
       <span class="home-preview-caption">${icon(featured)}<span>${h(featured.name)}</span></span>
     </a>
-  </section><section class="wrap home-section" id="products"><h2>Find the tool for your task</h2><div class="cards">${cards}</div></section>
+  </section>
+  <section class="wrap home-section" id="free-tools"><h2>Free tools you can use without installing</h2>
+  <div class="cards">${webTools}</div></section>
+  <section class="wrap home-section" id="products"><h2>Find the tool for your task</h2><div class="cards">${cards}</div></section>
   <section class="wrap home-section" id="guides"><h2>Get started with a sample workflow</h2><div class="cards">${guideCards}</div>
   <p class="home-notes">The demo pages contain fictional examples. They let you test an extension without opening a customer record or a live order.</p>
   <div class="actions home-notes">${button('Browse the guide library',href('guides/'))}</div></section>
@@ -212,6 +241,21 @@ for (const product of products) {
   const dir = product.id + '/'
   const hasReview = Object.hasOwn(billing,product.id)
   const screenshot = `<figure class="picture"><img src="${asset(product,product.preview)}" width="1280" height="800" alt="${h(product.previewAlt)}"><figcaption><a href="${href(dir+'guide/')}">${h(product.guideTitle)} →</a></figcaption></figure>`
+  if (slugs[product.id]) {
+    for (const zh of [false,true]) {
+      const content = toolContent(product.id,zh)
+      const route = toolPath(product,zh)
+      document(route, {
+        title:content.meta+' | '+product.name, description:content.description, product, tool:true, zh, script:toolScript,
+        json:{'@context':'https://schema.org','@type':'WebApplication',name:content.title,url:url(route),
+          applicationCategory:'UtilitiesApplication',operatingSystem:'Any',browserRequirements:'JavaScript',
+          description:content.description,inLanguage:zh ? 'zh-Hans' : 'en',isAccessibleForFree:true,
+          offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
+        body:toolBody(product,content,zh,{h,href,icon,questions,storeActions})
+      })
+    }
+  }
+  const freeTool = slugs[product.id] ? `<p>Free web tool · ${toolLink(product)}</p>` : ''
   const productLink = `<a class="back" href="${href(dir)}">${product.name}</a>`
   document(dir, { title:product.meta,description:product.description,product,
     json:{'@context':'https://schema.org','@type':'SoftwareApplication',name:product.name,url:url(dir),
@@ -224,6 +268,7 @@ for (const product of products) {
         ${storeActions(product)}
         <p class="free-limit">${h(product.free)}</p>
         <ul class="product-resources" aria-label="${h(product.name)} resources">
+          ${freeTool ? `<li>${toolLink(product)}</li>` : ''}
           <li><a href="${href(dir+'guide/')}">Setup guide</a></li>
           <li><a href="${href(dir+'demo/')}">Sample page</a></li>
           ${hasReview ? `<li><a href="${href(dir+'review/')}">Review build</a></li>
@@ -247,7 +292,7 @@ for (const product of products) {
       <article class="narrow article ${product.theme}">
       <section class="callout"><h2>Try it with ${product.name}</h2><p>${h(product.free)}</p>${storeActions(product)}</section>
       <section><h2>Follow the example</h2>${sequence(product.steps)}</section>
-      ${exampleDownload(product)}
+      ${exampleDownload(product)}${freeTool}
       <section class="callout"><h3>${h(product.related[0])}</h3><p>${h(product.related[1])}</p></section>
       <section><h2>Troubleshooting</h2>${questions(product.questions)}</section>
       <section><h2>More ${product.name} workflows</h2><div class="cards blocks">${product.guides.map(g=>guideCard(product,g)).join('')}</div></section></article>`,
@@ -282,7 +327,7 @@ for (const product of products) {
         author:{'@type':'Organization',name,url:url()}},
       body:`<div class="narrow doc-intro ${product.theme}">${productLink} · <a href="${href('guides/#'+product.id)}">Guides</a>
       <h1>${h(guide.title)}</h1><p>${h(guide.summary)}</p></div><article class="narrow article ${product.theme}">
-      <div><p>${h(guide.intro)}</p><p><a href="${href(dir+'demo/')}">${h(product.demoLabel)}</a> · <a href="${href(dir+'guide/#example')}">${h(product.example.title)}</a></p></div>
+      <div><p>${h(guide.intro)}</p><p><a href="${href(dir+'demo/')}">${h(product.demoLabel)}</a> · <a href="${href(dir+'guide/#example')}">${h(product.example.title)}</a></p>${freeTool}</div>
       <figure class="picture guide-shot"><img loading="lazy" src="${asset(product,product.shot)}" width="1280" height="800" alt="${h(product.alt)}"><figcaption>${h(product.alt)}</figcaption></figure>${guide.sections.map(([heading,copy])=>section(heading,copy)).join('')}
       ${product.id==='tablattice' ? '<section><h2>Check the saved CSV on Mac</h2><p>When a separator splits one note into two fields, <a href="/mac/commaloom/">inspect the CSV record in CommaLoom</a> before importing it into a spreadsheet.</p></section>' : ''}
       <section class="callout"><h2>Try this workflow</h2><div class="actions">${button('Open the sample page',href(dir+'demo/'),true)}
@@ -321,6 +366,7 @@ document('404.html', { title:'Page not found | Browser Tools Studio',description
 put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   paths.map(entry => '  <url><loc>'+h(entry)+'</loc></url>\n').join('')+'</urlset>\n')
 put('catalog.json', JSON.stringify(products.map(({id,name,title,description,guides})=>({
-  id,name,title,description,guide:guides.at(-1).slug,topic:guides.at(-1).title
+  id,name,title,description,guide:guides.at(-1).slug,topic:guides.at(-1).title,
+  ...(slugs[id] ? {tool:{slug:slugs[id],title:toolContent(id,false).title,zh:toolContent(id,true).title}} : {})
 })),null,2)+'\n')
 console.log(`Built ${paths.length} indexable pages, ${products.length} sample pages, and a 404 page for ${base.href}`)

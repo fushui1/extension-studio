@@ -1,0 +1,63 @@
+.workshop { padding-top: 2rem; overflow-wrap: anywhere }
+.workshop [hidden] { display: none }
+.tool-intro p { max-width: 72ch; font-size: 1.08rem; margin: .8rem 0 1.65rem }
+.tool-intro h1 { font-size: clamp(2rem, 4.3vw, 3.4rem); text-wrap: balance }
+.tool-crumb, .tool-crumb a, .tool-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap }
+.tool-crumb, .tool-row { justify-content: space-between }
+.tool-crumb { margin-bottom: 1rem }
+.tool-crumb img { width: 1.6rem; border-radius: .38rem }
+.tool-crumb a, .tool-cta a { color: var(--theme); font-weight: 660; font-size: .93rem }
+.tool-crumb a:first-child { text-decoration: none }
+.workbench {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 26px #142d2608;
+  background: var(--paper);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.pane { min-width: 0; display: flex; flex-direction: column; padding: clamp(1rem, 2.2vw, 1.65rem); gap: .95rem }
+.pane h2, .tool-cta h2 { font-size: 1.3rem; line-height: 1.27 }
+.pane h2 { padding-block: .25rem }
+.pane fieldset { padding: 0; margin: 0; border: none; min-width: 0; display: grid; gap: .8rem }
+.pane label { display: grid; gap: .28rem; font-size: .91rem; font-weight: 610; min-width: 0 }
+.pane :is(input:not([type=checkbox]), textarea, select) {
+  width: 100%; min-width: 0; background: var(--paper); border: 1px solid #a9bbb8;
+  border-radius: .6rem; color: var(--ink); padding: .55rem .7rem; font: 1rem/1.46 system-ui;
+}
+.pane textarea { resize: vertical; tab-size: 6 }
+.pane :is(#output, [name=table]) { font: .94rem/1.56 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto }
+.pane .toggle { display: flex; gap: .55rem; align-items: center; cursor: pointer }
+.toggle input { width: 1.14rem; height: 1.14rem; accent-color: var(--theme); margin: 0 }
+.pane :is(input, select, textarea, button):focus-visible { outline: 3px solid var(--theme); outline-offset: 2px }
+.tool-row button {
+  cursor: pointer; padding: .4rem .35rem; background: none; border: 0; font: 620 .9rem/1.5 system-ui;
+  color: var(--theme); text-decoration: underline; text-underline-offset: .2rem;
+}
+.result { background: var(--tint) }
+.result #output { flex: 1; min-height: 11rem; border-color: transparent; padding: .8rem; background: #ffffffed }
+[data-tool=fieldstencil] #output { font-size: .88rem; line-height: 1.85 }
+[data-tool=guiderivet] #output { min-height: 22rem }
+#summary, #feedback { color: var(--theme); font-weight: 650; font-size: .92rem }
+#summary.warning { color: #892b07 }
+.pane button:disabled { cursor: default; filter: grayscale(1); opacity: .58 }
+.pane .hint { font-size: .9rem; margin-top: auto }
+.tool-cta { display: grid; grid-template-columns: auto 1fr minmax(16rem, 30%); align-items: center; gap: 1.3rem;
+  padding: 1.45rem; margin: 1.5rem auto 3.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper) }
+.tool-cta img { border-radius: .75rem }
+.tool-cta p { margin: .38rem 0 }
+.tool-cta .button { padding-inline: .3rem }
+.workshop .article { max-width: 100%; width: 49rem }
+:lang(zh-Hans) .workshop :is(h1,h2) { line-height: 1.35 }
+@media (max-width: 52rem) {
+  .workbench, .tool-cta { grid-template-columns: minmax(0, 1fr) }
+  .tool-cta { padding: 1rem; gap: .8rem; margin-bottom: 2rem }
+  .tool-cta img { width: 2.3rem }
+  .tool-cta .store-actions { max-width: 23rem }
+  .workshop { padding-top: 1.3rem }
+  .pane :is(#output, [name=table]) { font-size: 1rem }
+  .pane #output { min-height: 15rem }
+  .workbench[data-tool=guiderivet] #output { min-height: 20rem }
+  .workbench[data-tool=fieldstencil] #output { font-size: 1rem }
+}

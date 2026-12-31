@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free SOP Template Generator for Markdown Checklists | GuideRivet</title><meta name="description" content="Turn a list of steps into a standard operating procedure. Add an owner, a success check and a stop condition. Copy or download the Markdown checklist."><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Free SOP Template Generator for Markdown Checklists | GuideRivet">
+<meta property="og:description" content="Turn a list of steps into a standard operating procedure. Add an owner, a success check and a stop condition. Copy or download the Markdown checklist."><meta property="og:url" content="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/">
+<meta property="og:image" content="https://fushui1.github.io/extension-studio/assets/guiderivet/01-record-browser-steps.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/extension-studio/assets/guiderivet/icon.png"><link rel="stylesheet" href="/extension-studio/assets/site.css?v=2bdd1e1fedd9">
+<link rel="alternate" hreflang="en" href="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/">
+<link rel="alternate" hreflang="zh-Hans" href="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/">
+<link rel="stylesheet" href="/extension-studio/assets/workbench.css?v=fe4f5308e28e"><script type="module" src="/extension-studio/assets/workbench.js?v=08cb3fa86bb3"></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"SOP template generator","url":"https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"JavaScript","description":"Turn a list of steps into a standard operating procedure. Add an owner, a success check and a stop condition. Copy or download the Markdown checklist.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fushui","item":"https://fushui1.github.io/"},{"@type":"ListItem","position":2,"name":"Browser Tools Studio","item":"https://fushui1.github.io/extension-studio/"},{"@type":"ListItem","position":3,"name":"GuideRivet","item":"https://fushui1.github.io/extension-studio/guiderivet/"},{"@type":"ListItem","position":4,"name":"Free SOP Template Generator for Markdown Checklists","item":"https://fushui1.github.io/extension-studio/guiderivet/sop-template-generator/"}]}]</script></head><body><a class="jump" href="#main">Skip to content</a><header><div class="wrap mast">
+<a class="wordmark" href="/extension-studio/"><span class="marks"><img src="/extension-studio/assets/tablattice/icon.png" width="48" height="48" alt=""><img src="/extension-studio/assets/guiderivet/icon.png" width="48" height="48" alt=""><img src="/extension-studio/assets/fieldstencil/icon.png" width="48" height="48" alt=""></span>Browser Tools Studio</a>
+<nav aria-label="Primary"><a href="/">All tools</a><a href="/extension-studio/extensions/">Extensions</a><a href="/extension-studio/guides/">Guides</a>
+<a href="/extension-studio/pricing/">Pricing</a><a href="/extension-studio/support/">Support</a></nav>
+</div></header><main id="main"><div class="wrap workshop iris">
+  <div class="tool-intro">
+    <div class="tool-crumb">
+      <a href="/extension-studio/guiderivet/"><img src="/extension-studio/assets/guiderivet/icon.png" width="48" height="48" alt="">GuideRivet</a>
+      <a href="/extension-studio/guiderivet/sop-template-generator/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+    </div>
+    <h1>SOP template generator</h1>
+    <p>Turn a list of steps into a standard operating procedure. Add an owner, a success check and a stop condition. Copy or download the Markdown checklist.</p>
+  </div>
+  <section class="workbench" data-tool="guiderivet">
+    <div class="pane">
+      <div class="tool-row"><h2>Your procedure</h2>
+        <div data-interactive hidden><button type="button" data-reset="example">Load example</button>
+          <button type="button" data-reset="clear">Clear</button></div>
+      </div>
+      <fieldset disabled aria-label="Your procedure"><label>Task<input type="text" name="title" autocomplete="off" spellcheck="false" value="Review an invoice"></label><label>Owner<input type="text" name="owner" autocomplete="off" spellcheck="false" value="Billing team"></label><label>Steps, one per line<textarea name="steps" autocomplete="off" spellcheck="false" rows="4">Find Union Parts Ltd.
+Compare the amount with $320.00.
+If it matches, select Review Amount.</textarea></label><label>Expected result<input type="text" name="result" autocomplete="off" spellcheck="false" value="The button reads Reviewed."></label><label>When to stop<input type="text" name="exception" autocomplete="off" spellcheck="false" value="If the amount differs, flag it for the billing lead."></label><label class="toggle"><input name="checklist" autocomplete="off" spellcheck="false" type="checkbox" checked>Use checkboxes instead of numbers</label></fieldset>
+      <p class="hint">Each nonempty line becomes one step. Leave optional fields blank to omit them.</p>
+    </div>
+    <div class="pane result">
+      <h2 id="preview">Markdown preview</h2>
+      <textarea id="output" readonly aria-labelledby="preview" spellcheck="false" rows="9"># Review an invoice
+
+**Owner** Billing team
+
+## Procedure
+
+- [ ] Find Union Parts Ltd.
+- [ ] Compare the amount with $320.00.
+- [ ] If it matches, select Review Amount.
+
+## Expected result
+
+The button reads Reviewed.
+
+## When to stop
+
+If the amount differs, flag it for the billing lead.
+</textarea>
+      <p id="summary" role="status">3 steps</p>
+      <div class="actions" data-interactive hidden>
+        <button class="button primary" id="download" type="button">Download MD</button>
+        <button class="button" id="copy" type="button">Copy</button>
+        <span id="feedback" role="status"></span>
+      </div>
+      <noscript>Enable JavaScript to edit this example. You can still select and copy the text above.</noscript>
+      <p class="hint">Free to use. Your input stays in this tab. Save your result before you leave.</p>
+    </div>
+  </section>
+  <section class="tool-cta">
+    <img src="/extension-studio/assets/guiderivet/icon.png" width="48" height="48" alt="">
+    <div><h2>Want a screenshot for each step?</h2><p>Record clicks in Chrome or Edge with GuideRivet. Cover sensitive details and export an illustrated guide. The free plan supports up to 10 steps per guide.</p>
+    <a href="/extension-studio/guiderivet/">Explore GuideRivet →</a></div>
+    <div class="store-actions" role="group" aria-label="Install GuideRivet"><a class="button" href="https://chromewebstore.google.com/detail/ofjccipdemhjjigmnokpcnhodcbjmeec" aria-label="Add GuideRivet to Chrome">Add to Chrome</a><a class="button" href="https://microsoftedge.microsoft.com/addons/detail/jbmnnplnehgfnkgflcicakgppeibjikp" aria-label="Add GuideRivet to Edge">Add to Edge</a></div>
+  </section>
+  <div class="narrow article">
+    <section><h2>Test your SOP with a second reader</h2><p>Give a teammate the sample instructions. Ask what to do if the amount is $302.00. They should stop before selecting Review Amount. For $320.00, they should be able to point to Reviewed as evidence of completion.</p>
+      <p><a href="/extension-studio/guiderivet/guide/">How to write an SOP with screenshots and a template →</a></p>
+    </section>
+    <section><h2>Common questions</h2><div class="questions"><details><summary>When should I use a checklist?</summary><p>Use checkboxes when a person needs to track progress during each run. Use numbered steps when the order matters and a teammate might refer to a specific step during review.</p></details><details><summary>Can I start from existing notes?</summary><p>Paste plain text with one action per line. Common leading bullets and numbers followed by a space are removed before the steps are formatted. Check the preview for any missing line breaks.</p></details><details><summary>Where can I use the Markdown file?</summary><p>Open procedure.md in a text editor or import it into a Markdown workspace. The file contains your written instructions. Add screenshots separately and check them for private details before sharing.</p></details></div></section>
+  </div>
+  </div></main><footer class="foot"><div class="wrap footer-grid">
+<div><h3>Browser Tools Studio</h3><p>Independent browser extensions for spreadsheets, workflow documentation, and form testing.</p><a href="/">All tools</a><a href="/ios/">iOS apps</a><a href="/mac/">Mac apps</a></div>
+<div><h3>Extension privacy</h3><a href="/extension-studio/tablattice/privacy/">Tablattice</a><a href="/extension-studio/guiderivet/privacy/">GuideRivet</a><a href="/extension-studio/fieldstencil/privacy/">FieldStencil</a></div>
+<div><h3>Help</h3><a href="/extension-studio/support/">Support and troubleshooting</a>
+<a href="/extension-studio/privacy/">Website privacy</a>
+<a href="/extension-studio/pricing/">Pricing</a>
+<a href="/extension-studio/terms/">Terms of service</a>
+<a href="/extension-studio/refunds/">Refunds and cancellations</a>
+<a class="contact-link" href="mailto:aiprocessingrobot@gmail.com?subject=Browser%20Tools%20Studio%20support">aiprocessingrobot@gmail.com</a></div>
+</div></footer></body></html>
