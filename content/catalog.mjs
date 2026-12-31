@@ -21,6 +21,11 @@ export function validateCatalog(products) {
       throw new Error('Invalid or duplicate product registration: ' + product.id)
     }
     ids.add(product.id)
+    const {file, lines} = product.example ?? {}
+    if (!/^[a-z0-9-]+\.(?:csv|md)$/.test(file) || !lines?.length ||
+        !/^[a-z0-9-]+\.png$/.test(product.preview) || !product.previewAlt || !product.free) {
+      throw new Error('Missing or invalid sample or preview for ' + product.id)
+    }
     const guides = new Set()
     for (const guide of product.guides) {
       if (!slug.test(guide.slug) || guides.has(guide.slug) || !guide.sections.length) {

@@ -11,7 +11,7 @@ export const guides = [
     summary: 'Set up synthetic test values and reusable field rules for checkout, registration and other browser forms.',
     intro: 'A good form fixture gives you stable inputs and a clear expected result. Use the sample form to set up a successful baseline and a deliberate validation case.',
     sections: [
-      ['Choose a baseline profile', 'Open an authorized test form and start with a default sample profile. Invoke FieldStencil from the toolbar and use Smart Fill All Fields. Compare the filled names, email address and postal fields against what the page accepts.'],
+      ['Choose a baseline profile', 'Open an authorized test form and start with a default sample profile. Invoke FieldStencil from the toolbar and use Fill with test data. Compare the filled names, email address and postal fields against what the page accepts.'],
       ['Add rules where labels differ', 'Open the Studio and pick the profile. For a common text label, use a field keyword. For a custom field with a stable markup attribute, use a CSS selector and map it to the intended generator or a fixed sample value.'],
       ['Separate valid input from edge cases', 'Use fixed values when you need to reproduce a particular validation error. Keep the usual successful case in your working profile. The Free version includes two profiles and up to 20 rules total.'],
       ['Verify the browser state before submission', 'Review what the page actually received and check its validation messages. FieldStencil fills compatible inputs. You decide whether and when to submit. A JSON backup contains readable values, so only export test data you can safely keep in a file.'],
@@ -43,11 +43,11 @@ export const guides = [
       ],
       [
         "Run a first pass",
-        "Select a US sample profile and choose Smart Fill All Fields. Full Name should still read Taylor Example. Check the email field for a value and look for the Email updated message beneath the form. Verify that the internal token stayed unchanged."
+        "Select a US sample profile and choose Fill with test data. Full Name should still read Taylor Example. Check the email field for a value and look for the Email updated message beneath the form. Verify that the internal token stayed unchanged."
       ],
       [
         "Change one input",
-        "Clear only Work Email and run the same profile again. Compare the filled address and postal code with the previous pass. If a saved value changes, review Skip fields with values in Settings and look for a rule targeting more inputs than intended."
+        "Clear only Work Email and run the same profile again. Compare the filled address and postal code with the previous pass. If a saved value changes, review Keep what I’ve typed in Settings and look for a rule targeting more inputs than intended."
       ],
       [
         "Write a reproducible report",

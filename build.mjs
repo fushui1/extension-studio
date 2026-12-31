@@ -66,6 +66,14 @@ function storeActions(product, compact = false) {
     `<a class="button" href="${h(link)}" aria-label="Add ${h(product.name)} to ${browser}">${compact ? browser : 'Add to '+browser}</a>`)
   return `<div class="store-actions" role="group" aria-label="Install ${h(product.name)}">${links.join('')}</div>`
 }
+function exampleDownload(product) {
+  const { title, intro, lines, file, label } = product.example
+  const text = lines.join('\n') + '\n'
+  put('assets/' + product.id + '/' + file, text)
+  return `<section class="example" id="example"><h2>${h(title)}</h2>
+    <p>${h(intro)}</p><pre>${h(text)}</pre>
+    <a class="button primary" download href="${asset(product,file)}">${h(label)}</a></section>`
+}
 function navigation() {
   return `<a class="jump" href="#main">Skip to content</a><header><div class="wrap mast">
 <a class="wordmark" href="${href()}"><span class="marks">${products.slice(0,3).map(icon).join('')}</span>${name}</a>
@@ -87,7 +95,7 @@ function footer() {
 }
 function document(relative, { title, description, body, product, robot = 'index, follow', json, script }) {
   const canonical = url(relative)
-  const image = product ? url('assets/'+product.id+'/'+product.shot) : url('assets/tablattice/02-workbench.png')
+  const image = product ? url('assets/'+product.id+'/'+([product.id+'/',product.id+'/guide/'].includes(relative) ? product.preview : product.shot)) : url('assets/tablattice/02-workbench.png')
   const index = !robot.startsWith('noindex')
   if (index) paths.push(canonical)
   const filename = relative.endsWith('.html') ? relative : relative + 'index.html'
@@ -118,6 +126,7 @@ for (const product of products) {
   const repo = join(root,'..',product.source+'-extension')
   copy(join(repo,'public/icon/128.png'),'assets/'+product.id+'/icon.png')
   copy(join(repo,'store/media',product.shot),'assets/'+product.id+'/'+product.shot)
+  copy(join(repo,'store/media/screenshots',product.preview),'assets/'+product.id+'/'+product.preview)
   const demo = readFileSync(join(repo,'tests/fixtures/demo.html'),'utf8')
   put(product.id+'/demo/index.html', demo.replace("product.href = 'https://northline.example/p/' + (sku+1000)", "product.href = '#item-' + (sku+1000); row.id = 'item-' + (sku+1000)").replace(/<meta\s+charset=[^>]+>/i, charset =>
     `${charset}<meta name="robots" content="noindex, follow"><meta name="viewport" content="width=device-width, initial-scale=1">` +
@@ -129,10 +138,10 @@ for (const product of products) {
 }
 
 const productCard = product => `<article class="card product-card ${product.theme}">
-<img class="card-hero" loading="lazy" src="${asset(product,product.shot)}" width="1280" height="800" alt="${h(product.alt)}">
+<img class="card-hero" loading="lazy" src="${asset(product,product.preview)}" width="1280" height="800" alt="${h(product.previewAlt)}">
 <div class="card-detail"><div class="product-card-heading">${icon(product)}<h3>${h(product.name)}</h3></div>
-<p>${h(product.purpose)}</p>${storeActions(product, true)}
-<a class="product-details-link" href="${href(product.id+'/')}">Explore ${h(product.name)}</a></div></article>`
+<p>${h(product.description)}</p>${storeActions(product, true)}
+<a class="product-details-link" href="${href(product.id+'/')}">${h(product.title)} →</a></div></article>`
 const sourceList = (items, link, label) => ({ '@context':'https://schema.org','@type':'ItemList',
   itemListElement:items.map((item,index)=>({'@type':'ListItem',position:index+1,url:url(link(item)),name:label(item)})) })
 const guidePath = (product, guide) => product.id + '/guides/' + guide.slug + '/'
@@ -144,15 +153,15 @@ const featured = products[0]
 const guideCards = products.slice(0,6).map(product => `<article class="card"><div class="card-detail">
 <h3><a href="${href(product.id+'/guide/')}">${h(product.guideTitle)}</a></h3><p>${h(product.guideSummary)}</p></div></article>`).join('')
 document('', {
-  title: 'Browser Tools Studio | Local Extensions for Chrome and Edge',
-  description: 'Browser utilities for web table to CSV export, step-by-step SOP recording and QA form autofill. Find product guides, demos, privacy policies and support.',
+  title: 'Chrome & Edge Extensions for Tables, SOPs and Form Testing',
+  description: 'Copy tables to Excel, record guides with screenshots or autofill test forms. Try sample tasks and download a CSV, an SOP template or a QA checklist.',
   json: { '@context':'https://schema.org','@type':'WebSite',name,url:url() },
   body: `<section class="wrap home-hero"><div class="intro">
-    <h1>Browser tools that work locally</h1>
-    <p>Export a table, document a repeatable task, or fill a QA form. Find practical extensions for desktop Chrome and Edge.</p>
-    <div class="actions">${button('Browse extensions',href('extensions/'),true)}${button('See pricing',href('pricing/'))}</div></div>
+    <h1>Local tools for Chrome and Edge</h1>
+    <p>Copy web tables to Excel, turn clicks into illustrated guides or fill test forms. Your tables, screenshots and form data stay in your browser while you work.</p>
+    <div class="actions">${button('Find an extension','#products',true)}${button('Try a sample task','#guides')}</div></div>
     <a class="home-preview ${featured.theme}" href="${href(featured.id+'/')}">
-      <img class="home-preview-image" src="${asset(featured,featured.shot)}" width="1280" height="800" alt="${h(featured.alt)}">
+      <img class="home-preview-image" src="${asset(featured,featured.preview)}" width="1280" height="800" alt="${h(featured.previewAlt)}">
       <span class="home-preview-caption">${icon(featured)}<span>${h(featured.name)}</span></span>
     </a>
   </section><section class="wrap home-section" id="products"><h2>Find the tool for your task</h2><div class="cards">${cards}</div></section>
@@ -181,9 +190,9 @@ document('guides/', {
   description: 'Practical guides for exporting web tables to spreadsheets, documenting browser workflows, redacting screenshots and testing forms with synthetic values.',
   json: sourceList(library,item=>guidePath(item.product,item.guide),item=>item.guide.title),
   body: `<div class="wrap doc-intro"><h1>Guide library</h1><p>Work through an example using fictional data, then apply the same steps to a page you are authorized to use.</p></div>
-  ${products.map(product=>`<section id="${product.id}" class="wrap feature-section ${product.theme}"><h2>${product.name}</h2>
+  ${products.map(product=>`<section id="${product.id}" class="wrap feature-section ${product.theme}"><h2><a href="${href(product.id+'/')}">${product.name}</a></h2>
   <p class="section-lead">${h(product.description)}</p>
-  <div class="cards blocks"><article class="card"><div class="card-detail"><h3><a href="${href(product.id+'/guide/')}">Quick start</a></h3><p>${h(product.guideSummary)}</p></div></article>
+  <div class="cards blocks"><article class="card"><div class="card-detail"><h3><a href="${href(product.id+'/guide/')}">${h(product.guideTitle)}</a></h3><p>${h(product.guideSummary)}</p></div></article>
   ${product.guides.map(guide=>guideCard(product,guide)).join('')}</div></section>`).join('')}`,
 })
 
@@ -202,17 +211,18 @@ for (const [route, policy] of Object.entries(studioPolicyPages(products, {
 for (const product of products) {
   const dir = product.id + '/'
   const hasReview = Object.hasOwn(billing,product.id)
-  const screenshot = `<figure class="picture"><img src="${asset(product,product.shot)}" width="1280" height="800" alt="${h(product.alt)}"><figcaption>${product.name} on a sample workflow.</figcaption></figure>`
+  const screenshot = `<figure class="picture"><img src="${asset(product,product.preview)}" width="1280" height="800" alt="${h(product.previewAlt)}"><figcaption><a href="${href(dir+'guide/')}">${h(product.guideTitle)} →</a></figcaption></figure>`
   const productLink = `<a class="back" href="${href(dir)}">${product.name}</a>`
   document(dir, { title:product.meta,description:product.description,product,
     json:{'@context':'https://schema.org','@type':'SoftwareApplication',name:product.name,url:url(dir),
       operatingSystem:'Chrome and Microsoft Edge on desktop',applicationCategory:'BrowserApplication',
-      description:product.description,installUrl:Object.values(config.listings?.[product.id] ?? {}),image:url('assets/'+product.id+'/'+product.shot),
+      description:product.description,installUrl:Object.values(config.listings?.[product.id] ?? {}),image:url('assets/'+product.id+'/'+product.preview),
       offers:{'@type':'Offer',price:0,priceCurrency:'USD'}},
     body:`<section class="product-hero ${product.theme}"><div class="wrap product-layout"><div class="product-copy">
       <div class="product-kicker">${icon(product)}${product.name}</div><h1>${h(product.title)}</h1><p>${h(product.description)}</p>
       <div class="product-actions">
         ${storeActions(product)}
+        <p class="free-limit">${h(product.free)}</p>
         <ul class="product-resources" aria-label="${h(product.name)} resources">
           <li><a href="${href(dir+'guide/')}">Setup guide</a></li>
           <li><a href="${href(dir+'demo/')}">Sample page</a></li>
@@ -233,8 +243,11 @@ for (const product of products) {
   })
   document(dir+'guide/', { title:product.guideTitle+' | '+product.name,description:product.guideSummary,product,
     body:`<div class="narrow doc-intro ${product.theme}">${productLink}<h1>${h(product.guideTitle)}</h1><p>${h(product.guideSummary)}</p>
-      ${button('Open sample page',href(dir+'demo/'),true)}</div><article class="narrow article ${product.theme}">
-      <section><h2>Follow the workflow</h2>${sequence(product.steps)}</section>
+      <div class="actions">${button(product.demoLabel,href(dir+'demo/'),true)}${button(product.example.title,'#example')}</div></div>
+      <article class="narrow article ${product.theme}">
+      <section class="callout"><h2>Try it with ${product.name}</h2><p>${h(product.free)}</p>${storeActions(product)}</section>
+      <section><h2>Follow the example</h2>${sequence(product.steps)}</section>
+      ${exampleDownload(product)}
       <section class="callout"><h3>${h(product.related[0])}</h3><p>${h(product.related[1])}</p></section>
       <section><h2>Troubleshooting</h2>${questions(product.questions)}</section>
       <section><h2>More ${product.name} workflows</h2><div class="cards blocks">${product.guides.map(g=>guideCard(product,g)).join('')}</div></section></article>`,
@@ -267,9 +280,9 @@ for (const product of products) {
       json:{'@context':'https://schema.org','@type':'Article',headline:guide.title,description:guide.summary,
         mainEntityOfPage:url(route),datePublished:guide.published ?? config.updated, image:url('assets/'+product.id+'/'+product.shot),
         author:{'@type':'Organization',name,url:url()}},
-      body:`<div class="narrow doc-intro ${product.theme}"><a class="back" href="${href('guides/#'+product.id)}">Guides</a>
+      body:`<div class="narrow doc-intro ${product.theme}">${productLink} · <a href="${href('guides/#'+product.id)}">Guides</a>
       <h1>${h(guide.title)}</h1><p>${h(guide.summary)}</p></div><article class="narrow article ${product.theme}">
-      <p>${h(guide.intro)}</p>
+      <div><p>${h(guide.intro)}</p><p><a href="${href(dir+'demo/')}">${h(product.demoLabel)}</a> · <a href="${href(dir+'guide/#example')}">${h(product.example.title)}</a></p></div>
       <figure class="picture guide-shot"><img loading="lazy" src="${asset(product,product.shot)}" width="1280" height="800" alt="${h(product.alt)}"><figcaption>${h(product.alt)}</figcaption></figure>${guide.sections.map(([heading,copy])=>section(heading,copy)).join('')}
       ${product.id==='tablattice' ? '<section><h2>Check the saved CSV on Mac</h2><p>When a separator splits one note into two fields, <a href="/mac/commaloom/">inspect the CSV record in CommaLoom</a> before importing it into a spreadsheet.</p></section>' : ''}
       <section class="callout"><h2>Try this workflow</h2><div class="actions">${button('Open the sample page',href(dir+'demo/'),true)}

@@ -1,0 +1,6 @@
+Case,Action,Expected result
+01,Enter Taylor Example in Full Name,Email fields still blank
+02,Fill only fields with a rule,Both generated emails match
+03,Check untouched fields,Taylor Example and DEMO-UNCHANGED remain
+04,Set Confirm email to mismatch@example.test,Emails differ
+05,Undo fill on the same page,Work Email clears and the manual edit stays
