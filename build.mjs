@@ -124,6 +124,9 @@ function footer(lang) {
 </div></footer>`
 }
 function document(relative, { title, description, body, product, robot = 'index, follow', json, script, group, lang = 'en' }) {
+  const visit = {en:'Visit the new site','zh-Hans':'查看新版官网',ja:'新しいサイトを見る',de:'Zur neuen Website',es:'Ir al nuevo sitio web','pt-BR':'Visitar o novo site'}
+  const section = product ? 'extensions/'+product.id+'/'+(relative.endsWith('/privacy/') ? 'privacy/' : '') : relative==='support/' ? 'support/' : 'products/'
+  const currentSite = `<div class="wrap" style="padding-block:.75rem;font-weight:600"><a href="https://fushuilabs.com/${lang.toLowerCase()}/${section}">Fushui Labs · ${visit[lang]} →</a></div>`
   const canonical = url(relative)
   const image = product ? url('assets/'+product.id+'/'+(group || [product.id+'/',product.id+'/guide/'].includes(relative) ? product.preview : product.shot)) : url('assets/tablattice/02-workbench.png')
   const index = !robot.startsWith('noindex')
@@ -146,7 +149,7 @@ ${index ? `<link rel="canonical" href="${h(canonical)}">` : ''}
 <link rel="icon" href="${asset(product??products[0],'icon.png')}"><link rel="stylesheet" href="${href('assets/site.css?v='+stylesheetVersion)}">
 ${group ? `${[...languages,'x-default'].map(code=>`<link rel="alternate" hreflang="${code}" href="${url(localPath(group,code==='x-default'?'en':code))}">`).join('\n')}
 <link rel="stylesheet" href="${href(toolStyle)}">` : ''}${script ? `<script type="module" src="${href(script)}"></script>` : ''}
-${!relative && config.waffoVerification ? `<meta name="waffo-verify" content="${h(config.waffoVerification)}">\n` : ''}${metadata}</head><body>${navigation(lang)}<main id="main">${body}</main>${footer(lang)}</body></html>\n`.replace(/[ \t]+$/gm, ''))
+${!relative && config.waffoVerification ? `<meta name="waffo-verify" content="${h(config.waffoVerification)}">\n` : ''}${metadata}</head><body>${navigation(lang)}<main id="main">${currentSite}${body}</main>${footer(lang)}</body></html>\n`.replace(/[ \t]+$/gm, ''))
 }
 
 put('assets/site.css', stylesheet)
@@ -364,6 +367,7 @@ document('support/', { title:'Browser Tools Studio Support | Chrome and Edge Ext
     <article class="narrow article"><section class="callout"><h2>Before contacting support</h2>
     <p>Include the product name, browser and extension versions, what you expected, and exact steps that reproduce the issue. Try the corresponding sample page so you can describe what happens with public data. Remove passwords, license keys, customer records and private screenshots from your message.</p></section>
     ${products.map(product => `<section class="${product.theme}" id="${product.id}"><h2>${product.name}</h2>
+      <a href="https://fushuilabs.com/en/extensions/${product.id}/support/">Current ${product.name} support →</a>
       ${questions(product.questions)}<div class="actions home-notes">${button('Setup guide',href(product.id+'/guide/'))}
       ${button('Sample page',href(product.id+'/demo/'))}${button('Email about '+product.name,contact(product))}</div></section>`).join('')}
     <section><h2>Pro plans and billing</h2><p>In the Pro-enabled release, use License &amp; Plans to choose a plan. After payment, return to the same browser profile and select Activate purchase. If you need help restoring a purchase, include the product name, checkout email and Waffo order number.</p>
